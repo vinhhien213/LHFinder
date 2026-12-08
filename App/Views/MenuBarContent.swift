@@ -11,7 +11,7 @@ struct MenuBarContent: View {
         Text("Khay tạm: \(state.tray.count) mục")
         Divider()
         ForEach(AppSection.allCases.filter { $0 != .dashboard }) { section in
-            Button(section.rawValue, systemImage: section.icon) { open(section) }
+            Button(LocalizedStringKey(section.rawValue), systemImage: section.icon) { open(section) }
         }
         Divider()
         Menu("Giữ máy thức", systemImage: "moon.zzz") {
@@ -23,7 +23,7 @@ struct MenuBarContent: View {
         }
         Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {
             ForEach(WindowLayout.allCases, id: \.self) { layout in
-                Button(layout.title) {
+                Button(LocalizedStringKey(layout.title)) {
                     do { try WindowMover.place(layout) } catch { state.status = error.localizedDescription }
                 }
             }

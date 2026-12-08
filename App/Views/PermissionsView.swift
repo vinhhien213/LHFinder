@@ -19,11 +19,11 @@ struct PermissionsView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: icon).font(.title2).frame(width: 30)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(title).font(.headline)
-                        Text(purpose).foregroundStyle(.secondary)
+                        Text(LocalizedStringKey(title)).font(.headline)
+                        Text(LocalizedStringKey(purpose)).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Text(label(snapshot[permission] ?? .denied))
+                    Text(LocalizedStringKey(label(snapshot[permission] ?? .denied)))
                         .foregroundStyle(snapshot[permission] == .granted ? Color.green : Color.orange)
                     Button("Mở cài đặt") { NSWorkspace.shared.open(permission.settingsURL) }
                 }

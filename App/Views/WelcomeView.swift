@@ -30,8 +30,8 @@ struct WelcomeView: View {
                     ForEach(Self.cards, id: \.0) { section, text in
                         Button { state.section = section; dismiss() } label: {
                             VStack(alignment: .leading, spacing: 6) {
-                                Label(section.rawValue, systemImage: section.icon).font(.headline)
-                                Text(text).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                                Label(LocalizedStringKey(section.rawValue), systemImage: section.icon).font(.headline)
+                                Text(LocalizedStringKey(text)).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.leading)
                             }
                             .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
                             .padding(12)

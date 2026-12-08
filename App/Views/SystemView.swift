@@ -25,7 +25,7 @@ struct SystemView: View {
     private func card(_ title: String, _ value: String, _ icon: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: icon).font(.title2)
-            Text(title).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(title)).foregroundStyle(.secondary)
             Text(value).font(.title3.bold()).lineLimit(2)
         }
         .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)

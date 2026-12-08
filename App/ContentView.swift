@@ -10,7 +10,7 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView {
             List(AppSection.allCases, selection: Binding<AppSection?>(get: { state.section }, set: { if let value = $0 { state.section = value } })) { section in
-                Label(section.rawValue, systemImage: section.icon)
+                Label(LocalizedStringKey(section.rawValue), systemImage: section.icon)
                     .tag(section)
             }
             .navigationTitle("LHFinder")

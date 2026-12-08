@@ -1,6 +1,7 @@
 name: LHFinder
 options:
   bundleIdPrefix: com.lhfinder
+  developmentLanguage: vi
   createIntermediateGroups: true
   deploymentTarget:
     macOS: "14.0"

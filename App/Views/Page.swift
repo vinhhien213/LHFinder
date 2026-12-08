@@ -9,8 +9,8 @@ struct Page<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.largeTitle.bold())
-                    Text(subtitle).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(title)).font(.largeTitle.bold())
+                    Text(LocalizedStringKey(subtitle)).foregroundStyle(.secondary)
                 }
                 content
             }

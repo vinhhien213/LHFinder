@@ -28,8 +28,8 @@ struct DashboardView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
                             Image(systemName: feature.section.icon).font(.title2)
-                            Text(feature.title).font(.headline)
-                            Text(feature.detail)
+                            Text(LocalizedStringKey(feature.title)).font(.headline)
+                            Text(LocalizedStringKey(feature.detail))
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.leading)

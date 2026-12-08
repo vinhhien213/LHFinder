@@ -73,7 +73,7 @@ private struct IndexSearchContent: View {
                 Text(snippet ?? url.deletingLastPathComponent().path).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
-            if let badge { Text(badge).font(.caption).foregroundStyle(.secondary) }
+            if let badge { Text(LocalizedStringKey(badge)).font(.caption).foregroundStyle(.secondary) }
             Button("Mở") { NSWorkspace.shared.open(url) }
             Button("Hiện") { Tools.reveal(url) }
         }

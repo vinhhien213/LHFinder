@@ -1,0 +1,2456 @@
+{
+  "sourceLanguage": "vi",
+  "strings": {
+    "Tổng quan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "Khay tạm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop Tray"
+          }
+        }
+      }
+    },
+    "Đổi tên hàng loạt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch Rename"
+          }
+        }
+      }
+    },
+    "Copy / Move To": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy / Move To"
+          }
+        }
+      }
+    },
+    "Lịch sử": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "Dọn dẹp & dung lượng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleanup & storage"
+          }
+        }
+      }
+    },
+    "PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        }
+      }
+    },
+    "Tiện ích": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilities"
+          }
+        }
+      }
+    },
+    "Lọc ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Cull"
+          }
+        }
+      }
+    },
+    "Tìm nhanh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Find"
+          }
+        }
+      }
+    },
+    "Ảnh & PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images & PDF"
+          }
+        }
+      }
+    },
+    "Tìm file & OCR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search & OCR"
+          }
+        }
+      }
+    },
+    "Hệ thống": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Quyền truy cập": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions"
+          }
+        }
+      }
+    },
+    "Xem trước": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        }
+      }
+    },
+    "Chụp màn hình": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Capture"
+          }
+        }
+      }
+    },
+    "Giới thiệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome"
+          }
+        }
+      }
+    },
+    "Mũi tên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrow"
+          }
+        }
+      }
+    },
+    "Tô sáng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight"
+          }
+        }
+      }
+    },
+    "Làm mờ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blur"
+          }
+        }
+      }
+    },
+    "Chữ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
+    "Khung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Box"
+          }
+        }
+      }
+    },
+    "Ghi chú": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "Công cụ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tool"
+          }
+        }
+      }
+    },
+    "Nội dung chữ (bấm vào ảnh để đặt)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text (click the image to place it)"
+          }
+        }
+      }
+    },
+    "Hoàn tác nét cuối": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo last mark"
+          }
+        }
+      }
+    },
+    "Không mở được ảnh.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot open the image."
+          }
+        }
+      }
+    },
+    "Đóng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Lưu bản sao…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a copy…"
+          }
+        }
+      }
+    },
+    "Âm thanh & video: tách audio, nén video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio & video: extract audio, compress video"
+          }
+        }
+      }
+    },
+    "Tách audio (.m4a)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract audio (.m4a)…"
+          }
+        }
+      }
+    },
+    "Chất lượng nén": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compression quality"
+          }
+        }
+      }
+    },
+    "Cao (1080p)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High (1080p)"
+          }
+        }
+      }
+    },
+    "Vừa (720p)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium (720p)"
+          }
+        }
+      }
+    },
+    "Thấp (480p)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low (480p)"
+          }
+        }
+      }
+    },
+    "Nén video (.mp4)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress video (.mp4)…"
+          }
+        }
+      }
+    },
+    "Đang xử lý…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working…"
+          }
+        }
+      }
+    },
+    "Cần quyền Ghi màn hình (mục Quyền truy cập). Ảnh chụp và chữ nhận dạng đều xử lý trên máy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs the Screen Recording permission (see Permissions). Screenshots and recognized text stay on this Mac."
+          }
+        }
+      }
+    },
+    "Chụp ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a screenshot"
+          }
+        }
+      }
+    },
+    "Chụp toàn màn hình": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture the whole screen"
+          }
+        }
+      }
+    },
+    "Chép chữ trên màn hình (OCR)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy text on screen (OCR)"
+          }
+        }
+      }
+    },
+    "Cửa sổ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window"
+          }
+        }
+      }
+    },
+    "Chọn cửa sổ…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a window…"
+          }
+        }
+      }
+    },
+    "Tải danh sách": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load list"
+          }
+        }
+      }
+    },
+    "Chụp cửa sổ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture window"
+          }
+        }
+      }
+    },
+    "Hiện trong Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Finder"
+          }
+        }
+      }
+    },
+    "Chú thích ảnh…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annotate image…"
+          }
+        }
+      }
+    },
+    "Chụp cuộn (thủ công): thêm từng khung rồi ghép": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrolling capture (manual): add frames, then stitch"
+          }
+        }
+      }
+    },
+    "Thêm khung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add frame"
+          }
+        }
+      }
+    },
+    "Ghép và lưu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stitch and save"
+          }
+        }
+      }
+    },
+    "Bỏ hết": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all"
+          }
+        }
+      }
+    },
+    "Quay màn hình (chưa có micro, webcam)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen recording (no microphone or webcam yet)"
+          }
+        }
+      }
+    },
+    "Thu âm thanh hệ thống": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record system audio"
+          }
+        }
+      }
+    },
+    "Bắt đầu quay…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start recording…"
+          }
+        }
+      }
+    },
+    "Dừng quay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop recording"
+          }
+        }
+      }
+    },
+    "Chữ nhận dạng được": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized text"
+          }
+        }
+      }
+    },
+    "File trùng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        }
+      }
+    },
+    "File rác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Junk files"
+          }
+        }
+      }
+    },
+    "Dung lượng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
+          }
+        }
+      }
+    },
+    "Quét chỉ để xem. Chỉ những mục anh chọn mới được đưa vào Thùng rác, và hoàn tác được trong mục Lịch sử.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning only looks. Only the items you pick go to the Trash, and History can undo it."
+          }
+        }
+      }
+    },
+    "Chọn thư mục…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder…"
+          }
+        }
+      }
+    },
+    "Chưa chọn thư mục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folder chosen"
+          }
+        }
+      }
+    },
+    "Quét": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        }
+      }
+    },
+    "Giữ file này": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this file"
+          }
+        }
+      }
+    },
+    "Hiện": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "Đưa các file còn lại vào Thùng rác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the other files to the Trash"
+          }
+        }
+      }
+    },
+    "Đưa mục đã chọn vào Thùng rác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move selected items to the Trash"
+          }
+        }
+      }
+    },
+    "Duyệt nhanh bằng phím: giữ, loại, chấm sao. Ảnh chỉ vào Thùng rác khi anh bấm Áp dụng.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review fast with the keyboard: keep, reject, rate. Photos only go to the Trash when you press Apply."
+          }
+        }
+      }
+    },
+    "Chọn ảnh…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photos…"
+          }
+        }
+      }
+    },
+    "So sánh 2 ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare 2 photos"
+          }
+        }
+      }
+    },
+    "Lưới": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid"
+          }
+        }
+      }
+    },
+    "Giữ (P)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep (P)"
+          }
+        }
+      }
+    },
+    "Loại (X)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reject (X)"
+          }
+        }
+      }
+    },
+    "Trước": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
+          }
+        }
+      }
+    },
+    "Áp dụng: đưa ảnh loại vào Thùng rác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply: move rejected photos to the Trash"
+          }
+        }
+      }
+    },
+    "Không mở được ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot open the photo"
+          }
+        }
+      }
+    },
+    "Giữ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        }
+      }
+    },
+    "Loại": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reject"
+          }
+        }
+      }
+    },
+    "Kéo file vào giữ tạm, kéo ra nơi khác, chép đường dẫn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag files in to hold them, drag them out elsewhere, copy their paths."
+          }
+        }
+      }
+    },
+    "Xem trước tên mới, chống ghi đè, hoàn tác được.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview new names, no overwriting, undoable."
+          }
+        }
+      }
+    },
+    "Nén, đổi kích thước, đổi định dạng ảnh; gộp PDF.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress, resize and convert images; merge PDFs."
+          }
+        }
+      }
+    },
+    "Tìm theo tên và nội dung text; đọc chữ trong ảnh trên máy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by name and text content; read text in images on this Mac."
+          }
+        }
+      }
+    },
+    "Dung lượng đĩa, RAM và thời gian máy đã chạy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk space, RAM and uptime."
+          }
+        }
+      }
+    },
+    "Chụp vùng màn hình vào clipboard": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture a screen area to the clipboard"
+          }
+        }
+      }
+    },
+    "Tạo file ghi chú mới…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new note file…"
+          }
+        }
+      }
+    },
+    "Thoát LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit LHFinder"
+          }
+        }
+      }
+    },
+    "Các lần đổi tên, chép và chuyển file. Hoàn tác đưa mọi thứ về như trước, không ghi đè file nào.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renames, copies and moves. Undo puts everything back and never overwrites a file."
+          }
+        }
+      }
+    },
+    "Chưa có thao tác nào": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No operations yet"
+          }
+        }
+      }
+    },
+    " · đã hoàn tác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · undone"
+          }
+        }
+      }
+    },
+    "Hoàn tác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "Làm mới": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "Đổi tên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
+    "Chuyển": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        }
+      }
+    },
+    "Chép": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "Ghi đè": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overwrite"
+          }
+        }
+      }
+    },
+    "Đưa vào Thùng rác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
+          }
+        }
+      }
+    },
+    "Đồng bộ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync"
+          }
+        }
+      }
+    },
+    "Tìm theo tên và nội dung (file text nhỏ, PDF) trong các thư mục đã lập chỉ mục. Chỉ mục nằm trên máy. Phím tắt toàn cục: Option+Space.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by name and content (small text files, PDFs) in the indexed folders. The index stays on this Mac. Global shortcut: Option+Space."
+          }
+        }
+      }
+    },
+    "Thư mục được lập chỉ mục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexed folders"
+          }
+        }
+      }
+    },
+    "Thêm thư mục…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add folder…"
+          }
+        }
+      }
+    },
+    "Cập nhật chỉ mục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update index"
+          }
+        }
+      }
+    },
+    "Từ khóa (có dấu hay không đều được)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keywords (accents optional)"
+          }
+        }
+      }
+    },
+    "Kết quả hàng đầu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top hit"
+          }
+        }
+      }
+    },
+    "Trùng tên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name matches"
+          }
+        }
+      }
+    },
+    "Tìm thấy bên trong": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found inside"
+          }
+        }
+      }
+    },
+    "Mở": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "Mọi thao tác đều tạo file mới. File gốc luôn được giữ nguyên.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every action creates a new file. The original is always kept."
+          }
+        }
+      }
+    },
+    "Ảnh: nén, đổi kích thước, đổi định dạng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images: compress, resize, convert"
+          }
+        }
+      }
+    },
+    "Chưa chọn ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No images chosen"
+          }
+        }
+      }
+    },
+    "Định dạng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "Xuất ảnh sang thư mục…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export images to a folder…"
+          }
+        }
+      }
+    },
+    "PDF: gộp nhiều file thành một": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF: merge several files into one"
+          }
+        }
+      }
+    },
+    "Chọn PDF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose PDFs…"
+          }
+        }
+      }
+    },
+    "Chưa chọn PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No PDFs chosen"
+          }
+        }
+      }
+    },
+    "Lên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up"
+          }
+        }
+      }
+    },
+    "Xuống": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        }
+      }
+    },
+    "Bỏ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Gộp và lưu PDF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge and save PDF…"
+          }
+        }
+      }
+    },
+    "Giữ máy thức": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Awake"
+          }
+        }
+      }
+    },
+    "Mãi mãi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forever"
+          }
+        }
+      }
+    },
+    "Tắt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Xếp cửa sổ đang mở": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrange the front window"
+          }
+        }
+      }
+    },
+    "Kéo cửa sổ vào cạnh để xếp (Snap Areas)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag windows to an edge to tile them (Snap Areas)"
+          }
+        }
+      }
+    },
+    "Ẩn icon thanh menu sau mũi tên (kéo icon sang trái vạch ngăn)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide menu bar icons behind an arrow (drag icons left of the divider)"
+          }
+        }
+      }
+    },
+    "Nửa trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left half"
+          }
+        }
+      }
+    },
+    "Nửa phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right half"
+          }
+        }
+      }
+    },
+    "Nửa trên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top half"
+          }
+        }
+      }
+    },
+    "Nửa dưới": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom half"
+          }
+        }
+      }
+    },
+    "Góc trên trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top left"
+          }
+        }
+      }
+    },
+    "Góc trên phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top right"
+          }
+        }
+      }
+    },
+    "Góc dưới trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom left"
+          }
+        }
+      }
+    },
+    "Góc dưới phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom right"
+          }
+        }
+      }
+    },
+    "Một phần ba trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left third"
+          }
+        }
+      }
+    },
+    "Một phần ba giữa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle third"
+          }
+        }
+      }
+    },
+    "Một phần ba phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right third"
+          }
+        }
+      }
+    },
+    "Phóng to": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximize"
+          }
+        }
+      }
+    },
+    "Căn giữa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Center"
+          }
+        }
+      }
+    },
+    "Mọi thao tác tạo file mới, file gốc không bị sửa. OCR chạy trên máy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every action creates a new file; originals are not changed. OCR runs on this Mac."
+          }
+        }
+      }
+    },
+    "Chưa chọn file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No file chosen"
+          }
+        }
+      }
+    },
+    "Ví dụ: 1-3, 5, 8-10 (thứ tự gõ là thứ tự trang mới)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: 1-3, 5, 8-10 (the order you type is the new page order)"
+          }
+        }
+      }
+    },
+    "Giữ các trang đã chọn…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the chosen pages…"
+          }
+        }
+      }
+    },
+    "Tách theo khoảng…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split by range…"
+          }
+        }
+      }
+    },
+    "Tách từng trang…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split every page…"
+          }
+        }
+      }
+    },
+    "Tìm trang trắng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find blank pages"
+          }
+        }
+      }
+    },
+    "Kích thước và chữ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size and text"
+          }
+        }
+      }
+    },
+    "Nén nhỏ hơn…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduce size…"
+          }
+        }
+      }
+    },
+    "OCR thành PDF tìm kiếm được…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OCR into a searchable PDF…"
+          }
+        }
+      }
+    },
+    "Cắt lề và đánh dấu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crop and highlight"
+          }
+        }
+      }
+    },
+    "Cắt lề…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crop…"
+          }
+        }
+      }
+    },
+    "Từ cần đánh dấu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text to highlight"
+          }
+        }
+      }
+    },
+    "Đánh dấu…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight…"
+          }
+        }
+      }
+    },
+    "Tạo PDF từ ảnh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a PDF from images"
+          }
+        }
+      }
+    },
+    "Chọn ảnh và tạo PDF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose images and create a PDF…"
+          }
+        }
+      }
+    },
+    "Trợ năng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility"
+          }
+        }
+      }
+    },
+    "Cần cho phím tắt toàn hệ thống, Cut/Paste và sắp xếp cửa sổ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed for system-wide shortcuts, Cut/Paste and window arrangement."
+          }
+        }
+      }
+    },
+    "Ghi màn hình": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Recording"
+          }
+        }
+      }
+    },
+    "Cần cho chụp màn hình, OCR màn hình và quay màn hình.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed for screenshots, screen OCR and screen recording."
+          }
+        }
+      }
+    },
+    "Chỉ cần khi quay màn hình kèm webcam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only needed when recording the screen with a webcam."
+          }
+        }
+      }
+    },
+    "Chỉ cần khi quay màn hình kèm tiếng nói.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only needed when recording the screen with your voice."
+          }
+        }
+      }
+    },
+    "LHFinder không tự xin quyền. Mỗi quyền chỉ cần khi bạn dùng chức năng tương ứng; bấm Mở cài đặt để cấp.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LHFinder never asks for permissions on its own. Each one is only needed for its feature; press Open Settings to grant it."
+          }
+        }
+      }
+    },
+    "Mở cài đặt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Kiểm tra lại": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "Đã cấp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granted"
+          }
+        }
+      }
+    },
+    "Chưa cấp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not granted"
+          }
+        }
+      }
+    },
+    "Chưa hỏi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not asked yet"
+          }
+        }
+      }
+    },
+    "Xem nhanh ảnh, PDF, văn bản, Markdown và mã nguồn mà không mở app khác. Chọn file trong Finder, chuột phải > Dịch vụ > Mở bằng LHFinder Preview, hoặc kéo thả vào đây.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview images, PDFs, text, Markdown and source code without opening another app. Select a file in Finder, right-click > Services > Open with LHFinder Preview, or drop files here."
+          }
+        }
+      }
+    },
+    "Chọn file…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose files…"
+          }
+        }
+      }
+    },
+    "Bỏ file này": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this file"
+          }
+        }
+      }
+    },
+    "Xóa danh sách": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear list"
+          }
+        }
+      }
+    },
+    "Xoay trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate left"
+          }
+        }
+      }
+    },
+    "Xoay phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate right"
+          }
+        }
+      }
+    },
+    "Lật ngang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip horizontal"
+          }
+        }
+      }
+    },
+    "Lật dọc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip vertical"
+          }
+        }
+      }
+    },
+    "Ghi đè gốc (bản cũ vào Thùng rác)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overwrite original (old copy to Trash)"
+          }
+        }
+      }
+    },
+    "Chưa có file nào": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No files yet"
+          }
+        }
+      }
+    },
+    "Kéo file vào đây hoặc bấm Chọn file.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop files here or press Choose files."
+          }
+        }
+      }
+    },
+    "Giữ máy thức, các công tắc nhanh của hệ thống và đoạn văn bản lưu sẵn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Awake, quick system switches and saved text snippets."
+          }
+        }
+      }
+    },
+    "Đang bật": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "Công tắc nhanh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick switches"
+          }
+        }
+      }
+    },
+    "Tự ẩn Dock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-hide the Dock"
+          }
+        }
+      }
+    },
+    "Ẩn icon trên desktop (Finder sẽ khởi động lại)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide desktop icons (Finder will restart)"
+          }
+        }
+      }
+    },
+    "Bật/tắt tiếng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute / unmute"
+          }
+        }
+      }
+    },
+    "Tìm snippet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search snippets"
+          }
+        }
+      }
+    },
+    "Tiêu đề": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "Thư mục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        }
+      }
+    },
+    "Thêm snippet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add snippet"
+          }
+        }
+      }
+    },
+    "Nhập từ file…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from file…"
+          }
+        }
+      }
+    },
+    "Mẫu tên dùng {n} cho số thứ tự và {name} cho tên cũ. Phần mở rộng file được giữ nguyên.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use {n} for the number and {name} for the old name. File extensions are kept."
+          }
+        }
+      }
+    },
+    "Mẫu tên, ví dụ: Anh-DaLat-{n}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name pattern, e.g. Photo-Trip-{n}"
+          }
+        }
+      }
+    },
+    "Chọn một nhóm file để xem trước tên mới.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose some files to preview the new names."
+          }
+        }
+      }
+    },
+    "Áp dụng đổi tên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply rename"
+          }
+        }
+      }
+    },
+    "Hoàn tác lần đổi tên trước": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo the previous rename"
+          }
+        }
+      }
+    },
+    "Tìm theo tên file và nội dung các file text nhỏ. OCR dùng Vision của macOS, xử lý trên máy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by file name and the content of small text files. OCR uses macOS Vision, on this Mac."
+          }
+        }
+      }
+    },
+    "Từ khóa cần tìm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keywords"
+          }
+        }
+      }
+    },
+    "Tìm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "Chép path": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy path"
+          }
+        }
+      }
+    },
+    "Đọc chữ trong ảnh (OCR tiếng Việt + tiếng Anh)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read text in an image (OCR, Vietnamese + English)"
+          }
+        }
+      }
+    },
+    "Chọn ảnh và đọc chữ…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an image and read its text…"
+          }
+        }
+      }
+    },
+    "Chép kết quả": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy result"
+          }
+        }
+      }
+    },
+    "Thông tin đọc trực tiếp từ máy, không gửi đi đâu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read directly from this Mac, never sent anywhere."
+          }
+        }
+      }
+    },
+    "Ổ đĩa còn trống": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free disk space"
+          }
+        }
+      }
+    },
+    "Tổng dung lượng ổ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total disk size"
+          }
+        }
+      }
+    },
+    "RAM vật lý": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Physical RAM"
+          }
+        }
+      }
+    },
+    "Máy đã chạy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uptime"
+          }
+        }
+      }
+    },
+    "Kiến trúc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Architecture"
+          }
+        }
+      }
+    },
+    "Yêu cầu đến từ Finder. Kiểm tra nguồn và đích rồi bấm Áp dụng bằng chuột.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request from Finder. Check the source and destination, then press Apply with the mouse."
+          }
+        }
+      }
+    },
+    "Chưa chọn thư mục đích": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No destination chosen"
+          }
+        }
+      }
+    },
+    "Khi trùng tên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When names clash"
+          }
+        }
+      }
+    },
+    "Giữ cả hai (thêm số vào tên)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep both (add a number to the name)"
+          }
+        }
+      }
+    },
+    "Bỏ qua mục trùng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip clashing items"
+          }
+        }
+      }
+    },
+    "Thay thế (file cũ vào Thùng rác)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace (old file to Trash)"
+          }
+        }
+      }
+    },
+    "Hủy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Áp dụng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "Xem trước sẽ hiện ở đây.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The preview appears here."
+          }
+        }
+      }
+    },
+    "Chép hoặc chuyển file tới thư mục yêu thích hay thư mục vừa dùng. Có xem trước, không ghi đè, hoàn tác được. Cũng dùng được từ menu chuột phải trong Finder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy or move files to a favorite or recent folder. Previewed, never overwrites, undoable. Also available from the Finder right-click menu."
+          }
+        }
+      }
+    },
+    "Chọn file để chép…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose files to copy…"
+          }
+        }
+      }
+    },
+    "Chọn file để chuyển…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose files to move…"
+          }
+        }
+      }
+    },
+    "Hoàn tác lần vừa rồi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo the last one"
+          }
+        }
+      }
+    },
+    "Thư mục yêu thích": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite folders"
+          }
+        }
+      }
+    },
+    "Chưa có thư mục yêu thích.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No favorite folders yet."
+          }
+        }
+      }
+    },
+    "Thêm thư mục yêu thích…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a favorite folder…"
+          }
+        }
+      }
+    },
+    "Vừa dùng gần đây": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently used"
+          }
+        }
+      }
+    },
+    "Chưa có thư mục nào.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folders yet."
+          }
+        }
+      }
+    },
+    "Kéo file từ Finder vào đây để giữ tạm khi chuyển qua lại giữa các thư mục và ứng dụng. Kéo một mục ra ngoài để thả vào nơi cần.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag files from Finder here to hold them while you move between folders and apps. Drag an item out to drop it where you need it."
+          }
+        }
+      }
+    },
+    "Thêm file…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add files…"
+          }
+        }
+      }
+    },
+    "Xóa khỏi khay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from tray"
+          }
+        }
+      }
+    },
+    "Thả file vào đây": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop files here"
+          }
+        }
+      }
+    },
+    "Chép lệnh cd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy cd command"
+          }
+        }
+      }
+    },
+    "Đổi tên hàng loạt có xem trước và hoàn tác.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch rename with preview and undo."
+          }
+        }
+      }
+    },
+    "Copy / Move đến thư mục hay dùng, tự giữ cả hai khi trùng tên.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy / Move to your usual folders, keeping both when names clash."
+          }
+        }
+      }
+    },
+    "Khay tạm gom file từ nhiều nơi, nhớ lại sau khi mở app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Drop Tray collects files from many places and remembers them after a restart."
+          }
+        }
+      }
+    },
+    "Tìm theo tên và nội dung, gọi nhanh bằng Option+Space.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by name and content, opened with Option+Space."
+          }
+        }
+      }
+    },
+    "Tìm file trùng, dọn rác, xem thư mục nào chiếm dung lượng.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find duplicates, clean junk, see what takes up space."
+          }
+        }
+      }
+    },
+    "Gộp, tách, xóa trang trắng, nén và OCR PDF.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge, split, remove blank pages, compress and OCR PDFs."
+          }
+        }
+      }
+    },
+    "Lọc ảnh nhanh: P giữ, X loại, gắn sao.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cull photos fast: P keep, X reject, star ratings."
+          }
+        }
+      }
+    },
+    "Nén ảnh, đổi HEIC/JPEG/PNG, tách audio, nén video.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress images, convert HEIC/JPEG/PNG, extract audio, compress video."
+          }
+        }
+      }
+    },
+    "Xem trước nhiều loại file mà không mở app khác.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview many file types without opening another app."
+          }
+        }
+      }
+    },
+    "Chụp màn hình, chụp cửa sổ, chép chữ trên màn hình.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots, window capture, copy text from the screen."
+          }
+        }
+      }
+    },
+    "Snippets, Giữ máy thức, điều khiển nhanh hệ thống.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snippets, Keep Awake, quick system controls."
+          }
+        }
+      }
+    },
+    "Lịch sử các thao tác và hoàn tác.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History of operations, with undo."
+          }
+        }
+      }
+    },
+    "Xem quyền nào đã cấp và cấp ở đâu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See which permissions are granted and where to grant them."
+          }
+        }
+      }
+    },
+    "Chào mừng đến LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to LHFinder"
+          }
+        }
+      }
+    },
+    "Mọi thứ chạy trên máy anh. Không thao tác nào chạy khi chưa bấm Áp dụng.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything runs on your Mac. Nothing runs until you press Apply."
+          }
+        }
+      }
+    },
+    "Bắt đầu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
+          }
+        }
+      }
+    },
+    "Mở bằng LHFinder Preview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with LHFinder Preview"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
