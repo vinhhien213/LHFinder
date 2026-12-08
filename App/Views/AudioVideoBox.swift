@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
-import CaptureKit
+import MediaTools
 
 /// Audio extraction and video compression. Each run writes a new file; the source is never touched.
 struct AudioVideoBox: View {

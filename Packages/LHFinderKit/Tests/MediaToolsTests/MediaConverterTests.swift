@@ -1,6 +1,6 @@
 import XCTest
 import AVFoundation
-@testable import CaptureKit
+@testable import MediaTools
 
 final class MediaConverterTests: XCTestCase {
     private var dir: URL!

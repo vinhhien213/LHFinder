@@ -63,6 +63,8 @@ targets:
         product: CaptureKit
       - package: LHFinderKit
         product: ProductivityKit
+      - package: LHFinderKit
+        product: MediaTools
       - package: KeyboardShortcuts
       - target: FinderSyncExt
         embed: true
