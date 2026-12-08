@@ -10,6 +10,7 @@ Shared foundation used by the app and by the extensions: where the App Group liv
 - `SharedSettings` : settings in the App Group's UserDefaults (`language` for now).
 - `Mailbox.post(_:)`, `Mailbox.drain()`, `Mailbox.observe(_:)` and `MailboxRequest` : see `docs/api-spec.md` section 1.
 - `OperationHistory` : SQLite table `operation_history` (`record`, `markBatch`, `recent`).
+- `FolderList` : favorite and recent folders for Copy To / Move To (`favorites`, `addFavorite`, `removeFavorite`, `moveFavorite`, `recents`, `touchRecent`). Only real folders can be added; recents keep the newest 10; a folder that disappeared is returned with `exists == false`, never removed silently. The app writes, the Finder extension only reads. Debt: its SQLite helpers duplicate `OperationHistory`'s; extract a shared helper when a third table class appears.
 
 ## Rules
 - Depends on nothing else in the project. Safe to import from extensions (keep it small).
@@ -17,4 +18,4 @@ Shared foundation used by the app and by the extensions: where the App Group liv
 - Changing `MailboxRequest` or the history table means updating `docs/api-spec.md` / `replica/schema-local.sql` with the owner's approval.
 
 ## Tests
-`Packages/LHFinderKit/Tests/CoreTests` (5 tests: mailbox order and bad files, history, settings, missing App Group).
+`Packages/LHFinderKit/Tests/CoreTests` (mailbox order and bad files, mailbox validation, history, settings, missing App Group, and 11 `FolderList` tests).
