@@ -60,4 +60,27 @@ final class FileSearchTests: XCTestCase {
         try "x".write(to: sub.appendingPathComponent("deep-target.txt"), atomically: true, encoding: .utf8)
         XCTAssertEqual(names("deep-target"), ["deep-target.txt"])
     }
+
+    // MARK: Vietnamese
+
+    func testNameMatchesWithoutDiacritics() throws {
+        try write("Đường đi Đà Nẵng.txt")
+        XCTAssertEqual(names("duong di da nang"), ["Đường đi Đà Nẵng.txt"])
+    }
+
+    func testQueryWithDiacriticsMatchesPlainNames() throws {
+        try write("Duong di Da Nang.txt")
+        XCTAssertEqual(names("Đường đi Đà Nẵng"), ["Duong di Da Nang.txt"])
+    }
+
+    func testDStrokeFoldsInBothDirections() throws {
+        try write("đ.txt"); try write("Đ-upper.txt")
+        XCTAssertEqual(names("d"), ["đ.txt", "Đ-upper.txt"])
+    }
+
+    func testContentMatchesWithoutDiacritics() throws {
+        try write("ghi-chu.md", "Hợp đồng thuê nhà số 5")
+        XCTAssertEqual(names("hop dong thue nha"), ["ghi-chu.md"])
+    }
 }
+
