@@ -55,6 +55,8 @@ targets:
         product: SearchKit
       - package: LHFinderKit
         product: CaptureKit
+      - package: LHFinderKit
+        product: ProductivityKit
       - target: FinderSyncExt
         embed: true
       - target: QLMarkdown

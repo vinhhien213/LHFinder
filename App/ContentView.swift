@@ -42,6 +42,7 @@ struct ContentView: View {
         case .history: HistoryView()
         case .cleanup: CleanupView()
         case .pdf: PDFToolsView()
+        case .productivity: ProductivityView()
         case .media: MediaView()
         case .search: SearchView()
         case .system: SystemView()

@@ -17,6 +17,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case history = "Lịch sử"
     case cleanup = "Dọn dẹp & dung lượng"
     case pdf = "PDF"
+    case productivity = "Tiện ích"
     case media = "Ảnh & PDF"
     case search = "Tìm file & OCR"
     case system = "Hệ thống"
@@ -32,6 +33,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .history: return "clock.arrow.circlepath"
         case .cleanup: return "externaldrive.badge.checkmark"
         case .pdf: return "doc.richtext"
+        case .productivity: return "wand.and.stars"
         case .media: return "photo.on.rectangle.angled"
         case .search: return "magnifyingglass"
         case .system: return "gauge.with.dots.needle.33percent"
@@ -62,6 +64,7 @@ final class AppState: ObservableObject {
     @Published var searchResults: [URL] = []
     @Published var ocrText: String = ""
 
+    let productivity = ProductivityModel()
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
     @Published var lastTransfer: FinishedTransfer?
