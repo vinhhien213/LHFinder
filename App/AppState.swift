@@ -19,6 +19,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case pdf = "PDF"
     case productivity = "Tiện ích"
     case cull = "Lọc ảnh"
+    case quickFind = "Tìm nhanh"
     case media = "Ảnh & PDF"
     case search = "Tìm file & OCR"
     case system = "Hệ thống"
@@ -36,6 +37,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .pdf: return "doc.richtext"
         case .productivity: return "wand.and.stars"
         case .cull: return "photo.stack"
+        case .quickFind: return "magnifyingglass.circle"
         case .media: return "photo.on.rectangle.angled"
         case .search: return "magnifyingglass"
         case .system: return "gauge.with.dots.needle.33percent"
@@ -67,6 +69,7 @@ final class AppState: ObservableObject {
     @Published var ocrText: String = ""
 
     let productivity = ProductivityModel()
+    let indexSearch = IndexSearchModel()
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
     @Published var lastTransfer: FinishedTransfer?
@@ -85,6 +88,7 @@ final class AppState: ObservableObject {
             folders = try? FolderList(path: database)
         }
         refreshFolders()
+        QuickFind.shared.install(model: indexSearch)
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }
         }

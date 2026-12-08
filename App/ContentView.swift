@@ -44,6 +44,7 @@ struct ContentView: View {
         case .pdf: PDFToolsView()
         case .productivity: ProductivityView()
         case .cull: CullView()
+        case .quickFind: IndexSearchView()
         case .media: MediaView()
         case .search: SearchView()
         case .system: SystemView()
