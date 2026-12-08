@@ -6,6 +6,7 @@ import PDFKit
 import Vision
 import Core
 import FileOps
+import ImageTools
 
 enum AppSection: String, CaseIterable, Identifiable {
     case dashboard = "Tổng quan"
@@ -122,7 +123,7 @@ final class AppState: ObservableObject {
         guard !imageFiles.isEmpty else { return }
         guard let folder = FilePicker.folder(message: "Chọn thư mục xuất ảnh") else { return }
         do {
-            let count = try Tools.convertImages(
+            let count = try ImageConverter.convert(
                 imageFiles,
                 to: folder,
                 format: imageFormat,
@@ -245,43 +246,6 @@ enum Tools {
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-i", "-c"]
         try? process.run()
-    }
-
-    static func convertImages(_ urls: [URL], to folder: URL, format: String,
-                              maxDimension: Int, quality: Double) throws -> Int {
-        var count = 0
-        for url in urls {
-            guard let image = NSImage(contentsOf: url) else { continue }
-            let original = image.size
-            let longest = max(original.width, original.height)
-            let scale = longest > CGFloat(maxDimension) ? CGFloat(maxDimension) / longest : 1
-            let size = NSSize(width: max(1, original.width * scale),
-                              height: max(1, original.height * scale))
-            let resized = NSImage(size: size, flipped: false) { rect in
-                image.draw(in: rect)
-                return true
-            }
-            guard let tiff = resized.tiffRepresentation,
-                  let bitmap = NSBitmapImageRep(data: tiff) else { continue }
-            let isJPEG = format == "jpeg"
-            let data = bitmap.representation(
-                using: isJPEG ? .jpeg : .png,
-                properties: [.compressionFactor: NSNumber(value: quality)]
-            )
-            guard let data else { continue }
-            let ext = isJPEG ? "jpg" : "png"
-            var output = folder.appendingPathComponent(
-                url.deletingPathExtension().lastPathComponent + "-finderlab.\(ext)")
-            var suffix = 2
-            while FileManager.default.fileExists(atPath: output.path) {
-                output = folder.appendingPathComponent(
-                    url.deletingPathExtension().lastPathComponent + "-finderlab-\(suffix).\(ext)")
-                suffix += 1
-            }
-            try data.write(to: output)
-            count += 1
-        }
-        return count
     }
 
     static func mergePDFs(_ urls: [URL], to output: URL) throws -> Int {
