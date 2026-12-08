@@ -92,6 +92,7 @@ struct CleanupView: View {
     private var storage: some View {
         if let tree = model.storage {
             Text("\(tree.name): \(ByteCountFormatter.string(fromByteCount: tree.size, countStyle: .file))").font(.headline)
+            TreemapView(nodes: Array(tree.children.prefix(60)))
             ForEach(tree.children.prefix(30), id: \.url) { node in
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
