@@ -103,13 +103,16 @@ targets:
           NSExtensionPointIdentifier: com.apple.quicklook.preview
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewProvider
           NSExtensionAttributes:
-            QLSupportedContentTypes: [net.daringfireball.markdown]
+            QLSupportedContentTypes: [net.daringfireball.markdown, public.zip-archive]
             QLIsDataBasedPreview: true
     entitlements:
       path: Extensions/QLMarkdown/QLMarkdown.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
+    dependencies:
+      - package: LHFinderKit
+        product: Core
 schemes:
   LHFinder:
     build:

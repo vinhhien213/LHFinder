@@ -1,16 +1,28 @@
 import Foundation
 import QuickLookUI
 import UniformTypeIdentifiers
+import Core
 
-/// Milestone 0 spike: proves a Quick Look extension signs and loads. It shows
-/// the Markdown source as plain text; real rendering comes in milestone 2.
+/// Quick Look for Markdown (rendered) and ZIP (list of entries). Both are read-only: the file is
+/// parsed in this extension, nothing is extracted or executed, and all text is HTML-escaped.
 final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
+    private static let maxMarkdownBytes = 2 * 1024 * 1024
+
     func providePreview(for request: QLFilePreviewRequest) async throws -> QLPreviewReply {
-        let data = try Data(contentsOf: request.fileURL)
-        let reply = QLPreviewReply(dataOfContentType: .plainText, contentSize: CGSize(width: 800, height: 600)) { _ in
-            data
+        let url = request.fileURL
+        let html: String
+        if url.pathExtension.lowercased() == "zip" {
+            html = ZipListing.page(for: url)
+        } else {
+            let handle = try FileHandle(forReadingFrom: url)
+            defer { try? handle.close() }
+            let data = try handle.read(upToCount: Self.maxMarkdownBytes) ?? Data()
+            html = MarkdownHTML.page(String(decoding: data, as: UTF8.self))
         }
-        reply.title = request.fileURL.lastPathComponent
+        let reply = QLPreviewReply(dataOfContentType: .html, contentSize: CGSize(width: 800, height: 600)) { _ in
+            Data(html.utf8)
+        }
+        reply.title = url.lastPathComponent
         return reply
     }
 }
