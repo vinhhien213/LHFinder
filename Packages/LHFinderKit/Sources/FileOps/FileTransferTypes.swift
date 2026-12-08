@@ -39,6 +39,8 @@ public enum FileOpsError: Error, Equatable, LocalizedError {
     case sameFolder(URL)
     case changedSinceTransfer(URL)
     case failed(URL, String)
+    /// A batch failed and putting the earlier items back failed too; these created files are still there.
+    case rollbackIncomplete([URL])
 
     public var errorDescription: String? {
         switch self {
@@ -48,6 +50,9 @@ public enum FileOpsError: Error, Equatable, LocalizedError {
         case .insideItself(let url): return "Không thể đưa thư mục \(url.lastPathComponent) vào chính nó hoặc thư mục con của nó."
         case .sameFolder(let url): return "\(url.lastPathComponent) đã nằm sẵn trong thư mục này."
         case .changedSinceTransfer(let url): return "\(url.lastPathComponent) đã bị sửa sau khi chuyển nên không hoàn tác tự động. Hãy xử lý thủ công."
+        case .rollbackIncomplete(let urls):
+            let first = urls.first?.lastPathComponent ?? ""
+            return "Có lỗi và việc hoàn lại cũng chưa xong: còn \(urls.count) mục ở thư mục đích (ví dụ \(first)) cần anh kiểm tra và xử lý thủ công."
         case .failed(let url, let reason): return "Không xử lý được \(url.lastPathComponent): \(reason)"
         }
     }

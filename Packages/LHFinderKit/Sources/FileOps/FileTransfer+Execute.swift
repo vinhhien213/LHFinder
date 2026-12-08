@@ -15,10 +15,12 @@ extension FileTransfer {
                 onItemDone(item)
             }
         } catch {
+            var leftBehind: [URL] = []
             for item in done.reversed() {
-                try? revert(item, kind: plan.kind, trash: trash) // best effort: the original error is what the caller needs
+                do { try revert(item, kind: plan.kind, trash: trash) } catch { leftBehind.append(item.destination) }
             }
-            throw error
+            // The caller must know when the rollback did not finish, so it never claims "everything is back".
+            throw leftBehind.isEmpty ? error : FileOpsError.rollbackIncomplete(leftBehind)
         }
         return done
     }

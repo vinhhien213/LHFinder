@@ -14,6 +14,10 @@ private final class TrashFake: Trashing {
     }
 }
 
+private struct FailingTrash: Trashing {
+    func trash(_ url: URL) throws -> URL { throw CocoaError(.fileWriteNoPermission) }
+}
+
 final class FileTransferTests: XCTestCase {
     private let fm = FileManager.default
     private var root: URL!, src: URL!, dst: URL!, trashDir: URL!
@@ -229,6 +233,17 @@ final class FileTransferTests: XCTestCase {
         XCTAssertThrowsError(try FileTransfer.perform(plan, trash: trash))
         XCTAssertEqual(try names(dst), [])
         XCTAssertEqual(try names(src), ["f1.txt", "f2.txt", "f4.txt", "f5.txt"])
+    }
+
+    func testWhenTheRollbackItselfFailsTheErrorListsWhatIsLeftBehind() throws {
+        let files = try (1...3).map { try file("f\($0).txt") }
+        let plan = try FileTransfer.plan(sources: files, into: dst, kind: .copy)
+        try fm.removeItem(at: files[2])
+        XCTAssertThrowsError(try FileTransfer.perform(plan, trash: FailingTrash())) {
+            guard case .rollbackIncomplete(let left)? = $0 as? FileOpsError else { return XCTFail("got \($0)") }
+            XCTAssertEqual(Set(left.map(\.lastPathComponent)), ["f1.txt", "f2.txt"])
+        }
+        XCTAssertEqual(try names(dst), ["f1.txt", "f2.txt"])
     }
 
     func testCancellingRollsBackTheItemsAlreadyDone() async throws {

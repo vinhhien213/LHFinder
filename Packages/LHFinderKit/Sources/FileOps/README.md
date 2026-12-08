@@ -25,7 +25,7 @@ Goal: from Finder, send the selected items to a favorite or recent folder, as a 
 
 ### Functions
 - `FileTransfer.plan(sources:into:kind:onConflict:) throws -> TransferPlan`. Pure preview, touches nothing. Fails the whole batch, before any change, when: a source is missing; the destination is not a writable folder; a folder would go into itself or its own subfolder; a move targets the folder the item already lives in (`.sameFolder`). Duplicate sources are dropped.
-- `FileTransfer.perform(_:) throws -> [TransferItem]`. Runs the plan item by item and returns what was done. If item N fails, items 1...N-1 are rolled back (copies go to the Trash, moves are moved back) and the error is thrown, so a batch is all-or-nothing. Checks `Task.isCancelled` between items and rolls back the same way.
+- `FileTransfer.perform(_:) throws -> [TransferItem]`. Runs the plan item by item and returns what was done. If item N fails, items 1...N-1 are rolled back (copies go to the Trash, moves are moved back) and the error is thrown, so a batch is all-or-nothing. If the rollback itself fails, `perform` throws `.rollbackIncomplete(urls)` listing what is left behind, so the app never reports a clean rollback it did not achieve. Checks `Task.isCancelled` between items and rolls back the same way.
 - `FileTransfer.undo(_:kind:) throws`. Copy: the created copies go to the Trash. Move: items are moved back to their original folders. Refuses (typed error) if a created file was changed or is gone, rather than guessing.
 
 ### Behavior rules

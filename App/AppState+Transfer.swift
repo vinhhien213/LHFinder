@@ -51,7 +51,11 @@ extension AppState {
             switch outcome {
             case .success(let items): finishTransfer(plan: plan, items: items, destination: destination)
             case .failure(let error):
-                status = "\(error.localizedDescription) Các mục đã làm trước đó đã được hoàn lại, file gốc còn nguyên."
+                if case FileOpsError.rollbackIncomplete = error {
+                    status = error.localizedDescription   // says exactly what is left; never claim a clean rollback
+                } else {
+                    status = "\(error.localizedDescription) Các mục đã làm trước đó đã được hoàn lại, file gốc còn nguyên."
+                }
             }
         }
     }
