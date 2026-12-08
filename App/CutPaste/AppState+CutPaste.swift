@@ -43,6 +43,7 @@ extension AppState {
         guard let paths = cutBuffer.peek() else { return }
         do {
             let destination = URL(fileURLWithPath: try FinderBridge.frontFolder())
+            status = "Đang chuyển \(paths.count) mục vào “\(destination.lastPathComponent)”…"
             let sources = paths.map { URL(fileURLWithPath: $0) }
             let plan = try FileTransfer.plan(sources: sources, into: destination, kind: .move, onConflict: .keepBoth)
             guard !plan.items.isEmpty else { status = "Không có gì để chuyển."; return }

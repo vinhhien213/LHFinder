@@ -57,14 +57,15 @@ final class CutPasteMonitor {
         switch Int(event.getIntegerValueField(.keyboardEventKeycode)) {
         case kVK_ANSI_X:
             guard !focusIsTextInput() else { return false }
-            onCut?()
+            // Return at once: Apple Events block, and a slow tap callback makes macOS disable the tap.
+            Task { @MainActor [weak self] in self?.onCut?() }
             return true
         case kVK_ANSI_V:
             guard hasCut(), !focusIsTextInput() else { return false }
-            onPaste?()
+            Task { @MainActor [weak self] in self?.onPaste?() }
             return true
         case kVK_ANSI_C:
-            onCopy?()
+            Task { @MainActor [weak self] in self?.onCopy?() }
             return false
         default:
             return false
@@ -75,9 +76,9 @@ final class CutPasteMonitor {
     private func focusIsTextInput() -> Bool {
         var focused: CFTypeRef?
         guard AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute as CFString, &focused) == .success,
-              let element = focused else { return false }
+              let element = focused else { return true }   // unknown focus: leave the key to Finder rather than swallow it
         var role: CFTypeRef?
         AXUIElementCopyAttributeValue(element as! AXUIElement, kAXRoleAttribute as CFString, &role)
-        return ["AXTextField", "AXTextArea", "AXComboBox", "AXSearchField"].contains(role as? String ?? "")
+        return ["AXTextField", "AXTextArea", "AXComboBox", "AXSearchField", "AXSecureTextField"].contains(role as? String ?? "")
     }
 }
