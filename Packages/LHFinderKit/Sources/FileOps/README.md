@@ -17,6 +17,8 @@ File operations that change the file system, always safe and undoable.
 
 - `StorageScan.scan(_:depth:)` returns a `StorageNode` tree (size on disk, children largest first) for a treemap or sunburst; folders deeper than `depth` are summed, symlinks are not followed, task cancellation is honored. Read-only.
 
+- `HistoryUndo.undo(_:trash:)` undoes a recorded batch of `UndoEntry` (rename, move, copy): copies go to the Trash first, renames and moves go back through the two-phase rename. Every result must still exist (checked before any change). Not atomic if the Trash fails after some renames.
+
 ## Planned
 Archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
 
