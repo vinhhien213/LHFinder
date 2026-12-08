@@ -1,6 +1,6 @@
 # Contract draft: Cut and Paste files in Finder with Cmd+X / Cmd+V
 
-Status: PARTLY AGREED. Owner answers: (1) Cmd+V moves immediately, (2) Cmd+C / Cmd+V stays Finder's normal copy, (3) expiry and Automation permission: owner asked for an explanation first (see below). Only `Core.CutBuffer` is coded. The owner chose real Cmd+X / Cmd+V (not a context menu).
+Status: AGREED and CODED (unverified: needs the Accessibility and Automation permissions, granted by the owner). Earlier: PARTLY AGREED. Owner answers: (1) Cmd+V moves immediately, (2) Cmd+C / Cmd+V stays Finder's normal copy, (3) expiry and Automation permission: owner asked for an explanation first (see below). Only `Core.CutBuffer` is coded. The owner chose real Cmd+X / Cmd+V (not a context menu).
 
 ## Behaviour
 1. **Cut (Cmd+X):** only when Finder is the frontmost app and focus is in a file list, icon or column view (not a text field such as rename or search). LHFinder reads Finder's selection and remembers it as a *cut set*. Finder itself does nothing with Cmd+X on files, so the key press is consumed only in this case. Otherwise the key passes through untouched.
@@ -23,7 +23,7 @@ Status: PARTLY AGREED. Owner answers: (1) Cmd+V moves immediately, (2) Cmd+C / C
 - Reuses `AppState.openTransfer(kind: .move, ...)`; no new mailbox action and no change to the Finder extension.
 
 ## Owner answers
-1. Immediate move on Cmd+V. 2. Cmd+C then Cmd+V stays Finder's own. 3. Pending: explanation of the 10 minute expiry and the Automation permission.
+1. Immediate move on Cmd+V. 2. Cmd+C then Cmd+V stays Finder's own. 3. After the explanation: 10 minutes and the Automation permission approved.
 
 ## Open questions for the owner (original)
 1. Is "nothing moves until Apply" acceptable for Cmd+V, or should a plain paste move immediately (faster, but breaks decision 15)?

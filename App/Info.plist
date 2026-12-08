@@ -35,6 +35,8 @@
 	<string>$(LH_APP_GROUP)</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>LHFinder asks Finder only for your current selection and the folder of the front window, to move files when you press Cmd+X and Cmd+V. Nothing else is read or sent.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>

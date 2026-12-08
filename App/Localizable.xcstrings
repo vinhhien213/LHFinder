@@ -2740,6 +2740,16 @@
           }
         }
       }
+    },
+    "Cut/Paste file trong Finder (⌘X, ⌘V)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut/Paste files in Finder (⌘X, ⌘V)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

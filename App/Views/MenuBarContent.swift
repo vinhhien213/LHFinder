@@ -23,6 +23,8 @@ struct MenuBarContent: View {
         }
         Button("Xem trước cửa sổ đang mở", systemImage: "macwindow.on.rectangle") { state.switcher.toggleAll() }
         Toggle("Xem trước cửa sổ khi rê chuột vào icon Dock", isOn: Binding(get: { state.dockPreview.isOn }, set: { state.dockPreview.setOn($0) }))
+        Toggle("Cut/Paste file trong Finder (⌘X, ⌘V)", isOn: Binding(get: { state.cutPasteEnabled }, set: { state.setCutPasteEnabled($0) }))
+        if state.cutBuffer.count > 0 { Text("Đã cắt \(state.cutBuffer.count) mục") }
         Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {
             ForEach(WindowLayout.allCases, id: \.self) { layout in
                 Button(LocalizedStringKey(layout.title)) {

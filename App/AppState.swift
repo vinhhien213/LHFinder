@@ -103,6 +103,9 @@ final class AppState: ObservableObject {
     let snapAreas = SnapAreas()
     let menuBarHider = MenuBarHider()
     let switcher = WindowSwitcher()
+    @Published var cutBuffer = CutBuffer()
+    @Published var cutPasteEnabled = UserDefaults.standard.bool(forKey: "lhfinder.cutPaste")
+    let cutPasteMonitor = CutPasteMonitor()
     lazy var dockPreview = DockPreview(switcher: switcher)
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
@@ -129,6 +132,7 @@ final class AppState: ObservableObject {
         previewService = PreviewService(state: self)
         snapAreas.onError = { [weak self] in self?.status = $0 }
         installShortcuts()
+        if cutPasteEnabled { setCutPasteEnabled(true) }
         NSApp.servicesProvider = previewService
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }

@@ -112,7 +112,7 @@ extension AppState {
         refreshFolders()
     }
 
-    private func finishTransfer(plan: TransferPlan, items: [TransferItem], destination: URL) {
+    func finishTransfer(plan: TransferPlan, items: [TransferItem], destination: URL) {
         let batchID = UUID().uuidString
         for item in items {
             // best effort: the files are already transferred

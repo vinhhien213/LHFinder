@@ -74,7 +74,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Upload To OneDrive | files | should | blocked |
 | Upload To SFTP / FTP / SMB | files | should | blocked |
 | Compress ZIP and 7z; extract in place or to a folder | files | should | code done (ZIP with system tools, 7z with the bundled 7zz; in the Images & PDF screen) |
-| Cut and paste files with Cmd+X / Cmd+V | finder extras | should | contract proposed in docs/cut-paste-contract.md (real Cmd+X/Cmd+V chosen); waiting for the owner to approve it |
+| Cut and paste files with Cmd+X / Cmd+V | finder extras | should | code done (Cmd+X / Cmd+V in Finder: event tap, Apple Events bridge, immediate move; opt-in toggle in the menu bar; needs Accessibility and Automation; NOT tried against a real Finder) |
 | Remote Connections manager (saved SFTP/FTP/SMB servers) | files | should | blocked |
 | Finder Automation fallback for cloud (File Provider) selections | finder integration | should | blocked |
 
