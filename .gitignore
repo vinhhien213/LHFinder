@@ -1,8 +1,38 @@
+# --- Secrets and signing material: never commit (see SECURITY.md) ---
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+*.p8
+*.cer
+*.keystore
+*.mobileprovision
+*.provisionprofile
+secrets/
+*.secret
+*.secrets
+
+# --- Local machine config ---
 Local.xcconfig
+*.local.xcconfig
+.claude/settings.local.json
+
+# --- Build output and generated files ---
 LHFinder.xcodeproj/
 DerivedData/
 build/
 .build/
 .swiftpm/
 xcuserdata/
+*.xcuserstate
+*.dSYM.zip
+*.dmg
+*.ipa
+.wrangler/
+node_modules/
+
+# --- OS ---
 .DS_Store

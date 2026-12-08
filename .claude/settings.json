@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./Local.xcconfig)",
+      "Read(**/*.p12)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p8)",
+      "Read(**/*.provisionprofile)",
+      "Read(**/*.mobileprovision)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(rm -rf:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo delete:*)",
+      "Edit(./LICENSE)",
+      "Edit(./project.yml)",
+      "Edit(**/*.entitlements)",
+      "Edit(./.gitignore)",
+      "Edit(./.githooks/**)",
+      "Edit(./scripts/check-secrets.sh)",
+      "Edit(./SECURITY.md)",
+      "Edit(./replica/schema-local.sql)",
+      "Edit(./replica/schema-server.sql)",
+      "Edit(./replica/architecture.md)",
+      "Edit(./replica/recon.md)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/agents/**)"
+    ]
+  }
+}

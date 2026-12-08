@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret scan
+        run: scripts/check-secrets.sh --all
+      - name: Package tests
+        run: cd Packages/LHFinderKit && swift test
+      - name: Unsigned build
+        run: |
+          brew install xcodegen
+          cp Local.xcconfig.example Local.xcconfig
+          xcodegen generate
+          xcodebuild -project LHFinder.xcodeproj -scheme LHFinder -configuration Debug \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
