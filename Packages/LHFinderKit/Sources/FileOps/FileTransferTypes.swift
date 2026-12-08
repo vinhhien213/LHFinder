@@ -37,6 +37,8 @@ public enum FileOpsError: Error, Equatable, LocalizedError {
     case destinationNotWritable(URL)
     case insideItself(URL)
     case sameFolder(URL)
+    /// A system or top-level user folder that must never be moved.
+    case protectedItem(URL)
     case changedSinceTransfer(URL)
     case failed(URL, String)
     /// A batch failed and putting the earlier items back failed too; these created files are still there.
@@ -48,6 +50,7 @@ public enum FileOpsError: Error, Equatable, LocalizedError {
         case .destinationNotAFolder(let url): return "\(url.lastPathComponent) không phải là thư mục. Hãy chọn một thư mục khác."
         case .destinationNotWritable(let url): return "Không có quyền ghi vào \(url.lastPathComponent). Hãy chọn thư mục khác."
         case .insideItself(let url): return "Không thể đưa thư mục \(url.lastPathComponent) vào chính nó hoặc thư mục con của nó."
+        case .protectedItem(let url): return "\(url.lastPathComponent) là thư mục hệ thống hoặc thư mục gốc của người dùng nên không thể di chuyển."
         case .sameFolder(let url): return "\(url.lastPathComponent) đã nằm sẵn trong thư mục này."
         case .changedSinceTransfer(let url): return "\(url.lastPathComponent) đã bị sửa sau khi chuyển nên không hoàn tác tự động. Hãy xử lý thủ công."
         case .rollbackIncomplete(let urls):

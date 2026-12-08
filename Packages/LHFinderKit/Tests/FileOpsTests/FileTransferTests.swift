@@ -300,4 +300,18 @@ final class FileTransferTests: XCTestCase {
         XCTAssertEqual(try text(copy), "hello, edited later")
         XCTAssertTrue(trash.trashed.isEmpty)
     }
+
+    func testMovingSystemAndHomeFoldersIsRefusedButCopyingIsAllowed() throws {
+        let dest = FileManager.default.temporaryDirectory.appendingPathComponent("lh-deny-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dest, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dest) }
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        for path in ["/System", "/Applications", "/Users", "/Library", home.path, home.appendingPathComponent("Documents").path,
+                     home.appendingPathComponent("Library").path, "/usr"] where FileManager.default.fileExists(atPath: path) {
+            XCTAssertThrowsError(try FileTransfer.plan(sources: [URL(fileURLWithPath: path)], into: dest, kind: .move), path) {
+                XCTAssertEqual($0 as? FileOpsError, .protectedItem(URL(fileURLWithPath: path)))
+            }
+        }
+        XCTAssertNoThrow(try FileTransfer.plan(sources: [home.appendingPathComponent("Documents")], into: dest, kind: .copy))
+    }
 }

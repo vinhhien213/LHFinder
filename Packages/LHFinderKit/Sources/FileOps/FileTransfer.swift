@@ -25,6 +25,7 @@ public enum FileTransfer {
             guard let attributes = try? FileManager.default.attributesOfItem(atPath: source.path) else {
                 throw FileOpsError.sourceMissing(source)
             }
+            if kind == .move, isProtected(source) { throw FileOpsError.protectedItem(source) }
             if attributes[.type] as? FileAttributeType == .typeDirectory {
                 let own = source.resolvingSymlinksInPath().path
                 if folderPath == own || folderPath.hasPrefix(own + "/") { throw FileOpsError.insideItself(source) }
@@ -48,6 +49,20 @@ public enum FileTransfer {
             items.append(TransferItem(source: source, destination: folder.appendingPathComponent(finalName)))
         }
         return TransferPlan(kind: kind, policy: policy, items: items, skipped: skipped)
+    }
+
+    /// Folders a move must never touch: the system, volume roots and the top-level folders of the home directory.
+    static func isProtected(_ url: URL) -> Bool {
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        let home = FileManager.default.homeDirectoryForCurrentUser.resolvingSymlinksInPath().path
+        let fixed: Set<String> = ["/", "/System", "/Library", "/Applications", "/Users", "/Volumes", "/private", "/usr", "/bin", "/sbin",
+                                  "/etc", "/var", "/opt", "/cores", "/dev", "/tmp", "/Network", "/private/var", "/private/etc", "/private/tmp"]
+        let homeChildren = ["Library", "Desktop", "Documents", "Downloads", "Movies", "Music", "Pictures", "Public", "Applications"]
+        if fixed.contains(path) || path == home { return true }
+        if homeChildren.contains(where: { path == home + "/" + $0 }) { return true }
+        // A volume root such as /Volumes/Backup.
+        let parts = path.split(separator: "/")
+        return parts.count == 2 && parts[0] == "Volumes"
     }
 
     private static func sameFile(_ a: URL, _ b: URL) -> Bool {
