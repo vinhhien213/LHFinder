@@ -40,7 +40,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Find files from anywhere (Option+Space) | search | must | code done (Option+Space panel, index; unverified) |
 | Quick Look for ZIP | preview | should | code done (ZIP entry list in the QLMarkdown extension; unverified in Finder) |
 | Quick Look Markdown and syntax-highlighted code | preview | should | code done (rendered HTML in the QLMarkdown extension; no syntax highlighting for code; unverified in Finder) |
-| MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
+| MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | code done (QLPreviewView shows RAW, PSD, SVG, PDF, AI, EPS, HEIC, WebP, GIF with the system decoders; slideshow every 3 s; formats not individually tried) |
 | Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | code done (rotate, flip, save copy or overwrite with the old file in the Trash; crop exists in the module but has no UI; drawing is in the Capture annotator; background removal and signature todo) |
 | Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | code done (divider + arrow status items, auto re-hide after 20 s; toggle in the menu bar; unverified, no unit test because it is pure AppKit) |
 | Welcome tour with 6 personas and 25 feature cards | onboarding | should | code done (13 feature cards shown once and from the toolbar; no personas) |
@@ -57,7 +57,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | code done (main display to MP4 only; region, window, countdown, webcam, click effects todo) |
 | Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
 | Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; shortcut Cmd+Shift+2; no region) |
-| Copy Text from images selected in Finder | capture | should | todo |
+| Copy Text from images selected in Finder | capture | should | code done (menu bar item reads the images selected in Finder with Vision and copies the text; needs Automation; English text tested only) |
 | Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
 | Dock Preview: hover Dock icon to see and open windows | windows | must | code done (opt-in toggle in the menu bar; hover a Dock icon shows that app's windows with thumbnails; needs Accessibility and Screen Recording; unverified) |
 | Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | code done as a window preview panel on Option+Tab (all windows, thumbnails, click to focus); it does not replace the system Cmd+Tab and it lists only windows on the current Space; unverified |

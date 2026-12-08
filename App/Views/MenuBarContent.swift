@@ -30,6 +30,7 @@ struct MenuBarContent: View {
             Button("Thêm vào Khay tạm") { state.useFinderSelection(for: .tray); openMain() }
             Button("Xem trước") { state.useFinderSelection(for: .preview); openMain() }
         }
+        Button("Chép chữ từ ảnh đang chọn trong Finder", systemImage: "text.viewfinder") { state.copyTextFromFinderImages() }
         Toggle("Cut/Paste file trong Finder (⌘X, ⌘V)", isOn: Binding(get: { state.cutPasteEnabled }, set: { state.setCutPasteEnabled($0) }))
         if state.cutBuffer.count > 0 { Text("Đã cắt \(state.cutBuffer.count) mục") }
         Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {

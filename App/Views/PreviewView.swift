@@ -19,6 +19,8 @@ private struct PreviewContent: View {
             }
             HStack {
                 Button("Chọn file…", systemImage: "plus") { model.choose() }
+                Button(model.slideshow ? "Dừng trình chiếu" : "Trình chiếu", systemImage: model.slideshow ? "stop.fill" : "play.fill") { model.toggleSlideshow() }
+                    .disabled(model.files.count < 2)
                 if model.selected != nil {
                     Button("Bỏ file này", systemImage: "minus") { if let url = model.selected { model.remove(url) } }
                     Button("Xóa danh sách") { model.clear() }

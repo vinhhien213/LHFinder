@@ -9,6 +9,8 @@ final class PreviewModel: ObservableObject {
     @Published var selected: URL? { didSet { pendingEdits = [] } }
     @Published private(set) var pendingEdits: [ImageEdit] = []
     @Published var message: String?
+    @Published private(set) var slideshow = false
+    private var slideshowTimer: Timer?
 
     /// Adds files that exist (folders are skipped) and selects the first new one.
     func add(_ urls: [URL]) {
@@ -27,6 +29,7 @@ final class PreviewModel: ObservableObject {
     }
 
     func clear() {
+        slideshowTimer?.invalidate(); slideshow = false
         files = []
         selected = nil
     }
@@ -41,6 +44,24 @@ final class PreviewModel: ObservableObject {
     var canEdit: Bool {
         guard let ext = selected?.pathExtension.lowercased() else { return false }
         return ["png", "jpg", "jpeg", "heic", "tiff", "gif", "bmp"].contains(ext)
+    }
+
+    /// Steps through the files every few seconds; stops by itself at the last one.
+    func toggleSlideshow(interval: TimeInterval = 3) {
+        slideshowTimer?.invalidate()
+        guard !slideshow, files.count > 1 else { slideshow = false; return }
+        slideshow = true
+        if selected == nil || selected == files.last { selected = files.first }
+        slideshowTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.advance() }
+        }
+    }
+
+    private func advance() {
+        guard let current = selected, let index = files.firstIndex(of: current), index + 1 < files.count else {
+            slideshowTimer?.invalidate(); slideshow = false; return
+        }
+        selected = files[index + 1]
     }
 
     func queue(_ edit: ImageEdit) { pendingEdits.append(edit) }

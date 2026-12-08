@@ -1,6 +1,8 @@
 import AppKit
 import Core
 import FileOps
+import CaptureKit
+import UniformTypeIdentifiers
 
 /// Cmd+X / Cmd+V in Finder (see docs/cut-paste-contract.md). Cut remembers the selection; paste moves it right away
 /// into the front Finder folder with keep-both on clashes, all-or-nothing, and undoable from History.
@@ -84,6 +86,26 @@ extension AppState {
             case .preview: openPreview(urls)
             }
             NSApp.activate(ignoringOtherApps: true)
+        } catch {
+            status = error.localizedDescription
+        }
+    }
+}
+
+extension AppState {
+    /// Reads the text of the images selected in Finder (on this Mac, with Vision) and puts it on the clipboard.
+    func copyTextFromFinderImages() {
+        do {
+            let images = try FinderBridge.selection().map { URL(fileURLWithPath: $0) }
+                .filter { (try? $0.resourceValues(forKeys: [.contentTypeKey]).contentType)?.conforms(to: .image) == true }
+            guard !images.isEmpty else { status = "Finder chưa chọn ảnh nào."; return }
+            status = "Đang đọc chữ từ \(images.count) ảnh…"
+            Task {
+                let texts = await Task.detached(priority: .userInitiated) { images.compactMap { try? TextRecognizer.recognize($0) }.filter { !$0.isEmpty } }.value
+                guard !texts.isEmpty else { status = "Không thấy chữ nào trong ảnh."; return }
+                Tools.copy(texts.joined(separator: "\n\n"))
+                status = "Đã chép chữ từ \(texts.count) ảnh vào clipboard."
+            }
         } catch {
             status = error.localizedDescription
         }

@@ -2760,6 +2760,36 @@
           }
         }
       }
+    },
+    "Trình chiếu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slideshow"
+          }
+        }
+      }
+    },
+    "Dừng trình chiếu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop slideshow"
+          }
+        }
+      }
+    },
+    "Chép chữ từ ảnh đang chọn trong Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy text from images selected in Finder"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
