@@ -2,7 +2,7 @@
 
 Goal given by the owner: finish all must and should features so the app runs; note blocked items for one decision.
 
-## Done (one commit per function, `make check` 244 tests green, `make build` succeeds)
+## Done (one commit per function, `make check` 245 tests green, `make build` succeeds)
 - Wave 1 logic and screens: PDF tools, duplicates, junk, storage bars, history undo, snippets, Keep Awake, Quick Controls, HEIC, Cull, local index search with an Option+Space panel, menu bar launcher.
 - Wave 2: Drop Tray persists (`TrayStore`), Permissions screen (`PermissionChecker`), Preview screen plus Services entry "Open with LHFinder Preview", `lhfinder://` links (`DeepLink`), FinderSync watches mounted volumes, Merge PDFs reorder/remove.
 - Wave 3 (code + unit tests of the parts that do not need permissions): screenshot, window capture, screen OCR (`ScreenCapture`, `ScreenshotFile`), Media Tools (`MediaConverter`), window placement (`WindowLayout`, `WindowMover`).
@@ -13,7 +13,7 @@ History, Cleanup, PDF, Utilities, Cull, Quick Find (Option+Space), Preview, Perm
 
 ## Open notes
 - Security re-review after the fixes was not run; reviewer notes N1 (system-folder deny list for Move sources), N3, N4, N5 stay open.
-- `PDFMerger.merge` does not refuse an existing output yet.
+- (Fixed) `PDFMerger.merge` now refuses an existing output and never overwrites an input.
 - Cancel is not wired in the transfer UI.
 - Media Tools live in CaptureKit because a new module needs a protected `project.yml` edit.
 - CI has never run (runner `macos-15` is a guess). About 60 commits are local only; `git push` needs the owner's approval.

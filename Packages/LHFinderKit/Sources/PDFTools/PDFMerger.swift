@@ -29,8 +29,9 @@ public enum PDFToolsError: Error, LocalizedError, Equatable {
 /// Moved from the MVP's `Tools.mergePDFs`; the failure is now a typed error.
 public enum PDFMerger {
     /// - Returns: the number of pages written. Unreadable inputs are skipped.
-    /// - Throws: `PDFToolsError.noReadablePages` when nothing could be read or written.
+    /// - Throws: `PDFToolsError.outputExists` when the output is already there (this also protects an input), or `PDFToolsError.noReadablePages` when nothing could be read or written.
     public static func merge(_ urls: [URL], to output: URL) throws -> Int {
+        guard !FileManager.default.fileExists(atPath: output.path) else { throw PDFToolsError.outputExists(output) }
         let merged = PDFDocument()
         var pageCount = 0
         for url in urls {

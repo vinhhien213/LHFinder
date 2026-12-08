@@ -29,6 +29,15 @@ final class PDFMergerTests: XCTestCase {
         XCTAssertEqual(PDFDocument(url: out)?.pageCount, 5)
     }
 
+    func testAnExistingOutputIsRefusedAndLeftUntouched() throws {
+        let a = try makePDF("a.pdf", pages: 1), b = try makePDF("b.pdf", pages: 1)
+        let existing = try makePDF("out.pdf", pages: 5)
+        XCTAssertThrowsError(try PDFMerger.merge([a, b], to: existing)) { XCTAssertEqual($0 as? PDFToolsError, .outputExists(existing)) }
+        XCTAssertEqual(PDFDocument(url: existing)?.pageCount, 5)
+        XCTAssertThrowsError(try PDFMerger.merge([a, b], to: a), "an input must never be overwritten by its own merge")
+        XCTAssertEqual(PDFDocument(url: a)?.pageCount, 1)
+    }
+
     func testInputsAreNeverModified() throws {
         let a = try makePDF("a.pdf", pages: 1), b = try makePDF("b.pdf", pages: 1)
         let before = (try Data(contentsOf: a), try Data(contentsOf: b))

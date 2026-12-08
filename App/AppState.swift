@@ -214,7 +214,13 @@ final class AppState: ObservableObject {
         panel.nameFieldStringValue = "LHFinder-merged.pdf"
         panel.message = "Chọn nơi lưu PDF đã gộp"
         guard panel.runModal() == .OK, let output = panel.url else { return }
+        guard !pdfFiles.contains(where: { $0.resolvingSymlinksInPath() == output.resolvingSymlinksInPath() }) else {
+            status = "Không thể lưu đè lên một file đang được gộp. Chọn tên khác."
+            return
+        }
         do {
+            // The save panel already asked about replacing; the old file goes to the Trash (recoverable) because the merger never overwrites.
+            if FileManager.default.fileExists(atPath: output.path) { try FileManager.default.trashItem(at: output, resultingItemURL: nil) }
             let pages = try PDFMerger.merge(pdfFiles, to: output)
             status = "Đã gộp \(pages) trang thành \(output.lastPathComponent)."
             NSWorkspace.shared.activateFileViewerSelecting([output])
