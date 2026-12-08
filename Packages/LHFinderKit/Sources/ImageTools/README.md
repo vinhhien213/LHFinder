@@ -19,3 +19,6 @@ Batch image export. Originals are never modified; outputs are new files in a fol
 
 ## Formats
 JPEG, PNG and HEIC (`ImageConverter.canWriteHEIC` tells whether this Mac has an encoder; HEIC input is read by AppKit). WebP is not supported: it needs the libwebp helper (decision 7), not yet added.
+
+## Cull Photo
+`CullSession(photos:)`: keep, reject, 0-5 stars, next/previous/jump, comparison partner, summary, `applyRejects(using:)` (the caller supplies the Trash; stops at the first failure and keeps untrashed photos in the session). Codable so a session can be saved. 10 tests.
