@@ -49,3 +49,21 @@ extension AppState {
         NSApp.activate(ignoringOtherApps: true)   // the user just chose this in Finder on purpose
     }
 }
+
+/// lhfinder:// links (see Core.DeepLink): they only open a screen or fill the search box.
+extension AppState {
+    func handle(url: URL) {
+        guard let link = DeepLink.parse(url) else {
+            status = "Bỏ qua liên kết lhfinder:// không hợp lệ."
+            return
+        }
+        switch link {
+        case .open(let screen):
+            if let target = AppSection.allCases.first(where: { $0.slug == screen }) { section = target }
+        case .search(let query):
+            indexSearch.prefill = query
+            section = .quickFind
+        }
+        NSApp.activate(ignoringOtherApps: true)
+    }
+}

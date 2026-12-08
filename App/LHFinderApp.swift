@@ -10,6 +10,7 @@ struct LHFinderApp: App {
             ContentView()
                 .environmentObject(state)
                 .frame(minWidth: 980, minHeight: 640)
+                .onOpenURL { state.handle(url: $0) }
         }
         .windowStyle(.titleBar)
 

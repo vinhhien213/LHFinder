@@ -27,6 +27,26 @@ enum AppSection: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Stable lowercase name used by lhfinder:// links (see Core.DeepLink.screens).
+    var slug: String {
+        switch self {
+        case .dashboard: return "dashboard"
+        case .tray: return "tray"
+        case .rename: return "rename"
+        case .transfer: return "transfer"
+        case .history: return "history"
+        case .cleanup: return "cleanup"
+        case .pdf: return "pdf"
+        case .productivity: return "productivity"
+        case .cull: return "cull"
+        case .quickFind: return "quickfind"
+        case .media: return "media"
+        case .search: return "search"
+        case .system: return "system"
+        case .permissions: return "permissions"
+        }
+    }
+
     var icon: String {
         switch self {
         case .dashboard: return "square.grid.2x2"

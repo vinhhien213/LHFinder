@@ -16,6 +16,8 @@ final class IndexSearchModel: ObservableObject {
     @Published private(set) var results: IndexResults?
     @Published private(set) var busy = false
     @Published var message: String?
+    /// Text from a lhfinder://search link; the view moves it into the search box once.
+    @Published var prefill: String?
     private var worker: Worker?
     private static let key = "lhfinder.indexedFolders"
 

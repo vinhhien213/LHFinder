@@ -7,9 +7,17 @@ struct IndexSearchView: View {
 
     private var model: IndexSearchModel { state.indexSearch }
 
+    private func takePrefill() {
+        guard let text = model.prefill else { return }
+        query = text
+        model.prefill = nil
+    }
+
     var body: some View {
         Page(title: "Tìm nhanh", subtitle: "Tìm theo tên và nội dung (file text nhỏ, PDF) trong các thư mục đã lập chỉ mục. Chỉ mục nằm trên máy. Phím tắt toàn cục: Option+Space.") {
             IndexSearchContent(model: model, query: $query)
+                .onAppear { takePrefill() }
+                .onChange(of: model.prefill) { _, _ in takePrefill() }
         }
     }
 }
