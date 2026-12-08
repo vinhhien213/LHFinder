@@ -1,17 +1,18 @@
 name: CI
-# CI is PAUSED by the owner's decision (2026-12-08): manual runs only (Actions tab > Run workflow).
-# The first automatic run failed before any step with "The configuration
-# 'macos-14-arm64-us-xl' is not supported" (cause not confirmed). To resume, restore the
-# push and pull_request triggers and fix the runner label first. See .ai/decisions.md.
+# Re-enabled by the owner on 2026-12-08. The first run (macos-14) failed before any step with
+# "The configuration 'macos-14-arm64-us-xl' is not supported" (cause not confirmed).
+# The runner label below is an untested guess: check the first run and adjust.
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
   check:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Secret scan
