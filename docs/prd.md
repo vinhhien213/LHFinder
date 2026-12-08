@@ -46,5 +46,5 @@ Free-team signing limits; permission (TCC) friction; window features are fragile
 
 ## 9. Open questions
 1. Quick Share model: self-hosted per user (proposed). Confirm.
-2. Make the repository public, and when.
+2. ~~Make the repository public~~ Decided 2026-12-08: private until the app is finished; public only when the owner says it is complete (`.ai/decisions.md` #13).
 3. Primary user and success measures (above).
