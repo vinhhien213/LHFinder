@@ -75,3 +75,5 @@ Copy progress UI, merging two folders with the same name (v1 treats it as a conf
 `Packages/LHFinderKit/Tests/FileOpsTests` (6 `BatchRename` tests and 22 `FileTransfer` tests). Not covered: a move across two volumes (no second volume in the test environment) and the real `SystemTrash`.
 
 - `Treemap.layout(sizes:in:)` : squarified treemap cells (`TreemapCell`) with areas proportional to sizes; used by the Cleanup storage view.
+
+- `ZipArchiver.compress(_:to:)` and `extract(_:to:)` (system `zip` and `ditto`; never overwrites; extraction refuses absolute or `..` entries before writing anything; FileOps now depends on Core for `ZipListing`). 7z is still blocked on the 7-Zip helper.

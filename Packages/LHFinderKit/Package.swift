@@ -16,7 +16,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "Core", exclude: ["README.md"]),
-        .target(name: "FileOps", exclude: ["README.md"]),
+        .target(name: "FileOps", dependencies: ["Core"], exclude: ["README.md"]),
         .target(name: "ImageTools", exclude: ["README.md"]),
         .target(name: "PDFTools", exclude: ["README.md"]),
         .target(name: "SearchKit", exclude: ["README.md"]),

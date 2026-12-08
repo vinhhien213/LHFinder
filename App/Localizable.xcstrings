@@ -2580,6 +2580,36 @@
           }
         }
       }
+    },
+    "ZIP: nén và giải nén": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP: compress and extract"
+          }
+        }
+      }
+    },
+    "Nén file hoặc thư mục…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress files or folders…"
+          }
+        }
+      }
+    },
+    "Giải nén ZIP…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract ZIP…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

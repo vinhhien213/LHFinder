@@ -73,7 +73,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Upload To Google Drive | files | should | blocked |
 | Upload To OneDrive | files | should | blocked |
 | Upload To SFTP / FTP / SMB | files | should | blocked |
-| Compress ZIP and 7z; extract in place or to a folder | files | should | blocked |
+| Compress ZIP and 7z; extract in place or to a folder | files | should | partly done (ZIP compress and extract with system tools, in the Images & PDF screen; 7z blocked on the 7-Zip helper) |
 | Cut and paste files with Cmd+X / Cmd+V | finder extras | should | blocked |
 | Remote Connections manager (saved SFTP/FTP/SMB servers) | files | should | blocked |
 | Finder Automation fallback for cloud (File Provider) selections | finder integration | should | blocked |

@@ -42,6 +42,8 @@ struct MediaView: View {
 
             AudioVideoBox()
 
+            ZipBox()
+
             GroupBox("PDF: gộp nhiều file thành một") {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
