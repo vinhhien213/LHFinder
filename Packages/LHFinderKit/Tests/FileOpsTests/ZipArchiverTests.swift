@@ -62,4 +62,35 @@ final class ZipArchiverTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: dir.appendingPathComponent("target/evil.txt").path))
         XCTAssertFalse(fm.fileExists(atPath: out.path))
     }
+
+    private func zipWithSymlink() throws -> URL {
+        let src = dir.appendingPathComponent("link-src")
+        try fm.createDirectory(at: src, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(atPath: src.appendingPathComponent("escape").path, withDestinationPath: "/etc")
+        let zip = dir.appendingPathComponent("link.zip")
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/zip")
+        p.arguments = ["-y", "-r", "-q", zip.path, "escape"]
+        p.currentDirectoryURL = src
+        try p.run(); p.waitUntilExit()
+        return zip
+    }
+
+    func testSymlinkEntriesAreFlaggedAndRefusedOnExtract() throws {
+        let zip = try zipWithSymlink()
+        XCTAssertEqual(try ZipListing.entries(at: zip).first?.isSymlink, true)
+        let out = dir.appendingPathComponent("out-link")
+        XCTAssertThrowsError(try ZipArchiver.extract(zip, to: out)) { XCTAssertEqual($0 as? ZipError, .unsafeEntry("escape")) }
+        XCTAssertFalse(fm.fileExists(atPath: out.path))
+    }
+
+    func testFullListingDoesNotTruncateAndRefusesTooManyEntries() throws {
+        let many = dir.appendingPathComponent("many")
+        try fm.createDirectory(at: many, withIntermediateDirectories: true)
+        for n in 0..<5 { try "x".write(to: many.appendingPathComponent("f\(n).txt"), atomically: true, encoding: .utf8) }
+        let zip = dir.appendingPathComponent("many.zip")
+        try ZipArchiver.compress([many], to: zip)
+        XCTAssertEqual(try ZipListing.allEntries(at: zip, maxCount: 100).count, 6)
+        XCTAssertThrowsError(try ZipListing.allEntries(at: zip, maxCount: 3)) { XCTAssertEqual($0 as? ZipListingError, .tooManyEntries) }
+    }
 }

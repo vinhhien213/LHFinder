@@ -2,13 +2,14 @@ import Foundation
 import Core
 
 public enum ZipError: Error, Equatable, LocalizedError {
-    case outputExists(URL), nothingToCompress, unsafeEntry(String), failed(String)
+    case outputExists(URL), nothingToCompress, unsafeEntry(String), tooLarge, failed(String)
 
     public var errorDescription: String? {
         switch self {
         case .outputExists(let url): return "\(url.lastPathComponent) đã tồn tại; chọn tên khác."
         case .nothingToCompress: return "Không có gì để nén."
         case .unsafeEntry(let name): return "File ZIP chứa đường dẫn không an toàn (\(name)); không giải nén."
+        case .tooLarge: return "File ZIP quá lớn khi giải nén (quá nhiều mục hoặc dung lượng); không giải nén."
         case .failed(let reason): return "Thao tác ZIP thất bại: \(reason)"
         }
     }
@@ -37,14 +38,31 @@ public enum ZipArchiver {
         if !FileManager.default.fileExists(atPath: zip.path) { throw ZipError.failed("không tạo được file") }
     }
 
-    /// Extracts into `folder` (created if needed). Refuses archives with absolute or `..` entries.
+    public static let maxExtractEntries = 100_000
+    public static let maxExtractBytes: UInt64 = 50 * 1024 * 1024 * 1024
+
+    /// Extracts into `folder` (created if needed). Checks every entry first: refuses absolute or `..` paths,
+    /// symbolic links, too many entries and too large a declared size. A failed extraction removes what it created.
     public static func extract(_ zip: URL, to folder: URL) throws {
-        for entry in try ZipListing.entries(at: zip) {
+        let entries: [ZipEntry]
+        do { entries = try ZipListing.allEntries(at: zip, maxCount: maxExtractEntries) }
+        catch ZipListingError.tooManyEntries { throw ZipError.tooLarge }
+        var total: UInt64 = 0
+        for entry in entries {
             let parts = entry.path.split(separator: "/", omittingEmptySubsequences: false)
-            if entry.path.hasPrefix("/") || parts.contains("..") { throw ZipError.unsafeEntry(entry.path) }
+            if entry.path.hasPrefix("/") || parts.contains("..") || entry.isSymlink || entry.path.contains("\\") {
+                throw ZipError.unsafeEntry(entry.path)
+            }
+            total += entry.size
+            if total > maxExtractBytes { throw ZipError.tooLarge }
         }
+        let existed = FileManager.default.fileExists(atPath: folder.path)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try run("/usr/bin/ditto", ["-x", "-k", zip.path, folder.path], cwd: nil)
+        do { try run("/usr/bin/ditto", ["-x", "-k", zip.path, folder.path], cwd: nil) }
+        catch {
+            if !existed { try? FileManager.default.removeItem(at: folder) }   // only the folder this call created
+            throw error
+        }
     }
 
     private static func run(_ tool: String, _ arguments: [String], cwd: URL?) throws {
