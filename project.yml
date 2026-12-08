@@ -1,0 +1,109 @@
+name: LHFinder
+options:
+  bundleIdPrefix: com.lhfinder
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.0"
+configFiles:
+  Debug: Local.xcconfig      # not committed; holds LH_TEAM_ID (see Local.xcconfig.example)
+  Release: Local.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: $(LH_TEAM_ID)
+    ENABLE_HARDENED_RUNTIME: NO
+    LH_APP_GROUP: $(TeamIdentifierPrefix)com.lhfinder.app
+packages:
+  LHFinderKit:
+    path: Packages/LHFinderKit
+targets:
+  LHFinder:
+    type: application
+    platform: macOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lhfinder.app
+        PRODUCT_NAME: LHFinder
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: LHFinder
+        CFBundleDisplayName: LHFinder
+        LSMinimumSystemVersion: "14.0"
+        LHAppGroupID: $(LH_APP_GROUP)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.lhfinder.app
+            CFBundleURLSchemes: [lhfinder]
+    entitlements:
+      path: App/LHFinder.entitlements
+      properties:
+        com.apple.security.application-groups: [$(LH_APP_GROUP)]
+    dependencies:
+      - package: LHFinderKit
+        product: Core
+      - package: LHFinderKit
+        product: FileOps
+      - target: FinderSyncExt
+        embed: true
+      - target: QLMarkdown
+        embed: true
+  FinderSyncExt:
+    type: app-extension
+    platform: macOS
+    sources: [Extensions/FinderSyncExt]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lhfinder.app.sync
+        PRODUCT_NAME: FinderSyncExt
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: Extensions/FinderSyncExt/Info.plist
+      properties:
+        CFBundleName: LHFinder Finder Extension
+        LHAppGroupID: $(LH_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.FinderSync
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FinderSync
+    entitlements:
+      path: Extensions/FinderSyncExt/FinderSyncExt.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [$(LH_APP_GROUP)]
+    dependencies:
+      - package: LHFinderKit
+        product: Core
+  QLMarkdown:
+    type: app-extension
+    platform: macOS
+    sources: [Extensions/QLMarkdown]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lhfinder.app.markdown-preview
+        PRODUCT_NAME: QLMarkdown
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: Extensions/QLMarkdown/Info.plist
+      properties:
+        CFBundleName: LHFinder Markdown Preview
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewProvider
+          NSExtensionAttributes:
+            QLSupportedContentTypes: [net.daringfireball.markdown]
+            QLIsDataBasedPreview: true
+    entitlements:
+      path: Extensions/QLMarkdown/QLMarkdown.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+schemes:
+  LHFinder:
+    build:
+      targets:
+        LHFinder: all
+    run:
+      config: Debug

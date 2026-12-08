@@ -1,0 +1,8 @@
+Local.xcconfig
+LHFinder.xcodeproj/
+DerivedData/
+build/
+.build/
+.swiftpm/
+xcuserdata/
+.DS_Store

@@ -1,0 +1,94 @@
+feature,area,priority,original,clone,notes
+Finder toolbar button and context menu with tools matching the selected file type,finder integration,must,yes,no,core entry point
+Quick Actions on iCloud Drive / USB / network / external drives,finder integration,must,yes,no,
+Menu bar icon with tool launcher,menu bar,must,yes,no,
+Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings,onboarding,must,yes,no,per FAQ; also needs stable signing identity so TCC grants survive rebuilds
+7-day trial then license activation in app,licensing,must,yes,skip,"dropped by owner: open source, no payments or licence"
+One license on 2 Macs with in-app transfer,licensing,should,yes,skip,"dropped by owner: open source, no payments or licence"
+Interface in Vietnamese and English,settings,must,yes,no,
+Drop Tray (collect files while dragging; shake or hold key to open; Space preview),files,must,yes,no,
+Quick Share: upload and copy a link (built-in service or own storage),files,should,yes,no,"self-hosted Worker; GitHub v2.0: one link for many files, auto-ZIP, expiry, manage links. Moved from must to should (needs the Worker)."
+Upload To Google Drive,files,should,yes,no,official API only
+Upload To OneDrive,files,should,yes,no,official API only
+Upload To SFTP / FTP / SMB,files,should,yes,no,DMG: Remote Connections (add/delete saved connections) confirmed
+Copy To / Move To favorite and recent folders,files,must,yes,no,
+Folder Sync on a schedule (two folders),files,could,yes,no,
+Compress ZIP and 7z; extract in place or to a folder,files,should,yes,no,
+Merge split Google Drive ZIP downloads,files,could,yes,no,
+Batch Rename with pattern + preview + undo,finder extras,must,yes,no,
+Cut and paste files with Cmd+X / Cmd+V,finder extras,should,yes,no,
+Find files from anywhere (Option+Space),search,must,yes,no,
+AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches),search,should,yes,no,on-device; index built on click
+Create new file (Text / Markdown / Word / Excel) in current folder,finder extras,could,yes,no,site claim only: 0 mentions in 96 GitHub release notes and in DMG 2.2.179 strings - ask owner
+Copy paths / filenames / cd commands / escaped paths,finder extras,should,yes,no,"confirmed by GitHub notes v1.5 (Copy Paths, plain text on macOS 27)"
+Open Terminal here,finder extras,could,yes,no,site claim only: 0 mentions in 96 GitHub release notes and in DMG 2.2.179 strings - ask owner
+Show / hide hidden files,finder extras,could,yes,no,"confirmed: ""Show hidden files"" string"
+Folder sizes and drive analysis,finder extras,could,yes,no,"confirmed: Analyze Storage with Sunburst + Treemap, scan history and comparison, reviewed cleanup (v2.0)"
+Find duplicates (move extras to Trash),finder extras,should,yes,no,"confirmed by GitHub notes v1.3 (""duplicate detection"")"
+Clean junk files (scan then Trash),finder extras,should,yes,no,site claim only: 0 mentions in 96 GitHub release notes and in DMG 2.2.179 strings - ask owner
+History and undo for renames and moves,finder extras,should,yes,no,
+Folder Lock (password + encrypted contents),finder extras,could,yes,no,DMG: keychain group ...secure-lock confirmed; main app not sandboxed
+Write protection for files / folder trees,finder extras,could,yes,no,site claim only: 0 mentions in 96 GitHub release notes and in DMG 2.2.179 strings - ask owner
+Quick Look for ZIP,preview,should,yes,no,"DMG: handled by Markdown preview extension; also 7z, rar, tar.gz"
+Quick Look Markdown and syntax-highlighted code,preview,should,yes,no,"DMG: also MDX, Quarto, RMarkdown; code via DeveloperPreview ext (json xml csv yaml toml log swift fonts sqlite)"
+Quick Look folders (toggle in Settings > Quick Look),preview,could,yes,no,DMG: separate MFinderFolderPreview extension (public.folder)
+MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow,preview,must,yes,no,
+Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup),preview,should,yes,no,
+Cull Photo (P keep / X reject / stars / compare two / grid view),photos,should,yes,no,"DMG keys: P pick, X reject, U clear, 0-5 rate, Shift+P/X/U mark+next, G grid, S single, Shift+Cmd+C compare, L loupe"
+Image Tools: batch crop draw watermark collage,photos,could,yes,no,
+EXIF Frame (canvas ratios + templates + export size),photos,could,yes,no,
+Batch compress / resize / convert images (HEIC JPEG WebP),photos,should,yes,no,
+Watermark images and PDFs in batch,photos,could,yes,no,
+PDF Tools: annotate highlight edit text reorder crop split remove blank pages,pdf,should,yes,no,
+PDF compression (Reduce Size) with verification,pdf,should,yes,no,
+OCR to make scanned PDFs searchable,pdf,should,yes,no,
+Protect PDF: password / redaction / metadata removal,pdf,could,yes,no,
+Export from PDF: pages to images / extract images / page numbers,pdf,could,yes,no,
+Create PDF from images,pdf,should,yes,no,
+Word / Excel / PowerPoint to PDF with merge option,pdf,could,yes,no,
+Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur,capture,must,yes,no,
+Window capture with shadow (Space during capture),capture,should,yes,no,
+Scrolling capture (manual or auto stitch),capture,should,yes,no,
+Screen recording: screen / region / window + countdown + webcam + click effects,capture,must,yes,no,"DMG: labelled ""Preview"" (beta) in menu; mic, system audio and separate webcam track need TCC prompts"
+Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF,capture,should,yes,no,
+Screen OCR (Cmd+Shift+2) keeping lines and tables,capture,must,yes,no,
+Read QR codes and barcodes in Screen OCR (links / VietQR / Wi-Fi) with setting,capture,could,yes,no,site notes 2.2.184; not in DMG 2.2.179 (expected)
+Copy Text from images selected in Finder,capture,should,yes,no,
+Media Tools: convert / compress / resize / watermark video / extract audio,media,should,yes,no,
+Edit Video: trim / zoom / export,media,could,yes,no,
+Audio Tools: convert / trim on waveform / join / normalize,media,could,yes,no,
+Edit music tags and cover art (MP3 M4A FLAC),media,could,yes,no,
+Dock Preview: hover Dock icon to see and open windows,windows,must,yes,no,needs Accessibility + Screen Recording
+Dock Peek: show window in its real position,windows,could,yes,no,
+Window Preview on Cmd+Tab incl. other Spaces and displays,windows,must,yes,no,
+Snap Areas: drag to edge or corner to tile; custom zones per display,windows,should,yes,no,
+Window placement shortcuts (halves corners full custom),windows,should,yes,no,
+Click Dock icon to minimize,windows,could,yes,no,
+Menu Bar Icons hide behind an arrow and auto re-hide,menu bar,should,yes,no,
+Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons),menu bar,should,yes,no,
+Keep Awake for a duration or indefinitely,menu bar,should,yes,no,
+System monitor: CPU/GPU temp and usage / memory,menu bar,could,yes,no,
+Network speeds and speed test,menu bar,could,yes,no,
+Disk free space and battery health,menu bar,could,yes,no,
+Screen-edge Notes,menu bar,could,yes,no,DMG catalog: hover screen edge; Cmd+Option+N = new note
+Mouse: smooth scrolling + direction + trackpad settings,mouse,could,yes,no,
+Mouse button gestures and action-name card toggle,mouse,could,yes,no,DMG: gesture engine strings confirmed
+Display control: Disconnect built-in display / DDC dimming,displays,could,yes,no,DMG: Displays panel strings (17) confirmed; private display APIs resolved at run time
+Clipboard History,menu bar,could,yes,no,confirmed in DMG 2.2.179: draggable panel with fixed position
+Export Diagnostics,settings,could,yes,no,mentioned in 2.2.178 notes
+Hosted Quick Share storage and licence backend (their servers and customer data),backend,could,yes,skip,replaced by a self-hosted Worker + R2 the user deploys (see architecture.md)
+"Snippets: saved text in folders, compact menu at the text cursor, import from file",productivity,should,yes,no,"GitHub: groups, shortcut search, accent-free Vietnamese search, image snippets (paste with Cmd+V); not on site"
+Remote Connections manager (saved SFTP/FTP/SMB servers),files,should,yes,no,DMG only; ties to Upload To
+Eject disks / disk images / network volumes (single and all),menu bar,could,yes,no,DMG only
+"Recording: keystroke overlay, mic, system audio, separate webcam track",capture,should,yes,no,"DMG usage strings + Info.plist; Microphone, Camera, Audio Capture permissions"
+Clean keyboard / Lock Screen helper mode,menu bar,could,yes,no,DMG string only; scope unverified
+Mouse device catalog (96 models) for button mapping,mouse,could,yes,no,DMG MouseCatalog.json; upstream refs LinearMouse/libratbag
+Welcome tour with 6 personas and 25 feature cards,onboarding,should,yes,no,DMG WelcomeCatalog.json
+Sparkle auto-update from appcast (EdDSA signed),distribution,must,yes,skip,"no paid Apple Developer account, internal builds only; revisit with notarization"
+Office to PDF via AppleScript automation of Word/Excel/PowerPoint,pdf,could,yes,no,DMG: needs Apple Events permission and Office installed
+Services menu: MFinder Actions... and Open with MFinder Preview,finder integration,should,yes,no,DMG ServicesMenu.strings
+"URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft)",integrations,should,yes,no,DMG Info.plist
+"Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup",finder extras,should,yes,no,GitHub v2.0; Radix-derived
+"Safe update: postpone install while file ops, sync, uploads or locked sessions are active",distribution,should,yes,skip,depends on auto-update; skipped with Sparkle
+"Merge PDFs: drag files or folders, reorder, remove",pdf,should,yes,no,GitHub v1.5.1
+Finder Automation fallback for cloud (File Provider) selections,finder integration,should,yes,no,GitHub v1.6.0

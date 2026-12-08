@@ -1,0 +1,2 @@
+// Copy to Local.xcconfig and set your own Apple team id (Xcode > Settings > Accounts).
+LH_TEAM_ID = YOURTEAMID
