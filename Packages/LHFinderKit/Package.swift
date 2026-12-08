@@ -7,14 +7,17 @@ let package = Package(
     products: [
         .library(name: "Core", targets: ["Core"]),
         .library(name: "FileOps", targets: ["FileOps"]),
-        .library(name: "ImageTools", targets: ["ImageTools"])
+        .library(name: "ImageTools", targets: ["ImageTools"]),
+        .library(name: "PDFTools", targets: ["PDFTools"])
     ],
     targets: [
         .target(name: "Core", exclude: ["README.md"]),
         .target(name: "FileOps", exclude: ["README.md"]),
-        .target(name: "ImageTools"),
+        .target(name: "ImageTools", exclude: ["README.md"]),
+        .target(name: "PDFTools", exclude: ["README.md"]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "FileOpsTests", dependencies: ["FileOps"]),
-        .testTarget(name: "ImageToolsTests", dependencies: ["ImageTools"])
+        .testTarget(name: "ImageToolsTests", dependencies: ["ImageTools"]),
+        .testTarget(name: "PDFToolsTests", dependencies: ["PDFTools"])
     ]
 )

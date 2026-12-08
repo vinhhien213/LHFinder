@@ -49,6 +49,8 @@ targets:
         product: FileOps
       - package: LHFinderKit
         product: ImageTools
+      - package: LHFinderKit
+        product: PDFTools
       - target: FinderSyncExt
         embed: true
       - target: QLMarkdown

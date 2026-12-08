@@ -2,11 +2,11 @@ import Foundation
 import Combine
 import AppKit
 import UniformTypeIdentifiers
-import PDFKit
 import Vision
 import Core
 import FileOps
 import ImageTools
+import PDFTools
 
 enum AppSection: String, CaseIterable, Identifiable {
     case dashboard = "Tổng quan"
@@ -153,7 +153,7 @@ final class AppState: ObservableObject {
         panel.message = "Chọn nơi lưu PDF đã gộp"
         guard panel.runModal() == .OK, let output = panel.url else { return }
         do {
-            let pages = try Tools.mergePDFs(pdfFiles, to: output)
+            let pages = try PDFMerger.merge(pdfFiles, to: output)
             status = "Đã gộp \(pages) trang thành \(output.lastPathComponent)."
             NSWorkspace.shared.activateFileViewerSelecting([output])
         } catch {
@@ -246,25 +246,6 @@ enum Tools {
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-i", "-c"]
         try? process.run()
-    }
-
-    static func mergePDFs(_ urls: [URL], to output: URL) throws -> Int {
-        let merged = PDFDocument()
-        var pageCount = 0
-        for url in urls {
-            guard let document = PDFDocument(url: url) else { continue }
-            for index in 0..<document.pageCount {
-                if let page = document.page(at: index)?.copy() as? PDFPage {
-                    merged.insert(page, at: pageCount)
-                    pageCount += 1
-                }
-            }
-        }
-        guard pageCount > 0, merged.write(to: output) else {
-            throw NSError(domain: "LHFinder", code: 3,
-                          userInfo: [NSLocalizedDescriptionKey: "Không đọc được trang PDF nào."])
-        }
-        return pageCount
     }
 
     static func search(folder: URL, query: String) -> [URL] {
