@@ -106,6 +106,7 @@ final class AppState: ObservableObject {
     lazy var dockPreview = DockPreview(switcher: switcher)
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
+    @Published var actionsFiles: [URL]?
     @Published var isTransferring = false
     @Published var lastTransfer: FinishedTransfer?
     @Published var favoriteFolders: [FolderEntry] = []

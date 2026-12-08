@@ -32,6 +32,9 @@ struct ContentView: View {
             }
         }
         .sheet(item: $state.transferDraft) { _ in TransferSheet() }
+        .sheet(isPresented: Binding(get: { state.actionsFiles != nil }, set: { if !$0 { state.actionsFiles = nil } })) {
+            ActionsSheet(files: state.actionsFiles ?? []).environmentObject(state)
+        }
         .sheet(isPresented: $showWelcome) { WelcomeView().environmentObject(state) }
         .onAppear { if !welcomeSeen { welcomeSeen = true; showWelcome = true } }
         .toolbar { ToolbarItem { Button("Giới thiệu", systemImage: "questionmark.circle") { showWelcome = true } } }

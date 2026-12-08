@@ -39,5 +39,38 @@
 	<string>LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>LHFinder records your voice only when you press Record with the microphone option on. The file stays on this Mac.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Mở bằng LHFinder Preview</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>openWithPreview</string>
+			<key>NSPortName</key>
+			<string>LHFinder</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>LHFinder Actions…</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>openActions</string>
+			<key>NSPortName</key>
+			<string>LHFinder</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

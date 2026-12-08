@@ -23,3 +23,5 @@ History, Cleanup, PDF, Utilities, Cull, Quick Find (Option+Space), Preview, Perm
 
 ## After the owner approved protected-file edits (project.yml)
 Quick Look Markdown and ZIP, English String Catalog, global shortcuts (KeyboardShortcuts, fetched from GitHub by SwiftPM), microphone and webcam recording as separate files, MediaTools module. All unverified in the real UI. `git push` was declined for now.
+
+Note: App/Info.plist is generated from project.yml. NSServices (both entries) now live in project.yml. Also added after the first approval: Dock/window preview, ZIP, Copy As, LHFinder Actions sheet.

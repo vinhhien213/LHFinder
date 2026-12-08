@@ -19,4 +19,15 @@ final class PreviewService: NSObject {
         }
         state.openPreview(urls)
     }
+
+    @objc func openActions(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        let urls = ((pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]) ?? [])
+            .filter { FileManager.default.fileExists(atPath: $0.path) }
+        guard !urls.isEmpty, let state else {
+            error.pointee = "Không có file nào."
+            return
+        }
+        state.actionsFiles = Array(urls.prefix(500))
+        NSApp.activate(ignoringOtherApps: true)
+    }
 }

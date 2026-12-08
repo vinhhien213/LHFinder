@@ -40,7 +40,7 @@ extension AppState {
 
     /// Loads the Finder selection into Batch Rename. It never renames anything, and it keeps
     /// the undo of the previous batch (lastRename) so a request can never take that away.
-    private func openRename(with urls: [URL]) {
+    func openRename(with urls: [URL]) {
         renameFiles = urls
         section = .rename
         status = lastRename.isEmpty

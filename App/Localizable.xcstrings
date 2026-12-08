@@ -2660,6 +2660,56 @@
           }
         }
       }
+    },
+    "Đổi tên hàng loạt…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch Rename…"
+          }
+        }
+      }
+    },
+    "Copy To…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy To…"
+          }
+        }
+      }
+    },
+    "Move To…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move To…"
+          }
+        }
+      }
+    },
+    "Thêm vào Khay tạm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Drop Tray"
+          }
+        }
+      }
+    },
+    "LHFinder Actions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LHFinder Actions"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -44,6 +44,17 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: com.lhfinder.app
             CFBundleURLSchemes: [lhfinder]
+        NSServices:
+          - NSMenuItem:
+              default: Mở bằng LHFinder Preview
+            NSMessage: openWithPreview
+            NSPortName: LHFinder
+            NSSendFileTypes: [public.item]
+          - NSMenuItem:
+              default: LHFinder Actions…
+            NSMessage: openActions
+            NSPortName: LHFinder
+            NSSendFileTypes: [public.item]
     entitlements:
       path: App/LHFinder.entitlements
       properties:
