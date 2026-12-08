@@ -44,6 +44,14 @@ private struct CaptureContent: View {
                 }
                 .padding(8)
             }
+            GroupBox("Chụp cuộn (thủ công): thêm từng khung rồi ghép") {
+                HStack {
+                    Button("Thêm khung", systemImage: "plus.rectangle.on.rectangle") { model.addScrollFrame() }
+                    Text("\(model.scrollFrames.count) khung").foregroundStyle(.secondary)
+                    Button("Ghép và lưu", systemImage: "rectangle.stack") { model.stitchScroll() }.disabled(model.scrollFrames.count < 2)
+                    Button("Bỏ hết") { model.resetScroll() }.disabled(model.scrollFrames.isEmpty)
+                }.padding(8)
+            }
             GroupBox("Quay màn hình (chưa có micro, webcam)") {
                 HStack {
                     Toggle("Thu âm thanh hệ thống", isOn: $model.recordSystemAudio).disabled(model.isRecording)

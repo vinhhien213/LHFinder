@@ -15,6 +15,7 @@ final class CaptureModel: ObservableObject {
     @Published private(set) var isRecording = false
     @Published var recordSystemAudio = false
     private let recorder = ScreenRecorder()
+    @Published private(set) var scrollFrames: [CGImage] = []
 
     private static var folder: URL {
         FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
@@ -68,6 +69,31 @@ final class CaptureModel: ObservableObject {
             self.isRecording = false
             self.lastShot = url
             self.message = "Đã lưu video \(url.lastPathComponent)."
+        }
+    }
+
+    /// Manual scrolling capture: take a frame, scroll the page a little (keep an overlap), take the next.
+    func addScrollFrame() {
+        run {
+            self.scrollFrames.append(try await ScreenCapture.mainDisplay())
+            self.message = "Đã có \(self.scrollFrames.count) khung. Cuộn trang xuống một chút (giữ phần chồng) rồi thêm khung tiếp, hoặc ghép."
+        }
+    }
+
+    func resetScroll() { scrollFrames = [] }
+
+    func stitchScroll() {
+        let frames = scrollFrames
+        run {
+            guard let image = await Task.detached(priority: .userInitiated, operation: { ScrollStitcher.stitch(frames) }).value else {
+                self.message = "Không ghép được các khung (kích thước khác nhau hoặc chưa có khung)."
+                return
+            }
+            let url = Self.folder.appendingPathComponent(ScreenshotFile.name(for: Date()))
+            try ScreenshotFile.writePNG(image, to: url)
+            self.lastShot = url
+            self.scrollFrames = []
+            self.message = "Đã ghép \(frames.count) khung thành \(url.lastPathComponent) (\(image.width)×\(image.height))."
         }
     }
 
