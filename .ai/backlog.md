@@ -51,9 +51,9 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
-| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen only; annotation, region and the shortcut still todo) |
+| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen, annotation: box, arrow, highlight, blur, text; region capture and the Cmd+Shift+1 shortcut todo) |
 | Window capture with shadow (Space during capture) | capture | should | code done (pick a window, no shadow option) |
-| Scrolling capture (manual or auto stitch) | capture | should | todo |
+| Scrolling capture (manual or auto stitch) | capture | should | code done (manual: add frames, stitch; auto-scroll todo) |
 | Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | code done (main display to MP4 only; region, window, countdown, webcam, click effects todo) |
 | Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
 | Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; no region, no Cmd+Shift+2 shortcut yet) |
@@ -63,7 +63,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
 | Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | code done (menu bar toggle, overlay, edge and corner zones; custom zones per display todo; unverified) |
 | Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts need the KeyboardShortcuts library in Package.swift/project.yml) |
-| Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | todo |
+| Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | partly done (system audio; mic, keystroke overlay, separate webcam track todo) |
 
 ## Wave 4: blocked on an owner decision, a credential or a helper binary
 
