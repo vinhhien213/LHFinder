@@ -7,8 +7,21 @@ import Core
 final class FinderSync: FIFinderSync {
     override init() {
         super.init()
-        // Watch everything so the context menu appears in any folder.
-        FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/")]
+        updateWatchedFolders()
+        // Drives mounted or unmounted later (USB, network shares) must be watched too.
+        let center = NSWorkspace.shared.notificationCenter
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+            center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in self?.updateWatchedFolders() }
+        }
+    }
+
+    /// Watch the whole disk plus every mounted volume (external, network, cloud) so the
+    /// context menu appears everywhere. Volume listing is a mount-table read, not a disk scan.
+    private func updateWatchedFolders() {
+        let volumes = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: [.skipHiddenVolumes]) ?? []
+        var roots = [URL(fileURLWithPath: "/")]
+        roots.append(contentsOf: volumes.filter { $0.path != "/" })
+        FIFinderSyncController.default().directoryURLs = Set(roots)
     }
 
     override var toolbarItemName: String { "LHFinder" }
