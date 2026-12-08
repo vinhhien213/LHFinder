@@ -1,11 +1,13 @@
 import AppKit
 import Foundation
+import ImageIO
+import UniformTypeIdentifiers
 
 /// Batch image export. Originals are never modified; outputs are new files.
 /// Moved unchanged from the MVP's `Tools.convertImages` (behavior fixes come in later commits).
 public enum ImageConverter {
     /// - Parameters:
-    ///   - format: "jpeg" or anything else for PNG.
+    ///   - format: "jpeg", "heic" or anything else for PNG. HEIC needs an encoder on this Mac; images are skipped if there is none.
     ///   - maxDimension: longest side in points; larger images are scaled down, smaller ones are kept.
     ///   - quality: 0...1 compression factor.
     /// - Returns: how many images were written. Unreadable files are skipped.
@@ -26,12 +28,11 @@ public enum ImageConverter {
             guard let tiff = resized.tiffRepresentation,
                   let bitmap = NSBitmapImageRep(data: tiff) else { continue }
             let isJPEG = format == "jpeg"
-            let data = bitmap.representation(
-                using: isJPEG ? .jpeg : .png,
-                properties: [.compressionFactor: NSNumber(value: quality)]
-            )
+            let data = format == "heic"
+                ? heicData(bitmap, quality: quality)
+                : bitmap.representation(using: isJPEG ? .jpeg : .png, properties: [.compressionFactor: NSNumber(value: quality)])
             guard let data else { continue }
-            let ext = isJPEG ? "jpg" : "png"
+            let ext = format == "heic" ? "heic" : (isJPEG ? "jpg" : "png")
             var output = folder.appendingPathComponent(
                 url.deletingPathExtension().lastPathComponent + "-lhfinder.\(ext)")
             var suffix = 2
@@ -44,5 +45,18 @@ public enum ImageConverter {
             count += 1
         }
         return count
+    }
+
+    /// Whether this Mac can write HEIC files.
+    public static var canWriteHEIC: Bool {
+        (CGImageDestinationCopyTypeIdentifiers() as? [String] ?? []).contains(UTType.heic.identifier)
+    }
+
+    private static func heicData(_ bitmap: NSBitmapImageRep, quality: Double) -> Data? {
+        guard let image = bitmap.cgImage else { return nil }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.heic.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
     }
 }

@@ -82,6 +82,16 @@ final class ImageConverterTests: XCTestCase {
                        ["photo-lhfinder-2.png", "photo-lhfinder.png"])
     }
 
+    func testHEICOutputIsReadableAsHEIC() throws {
+        try XCTSkipUnless(ImageConverter.canWriteHEIC, "this Mac has no HEIC encoder")
+        let src = try makePNG("photo.png", width: 64, height: 32)
+        XCTAssertEqual(try ImageConverter.convert([src], to: out, format: "heic", maxDimension: 100, quality: 0.8), 1)
+        let result = out.appendingPathComponent("photo-lhfinder.heic")
+        let source = try XCTUnwrap(CGImageSourceCreateWithURL(result as CFURL, nil))
+        XCTAssertEqual(CGImageSourceGetType(source) as String?, UTType.heic.identifier)
+        XCTAssertEqual(try pixelSize(result).0, 64)
+    }
+
     func testUnreadableFilesAreSkippedAndNotCounted() throws {
         let bad = dir.appendingPathComponent("not-an-image.png")
         try "hello".write(to: bad, atomically: true, encoding: .utf8)

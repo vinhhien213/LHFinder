@@ -15,4 +15,7 @@ Batch image export. Originals are never modified; outputs are new files in a fol
 - Pixel size on a Retina display was not verified (tests run without a display).
 
 ## Tests
-`Packages/LHFinderKit/Tests/ImageToolsTests` (7 tests).
+`Packages/LHFinderKit/Tests/ImageToolsTests` (8 tests).
+
+## Formats
+JPEG, PNG and HEIC (`ImageConverter.canWriteHEIC` tells whether this Mac has an encoder; HEIC input is read by AppKit). WebP is not supported: it needs the libwebp helper (decision 7), not yet added.

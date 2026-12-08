@@ -16,6 +16,7 @@ struct MediaView: View {
                         Picker("Định dạng", selection: $state.imageFormat) {
                             Text("JPEG").tag("jpeg")
                             Text("PNG").tag("png")
+                            Text("HEIC").tag("heic")
                         }
                         .frame(width: 180)
                     }
