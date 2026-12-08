@@ -1,0 +1,65 @@
+import Foundation
+
+/// Copy To / Move To. `plan` previews, `perform` runs all-or-nothing, `undo` reverses.
+/// Never overwrites and never deletes: displaced and rolled-back files go to the Trash.
+public enum FileTransfer {
+    /// Preview only; touches nothing. Fails the whole batch when any source is missing,
+    /// the destination is not a writable folder, a folder would go into itself, or a move
+    /// targets the folder the item already lives in.
+    public static func plan(sources: [URL], into folder: URL, kind: TransferKind,
+                            onConflict policy: ConflictPolicy = .keepBoth) throws -> TransferPlan {
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: folder.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            throw FileOpsError.destinationNotAFolder(folder)
+        }
+        guard FileManager.default.isWritableFile(atPath: folder.path) else {
+            throw FileOpsError.destinationNotWritable(folder)
+        }
+        let folderPath = folder.resolvingSymlinksInPath().path
+        var taken = Set<String>()
+        var seen = Set<String>()
+        var items: [TransferItem] = []
+        var skipped: [URL] = []
+
+        for source in sources where seen.insert(source.standardizedFileURL.path).inserted {
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: source.path) else {
+                throw FileOpsError.sourceMissing(source)
+            }
+            if attributes[.type] as? FileAttributeType == .typeDirectory {
+                let own = source.resolvingSymlinksInPath().path
+                if folderPath == own || folderPath.hasPrefix(own + "/") { throw FileOpsError.insideItself(source) }
+            }
+            if kind == .move, source.deletingLastPathComponent().resolvingSymlinksInPath().path == folderPath {
+                throw FileOpsError.sameFolder(source)
+            }
+            let name = source.lastPathComponent
+            let onDisk = exists(folder.appendingPathComponent(name))
+            if onDisk, policy == .skip {
+                skipped.append(source)
+                continue
+            }
+            // A name already used inside this batch always gets a new name, even with .replace.
+            let inBatch = taken.contains(name)
+            let finalName = (onDisk && policy == .keepBoth) || inBatch ? uniqueName(for: name, in: folder, avoiding: taken) : name
+            taken.insert(finalName)
+            items.append(TransferItem(source: source, destination: folder.appendingPathComponent(finalName)))
+        }
+        return TransferPlan(kind: kind, policy: policy, items: items, skipped: skipped)
+    }
+
+    static func exists(_ url: URL) -> Bool {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)) != nil
+    }
+
+    /// `a.txt` -> `a 2.txt`, `a 3.txt`, ...; a name without extension -> `docs 2`.
+    private static func uniqueName(for name: String, in folder: URL, avoiding taken: Set<String>) -> String {
+        let ext = (name as NSString).pathExtension
+        let base = (name as NSString).deletingPathExtension
+        var number = 2
+        while true {
+            let candidate = ext.isEmpty ? "\(base) \(number)" : "\(base) \(number).\(ext)"
+            if !taken.contains(candidate), !exists(folder.appendingPathComponent(candidate)) { return candidate }
+            number += 1
+        }
+    }
+}

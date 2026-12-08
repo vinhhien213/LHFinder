@@ -12,14 +12,14 @@ File operations that change the file system, always safe and undoable.
 ## Planned
 Archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
 
-## Contract: Copy To / Move To (AGREED by the owner 2026-12-08, decision 15; not implemented yet; screen S08)
+## Contract: Copy To / Move To (AGREED by the owner 2026-12-08, decision 15; screen S08). Status: `FileTransfer` implemented and tested; `FolderList`, the mailbox `destination` field and the UI are not built yet
 
 Goal: from Finder, send the selected items to a favorite or recent folder, as a copy or a move, safely and undoably.
 
 ### Types (FileOps, no dependencies)
 - `TransferKind`: `.copy`, `.move`.
 - `ConflictPolicy`: `.keepBoth` (default; new name `name 2.ext`, `name 3.ext`, ...), `.skip`, `.replace` (the existing file goes to the Trash first, never deleted).
-- `TransferItem { source: URL, destination: URL }`: one resolved operation.
+- `TransferItem { source, destination, replacedTrashURL?, trashedSourceURL?, fingerprint? }`: one resolved operation. `perform` fills the optional fields; `undo` needs them (restore the replaced file, restore a cross-volume source, detect edits).
 - `TransferPlan { kind, items: [TransferItem], skipped: [URL] }`: what will happen; shown to the user before anything runs.
 - `FileOpsError` (typed, message names the file and what to do): `.sourceMissing`, `.destinationNotAFolder`, `.destinationNotWritable`, `.insideItself`, `.sameFolder`, `.failed(item, underlying)`.
 
@@ -32,6 +32,8 @@ Goal: from Finder, send the selected items to a favorite or recent folder, as a 
 - Never overwrites and never deletes. `.replace` moves the old file to the Trash, and its Trash location is recorded so undo can restore it.
 - Folders are copied recursively; symlinks are copied as symlinks, not followed; permissions and modification dates are kept (`FileManager` behavior, to be confirmed by tests).
 - A move across volumes is copy then Trash of the source, never a bare delete.
+- `Trashing` is a protocol (`SystemTrash` is the default) so tests never touch the real Trash. `perform` takes `onItemDone` for progress.
+- A name used twice inside one batch always gets a new name, whatever the policy.
 - Synchronous API. The app calls it from a background `Task`; progress and cancel are the Controller's job.
 
 ### History (Core.OperationHistory, existing kinds)
@@ -60,4 +62,4 @@ Copy progress UI, merging two folders with the same name (v1 treats it as a conf
 - Do not add to a file past 300 lines; split by responsibility.
 
 ## Tests
-`Packages/LHFinderKit/Tests/FileOpsTests` (6 tests: preview, swap, no overwrite, duplicate destinations, undo).
+`Packages/LHFinderKit/Tests/FileOpsTests` (6 `BatchRename` tests and 22 `FileTransfer` tests). Not covered: a move across two volumes (no second volume in the test environment) and the real `SystemTrash`.
