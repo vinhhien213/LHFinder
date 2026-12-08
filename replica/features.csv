@@ -15,7 +15,7 @@ Copy To / Move To favorite and recent folders,files,must,yes,no,
 Folder Sync on a schedule (two folders),files,could,yes,no,
 Compress ZIP and 7z; extract in place or to a folder,files,should,yes,no,
 Merge split Google Drive ZIP downloads,files,could,yes,no,
-Batch Rename with pattern + preview + undo,finder extras,must,yes,no,
+Batch Rename with pattern + preview + undo,finder extras,must,yes,partial,m1: in-app rename + preview + undo done; Finder menu sends items to the app (validated). Finder click NOT yet verified. Undo is for the last batch only; persisted history/undo screen (S27) not built
 Cut and paste files with Cmd+X / Cmd+V,finder extras,should,yes,no,
 Find files from anywhere (Option+Space),search,must,yes,no,
 AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches),search,should,yes,no,on-device; index built on click

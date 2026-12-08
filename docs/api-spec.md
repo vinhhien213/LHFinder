@@ -19,7 +19,24 @@ Request (`MailboxRequest`):
 | `paths` | array of string | absolute paths; app validates existence and count |
 | `createdAt` | number | epoch seconds, UTC; used for ordering |
 
-Known actions: `spike-ping` (milestone 0, status message only). Planned: `rename` (milestone 1). **TODO (tech-lead):** add each action here before it is implemented.
+Known actions (anything else is rejected and never executed):
+
+| action | sent by | meaning | paths |
+| --- | --- | --- | --- |
+| `spike-ping` | FinderSync (m0 spike) | status message only | 0 to 1000 |
+| `rename` | FinderSync menu "Đổi tên hàng loạt…" (m1) | open Batch Rename with these items; the app never renames without the user pressing Apply | 1 to 1000 |
+
+Validation (Core `MailboxValidator`, done by the app before anything else):
+- `action` must be a known action.
+- Every path: non-empty, absolute (starts with `/`), at most 1024 UTF-8 bytes (macOS PATH_MAX), no NUL character, and must exist at validation time. Paths are standardized (`..` resolved) but symlinks are not followed (renaming renames the link itself). Duplicates are dropped.
+- At most 1000 paths per request.
+- `createdAt` must be within 10 minutes in the past and at most 60 seconds in the future, so a selection left while the app was closed, or a forged far-future timestamp, is never applied.
+- One invalid path rejects the whole request. Errors never echo the path or action text into logs.
+- The request is only a proposal: the app loads the items into Batch Rename and renames nothing until the user presses Apply. A new request keeps the undo of the previous batch. If several requests arrive together, the last one wins the list.
+
+Transport limits (Core `Mailbox`): `post` accepts only ids made of letters, digits and `-` (at most 64 bytes), because the id is the file name. `drain` reads only regular files (never symlinks or FIFOs) of at most 2,000,000 bytes, at most 50 files per call; everything else in the folder is deleted unread. Any local process of the same user can still write to the folder, so the mailbox is not authenticated; these limits and the Apply step are the protection.
+
+**TODO (tech-lead):** add each new action here before it is implemented.
 
 Other internal entry: URL scheme `lhfinder://` is registered; no routes are defined yet. Treat all parameters as untrusted.
 
