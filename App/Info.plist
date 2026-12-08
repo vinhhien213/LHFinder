@@ -33,6 +33,8 @@
 	<string>1</string>
 	<key>LHAppGroupID</key>
 	<string>$(LH_APP_GROUP)</string>
+	<key>LHGoogleClientID</key>
+	<string>$(LH_GOOGLE_CLIENT_ID)</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>NSAppleEventsUsageDescription</key>

@@ -16,6 +16,7 @@ settings:
     DEVELOPMENT_TEAM: $(LH_TEAM_ID)
     ENABLE_HARDENED_RUNTIME: NO
     LH_APP_GROUP: $(TeamIdentifierPrefix)com.lhfinder.app
+    LH_GOOGLE_CLIENT_ID: 559448125419-s2t6trh6pdkld77npvi8uaqrn1eods0b.apps.googleusercontent.com   # public app id, not a secret
 packages:
   LHFinderKit:
     path: Packages/LHFinderKit
@@ -43,6 +44,7 @@ targets:
         CFBundleDisplayName: LHFinder
         LSMinimumSystemVersion: "14.0"
         LHAppGroupID: $(LH_APP_GROUP)
+        LHGoogleClientID: $(LH_GOOGLE_CLIENT_ID)
         NSAppleEventsUsageDescription: LHFinder asks Finder only for your current selection and the folder of the front window, to move files when you press Cmd+X and Cmd+V. Nothing else is read or sent.
         NSMicrophoneUsageDescription: LHFinder records your voice only when you press Record with the microphone option on. The file stays on this Mac.
         NSCameraUsageDescription: LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.

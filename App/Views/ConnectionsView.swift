@@ -76,6 +76,52 @@ final class ConnectionsModel: ObservableObject {
         }
     }
 
+    // Google Drive: the customer signs in with their own Google account in the browser.
+    private static let googleTokenID = UUID(uuidString: "7B2C9E41-1D5A-4F7B-8C3E-2A6D0B9F4E55")!
+    private var googleClientID: String { Bundle.main.object(forInfoDictionaryKey: "LHGoogleClientID") as? String ?? "" }
+    var googleAvailable: Bool { googleClientID.hasSuffix(".apps.googleusercontent.com") }
+    @Published var googleSignedIn = ((try? KeychainSecretStore().password(for: ConnectionsModel.googleTokenID)) ?? nil) != nil
+
+    private func googleClient() throws -> GoogleDriveClient {
+        try GoogleDriveClient(clientID: googleClientID, refreshToken: (try secrets.password(for: Self.googleTokenID)))
+    }
+
+    func googleSignIn() {
+        busy = true
+        message = "Đã mở trình duyệt. Anh đăng nhập Google và cho phép LHFinder, rồi quay lại đây."
+        Task {
+            do {
+                var client = try googleClient()
+                try await client.signIn { NSWorkspace.shared.open($0) }
+                if let token = client.refreshToken { try secrets.setPassword(token, for: Self.googleTokenID) }
+                googleSignedIn = true
+                message = "Đã đăng nhập Google Drive."
+            } catch { message = error.localizedDescription }
+            busy = false
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
+
+    func googleSignOut() {
+        try? secrets.removePassword(for: Self.googleTokenID)
+        googleSignedIn = false
+        message = "Đã xóa quyền đăng nhập Google khỏi máy này. Anh cũng có thể thu hồi ở myaccount.google.com/permissions."
+    }
+
+    func googleUpload(_ files: [URL]) {
+        guard !files.isEmpty else { return }
+        busy = true
+        message = "Đang tải \(files.count) file lên Google Drive…"
+        Task {
+            do {
+                var client = try googleClient()
+                let names = try await client.upload(files)
+                message = "Đã tải \(names.count) file vào thư mục LHFinder trên Drive. File trùng tên không bị ghi đè."
+            } catch { message = error.localizedDescription }
+            busy = false
+        }
+    }
+
     func upload(_ files: [URL], to connection: Connection) {
         guard !files.isEmpty, let password = try? store?.password(for: connection.id) else {
             message = "Chưa có mật khẩu cho “\(connection.name)”. Sửa kết nối và nhập mật khẩu."
@@ -135,6 +181,17 @@ struct ConnectionsView: View {
                     Text("Mỗi người tự triển khai Worker của mình (thư mục worker/ trong repo). File chỉ đi tới Worker đó.").font(.caption).foregroundStyle(.secondary)
                 }.textFieldStyle(.roundedBorder).padding(8)
                 .onAppear { shareURL = model.shareURL }
+            }
+            GroupBox("Google Drive (tài khoản Google của anh)") {
+                HStack {
+                    if model.googleSignedIn {
+                        Button("Tải file lên Drive…", systemImage: "icloud.and.arrow.up") { model.googleUpload(FilePicker.files(message: "Chọn file cần tải lên Drive")) }.disabled(model.busy)
+                        Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right") { model.googleSignOut() }
+                    } else {
+                        Button("Đăng nhập Google…", systemImage: "person.crop.circle.badge.checkmark") { model.googleSignIn() }.disabled(model.busy || !model.googleAvailable)
+                    }
+                    Text("Chỉ thấy các file LHFinder tự tải lên, không đọc phần còn lại của Drive.").font(.caption).foregroundStyle(.secondary)
+                }.padding(8)
             }
             GroupBox("Kết nối đã lưu") {
                 VStack(alignment: .leading, spacing: 8) {
