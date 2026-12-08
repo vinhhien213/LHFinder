@@ -66,14 +66,6 @@ final class AppState: ObservableObject {
         handleMailbox()
     }
 
-    /// Requests left by the Finder extension. Milestone 0: only reports them.
-    func handleMailbox() {
-        guard let requests = try? Mailbox.drain(), !requests.isEmpty else { return }
-        for request in requests {
-            status = "Nhận từ Finder: \(request.action), \(request.paths.count) mục."
-        }
-    }
-
     func addToTray(_ urls: [URL]) {
         for url in urls where !tray.contains(url) {
             tray.append(url)
@@ -99,7 +91,7 @@ final class AppState: ObservableObject {
             lastRename = try BatchRename.rename(renamePreview())
             lastBatchID = UUID().uuidString
             for pair in lastRename {
-                try? history?.record(kind: .rename, batchID: lastBatchID, src: pair.from.path, dst: pair.to.path)
+                try? history?.record(kind: .rename, batchID: lastBatchID, src: pair.from.path, dst: pair.to.path) // best effort: rename already done
             }
             renameFiles = lastRename.map { $0.to }
             status = "Đã đổi tên \(lastRename.count) file. Có thể hoàn tác ngay bên dưới."
@@ -112,7 +104,7 @@ final class AppState: ObservableObject {
         do {
             let reversed = lastRename.map { RenamePair(from: $0.to, to: $0.from) }
             _ = try BatchRename.rename(reversed)
-            try? history?.markBatch(lastBatchID, as: .undone)
+            try? history?.markBatch(lastBatchID, as: .undone) // best effort: undo already done
             renameFiles = lastRename.map { $0.from }
             status = "Đã hoàn tác \(lastRename.count) file về tên cũ."
             lastRename = []
