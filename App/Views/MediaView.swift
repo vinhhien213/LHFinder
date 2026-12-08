@@ -43,6 +43,8 @@ struct MediaView: View {
 
             AudioVideoBox()
 
+            VideoEditBox()
+
             ZipBox()
 
             GroupBox("PDF: gộp nhiều file thành một") {

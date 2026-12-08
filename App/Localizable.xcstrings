@@ -2790,6 +2790,76 @@
           }
         }
       }
+    },
+    "Chỉnh video: cắt đoạn, đổi tốc độ, xuất MP4/HEVC/GIF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit video: trim, change speed, export MP4/HEVC/GIF"
+          }
+        }
+      }
+    },
+    "Chọn video…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a video…"
+          }
+        }
+      }
+    },
+    "Chưa chọn video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No video chosen"
+          }
+        }
+      }
+    },
+    "Tốc độ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "Xuất MP4 (H.264)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export MP4 (H.264)…"
+          }
+        }
+      }
+    },
+    "Xuất MP4 (HEVC)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export MP4 (HEVC)…"
+          }
+        }
+      }
+    },
+    "Xuất GIF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export GIF…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

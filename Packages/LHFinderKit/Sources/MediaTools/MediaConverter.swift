@@ -7,6 +7,7 @@ public enum MediaError: Error, Equatable, LocalizedError {
     case outputExists
     case unsupported
     case exportFailed(String)
+    case invalidRange
 
     public var errorDescription: String? {
         switch self {
@@ -14,6 +15,7 @@ public enum MediaError: Error, Equatable, LocalizedError {
         case .noAudioTrack: return "File không có âm thanh."
         case .outputExists: return "File đích đã tồn tại; chọn tên khác."
         case .unsupported: return "Máy này không hỗ trợ kiểu chuyển đổi này."
+        case .invalidRange: return "Đoạn cắt hoặc tốc độ không hợp lệ."
         case .exportFailed(let reason): return "Xuất file thất bại: \(reason)"
         }
     }
@@ -49,7 +51,7 @@ public enum MediaConverter {
         try await export(asset, preset: quality.preset, type: .mp4, to: output)
     }
 
-    private static func export(_ asset: AVAsset, preset: String, type: AVFileType, to output: URL) async throws {
+    static func export(_ asset: AVAsset, preset: String, type: AVFileType, to output: URL) async throws {
         guard !FileManager.default.fileExists(atPath: output.path) else { throw MediaError.outputExists }
         guard let session = AVAssetExportSession(asset: asset, presetName: preset),
               session.supportedFileTypes.contains(type) else { throw MediaError.unsupported }

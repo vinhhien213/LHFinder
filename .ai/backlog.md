@@ -55,7 +55,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Window capture with shadow (Space during capture) | capture | should | code done (pick a window, no shadow option) |
 | Scrolling capture (manual or auto stitch) | capture | should | code done (manual: add frames, stitch; auto-scroll todo) |
 | Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | code done (main display to MP4 only; region, window, countdown, webcam, click effects todo) |
-| Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
+| Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | code done (trim, speed, export MP4 H.264/HEVC and GIF in the Images & PDF screen; auto-zoom todo; not tried in the UI) |
 | Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; shortcut Cmd+Shift+2; no region) |
 | Copy Text from images selected in Finder | capture | should | code done (menu bar item reads the images selected in Finder with Vision and copies the text; needs Automation; English text tested only) |
 | Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
