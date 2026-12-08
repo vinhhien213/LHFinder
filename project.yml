@@ -45,6 +45,7 @@ targets:
         LSMinimumSystemVersion: "14.0"
         LHAppGroupID: $(LH_APP_GROUP)
         LHGoogleClientID: $(LH_GOOGLE_CLIENT_ID)
+        LHGoogleClientSecret: $(LH_GOOGLE_CLIENT_SECRET)   # set only in the uncommitted Local.xcconfig
         NSAppleEventsUsageDescription: LHFinder asks Finder only for your current selection and the folder of the front window, to move files when you press Cmd+X and Cmd+V. Nothing else is read or sent.
         NSMicrophoneUsageDescription: LHFinder records your voice only when you press Record with the microphone option on. The file stays on this Mac.
         NSCameraUsageDescription: LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.

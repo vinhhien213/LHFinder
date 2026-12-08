@@ -83,7 +83,7 @@ final class ConnectionsModel: ObservableObject {
     @Published var googleSignedIn = ((try? KeychainSecretStore().password(for: ConnectionsModel.googleTokenID)) ?? nil) != nil
 
     private func googleClient() throws -> GoogleDriveClient {
-        try GoogleDriveClient(clientID: googleClientID, refreshToken: (try secrets.password(for: Self.googleTokenID)))
+        try GoogleDriveClient(clientID: googleClientID, clientSecret: Bundle.main.object(forInfoDictionaryKey: "LHGoogleClientSecret") as? String, refreshToken: (try secrets.password(for: Self.googleTokenID)))
     }
 
     func googleSignIn() {
@@ -158,7 +158,7 @@ struct ConnectionsView: View {
         Page(title: "Kết nối", subtitle: "Tự đăng nhập bằng tài khoản của anh vào máy chủ SFTP, FTP, FTPS hoặc SMB. Ứng dụng chỉ cung cấp kết nối.") {
             GroupBox("Thêm kết nối") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Picker("Loại", selection: $kind) { ForEach(ConnectionKind.allCases, id: \.self) { Text($0.rawValue.uppercased()).tag($0) } }.frame(maxWidth: 220)
+                    Picker("Loại kết nối", selection: $kind) { ForEach(ConnectionKind.allCases, id: \.self) { Text($0.rawValue.uppercased()).tag($0) } }.frame(maxWidth: 220)
                     TextField("Tên gọi", text: $name)
                     HStack { TextField("Máy chủ", text: $host); TextField("Cổng (tùy chọn)", text: $port).frame(width: 130) }
                     HStack { TextField("Tài khoản", text: $user); SecureField(kind == .smb ? "Mật khẩu (macOS sẽ hỏi)" : "Mật khẩu", text: $password) }

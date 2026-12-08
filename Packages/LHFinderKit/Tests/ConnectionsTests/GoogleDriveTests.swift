@@ -89,6 +89,14 @@ final class GoogleDriveTests: XCTestCase {
         XCTAssertTrue(GoogleStub.seen.contains { $0.body.contains("folder1") })   // the file goes into the found folder
     }
 
+    func testGoogleErrorDescriptionIsShownInsteadOfTheBareCode() throws {
+        let body = Data(#"{"error":"invalid_request","error_description":"client_secret is missing."}"#.utf8)
+        let response = HTTPURLResponse(url: URL(string: "https://oauth2.googleapis.com/token")!, statusCode: 400, httpVersion: nil, headerFields: nil)!
+        XCTAssertThrowsError(try GoogleDriveClient.finish((body, response))) {
+            XCTAssertEqual($0 as? ConnectionError, .uploadFailed("client_secret is missing."))
+        }
+    }
+
     func testUploadWithoutSignInFails() async throws {
         var client = try GoogleDriveClient(clientID: clientID, session: session)
         do { _ = try await client.upload([]); XCTFail("should throw") }

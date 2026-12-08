@@ -35,6 +35,8 @@
 	<string>$(LH_APP_GROUP)</string>
 	<key>LHGoogleClientID</key>
 	<string>$(LH_GOOGLE_CLIENT_ID)</string>
+	<key>LHGoogleClientSecret</key>
+	<string>$(LH_GOOGLE_CLIENT_SECRET)</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>NSAppleEventsUsageDescription</key>

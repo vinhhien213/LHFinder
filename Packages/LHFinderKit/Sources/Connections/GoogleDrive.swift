@@ -114,7 +114,7 @@ public struct GoogleDriveClient {
         let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let error = object["error"]
-            let message = (error as? [String: Any])?["message"] as? String ?? (error as? String) ?? object["error_description"] as? String
+            let message = (error as? [String: Any])?["message"] as? String ?? object["error_description"] as? String ?? (error as? String)
             throw ConnectionError.uploadFailed(message ?? "Google trả mã \((response as? HTTPURLResponse)?.statusCode ?? 0)")
         }
         return object
