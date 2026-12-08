@@ -3,10 +3,20 @@ import PDFKit
 
 public enum PDFToolsError: Error, LocalizedError, Equatable {
     case noReadablePages
+    case noPages
+    case cannotOpen(URL)
+    case cannotWrite(URL)
+    case pageOutOfRange(Int)
+    case outputExists(URL)
 
     public var errorDescription: String? {
         switch self {
         case .noReadablePages: return "Không đọc được trang PDF nào."
+        case .noPages: return "Chưa chọn trang nào."
+        case .cannotOpen(let url): return "Không mở được \(url.lastPathComponent). File có thể bị hỏng hoặc có mật khẩu."
+        case .cannotWrite(let url): return "Không ghi được \(url.lastPathComponent). Kiểm tra quyền ghi của thư mục."
+        case .pageOutOfRange(let page): return "Trang \(page) không tồn tại trong file này."
+        case .outputExists(let url): return "\(url.lastPathComponent) đã có sẵn. Hãy chọn tên khác, file cũ không bị ghi đè."
         }
     }
 }
