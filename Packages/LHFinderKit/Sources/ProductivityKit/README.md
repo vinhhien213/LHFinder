@@ -1,0 +1,15 @@
+# ProductivityKit
+
+Status: started 2026-12-08 (Snippets). Owner role: macos-engineer.
+
+## Purpose
+Small everyday tools: saved text snippets, Keep Awake, Quick Controls.
+
+## Public contract
+- `SnippetStore(fileURL:)`: snippets in folders in one JSON file. `add`, `update`, `delete`, `matching(_:)` (case- and diacritic-insensitive, `đ` folded), `folders`, `importFile(_:into:)` (JSON array of `{title, text, folder}`, or text/markdown blocks separated by a `---` line, first line = title). A corrupt store throws `.unreadableStore` and is never overwritten.
+
+## Not built
+The compact snippet menu at the text cursor (needs Accessibility, wave 3 in `.ai/backlog.md`).
+
+## Tests
+`Packages/LHFinderKit/Tests/ProductivityKitTests`.
