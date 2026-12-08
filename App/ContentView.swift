@@ -50,6 +50,7 @@ struct ContentView: View {
         case .system: SystemView()
         case .permissions: PermissionsView()
         case .preview: PreviewView()
+        case .capture: CaptureView()
         }
     }
 }

@@ -25,6 +25,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case system = "Hệ thống"
     case permissions = "Quyền truy cập"
     case preview = "Xem trước"
+    case capture = "Chụp màn hình"
 
     var id: String { rawValue }
 
@@ -46,6 +47,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .system: return "system"
         case .permissions: return "permissions"
         case .preview: return "preview"
+        case .capture: return "capture"
         }
     }
 
@@ -66,6 +68,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .system: return "gauge.with.dots.needle.33percent"
         case .permissions: return "lock.shield"
         case .preview: return "eye"
+        case .capture: return "camera.viewfinder"
         }
     }
 }
@@ -96,6 +99,7 @@ final class AppState: ObservableObject {
     let productivity = ProductivityModel()
     let indexSearch = IndexSearchModel()
     let preview = PreviewModel()
+    let capture = CaptureModel()
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
