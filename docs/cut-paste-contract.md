@@ -1,10 +1,10 @@
 # Contract draft: Cut and Paste files in Finder with Cmd+X / Cmd+V
 
-Status: PROPOSED, waiting for the owner. Nothing is coded. The owner chose real Cmd+X / Cmd+V (not a context menu).
+Status: PARTLY AGREED. Owner answers: (1) Cmd+V moves immediately, (2) Cmd+C / Cmd+V stays Finder's normal copy, (3) expiry and Automation permission: owner asked for an explanation first (see below). Only `Core.CutBuffer` is coded. The owner chose real Cmd+X / Cmd+V (not a context menu).
 
 ## Behaviour
 1. **Cut (Cmd+X):** only when Finder is the frontmost app and focus is in a file list, icon or column view (not a text field such as rename or search). LHFinder reads Finder's selection and remembers it as a *cut set*. Finder itself does nothing with Cmd+X on files, so the key press is consumed only in this case. Otherwise the key passes through untouched.
-2. **Paste (Cmd+V):** intercepted only while a cut set exists. The destination is the folder of the front Finder window (the Desktop if no window is open). LHFinder opens the existing Move sheet (decision 15) with the cut items and this destination preset. **Nothing moves until the user presses Apply.** The sheet shows the preview, the keep-both conflict policy and undo, exactly as Move To does. With no cut set, Cmd+V passes through, so Finder's normal copy and paste is unchanged.
+2. **Paste (Cmd+V):** intercepted only while a cut set exists. The destination is the folder of the front Finder window (the Desktop if no window is open). **Owner decision: the move runs immediately, with no sheet** (this overrides "press Apply" of decision 15 for Cut/Paste only). It still uses the Move plan: same-name items keep both (`name 2.ext`), the batch is all-or-nothing with rollback, a folder moved into itself is refused, and the result is written to History so it can be undone from the History screen. With no cut set, Cmd+V passes through, so Finder's normal copy and paste is unchanged.
 3. **Cancel:** the cut set is dropped after a successful Apply, after Esc in the sheet, after 10 minutes, when the app quits, or when Cmd+C is pressed in Finder (the new clipboard wins).
 4. **Feedback:** the menu bar icon shows how many items are cut; the status line says "N items cut".
 
@@ -22,7 +22,10 @@ Status: PROPOSED, waiting for the owner. Nothing is coded. The owner chose real 
 - App: `CutPasteMonitor` (event tap, Finder-frontmost check, focus-role check) and `FinderBridge` (selection and front-folder through Apple Events), both thin and not unit-testable; tested by hand.
 - Reuses `AppState.openTransfer(kind: .move, ...)`; no new mailbox action and no change to the Finder extension.
 
-## Open questions for the owner
+## Owner answers
+1. Immediate move on Cmd+V. 2. Cmd+C then Cmd+V stays Finder's own. 3. Pending: explanation of the 10 minute expiry and the Automation permission.
+
+## Open questions for the owner (original)
 1. Is "nothing moves until Apply" acceptable for Cmd+V, or should a plain paste move immediately (faster, but breaks decision 15)?
 2. Should Cmd+C then Cmd+V keep using Finder's normal copy (proposed), or also go through LHFinder's Copy sheet?
 3. Is 10 minutes the right expiry?
