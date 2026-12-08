@@ -1,5 +1,6 @@
 import Foundation
 import AppKit
+import UniformTypeIdentifiers
 import CaptureKit
 
 /// Screenshot and screen-text flow. Files are written to a folder the user picked; nothing is uploaded.
@@ -11,6 +12,8 @@ final class CaptureModel: ObservableObject {
     @Published var message = "Chụp xong ảnh sẽ lưu vào thư mục Ảnh (Pictures) và hiện ở đây."
     @Published var lastShot: URL?
     @Published var recognizedText = ""
+    @Published private(set) var isRecording = false
+    private let recorder = ScreenRecorder()
 
     private static var folder: URL {
         FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
@@ -42,6 +45,28 @@ final class CaptureModel: ObservableObject {
                 NSPasteboard.general.setString(self.recognizedText, forType: .string)
                 self.message = "Đã chép \(self.recognizedText.count) ký tự vào clipboard."
             }
+        }
+    }
+
+    func startRecording() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.mpeg4Movie]
+        panel.nameFieldStringValue = "Recording " + ScreenshotFile.name(for: Date()).dropFirst("Screenshot ".count).replacingOccurrences(of: ".png", with: ".mp4")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        run {
+            if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.trashItem(at: url, resultingItemURL: nil) }
+            try await self.recorder.start(to: url)
+            self.isRecording = true
+            self.message = "Đang quay màn hình. Bấm Dừng quay để lưu \(url.lastPathComponent)."
+        }
+    }
+
+    func stopRecording() {
+        run {
+            let url = try await self.recorder.stop()
+            self.isRecording = false
+            self.lastShot = url
+            self.message = "Đã lưu video \(url.lastPathComponent)."
         }
     }
 

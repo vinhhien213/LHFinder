@@ -36,6 +36,12 @@ private struct CaptureContent: View {
                 }
                 .padding(8)
             }
+            GroupBox("Quay màn hình (chưa có tiếng, webcam)") {
+                HStack {
+                    Button("Bắt đầu quay…", systemImage: "record.circle") { model.startRecording() }.disabled(model.isRecording)
+                    Button("Dừng quay", systemImage: "stop.circle") { model.stopRecording() }.disabled(!model.isRecording)
+                }.padding(8)
+            }
             if !model.recognizedText.isEmpty {
                 GroupBox("Chữ nhận dạng được") {
                     Text(model.recognizedText).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(8)
