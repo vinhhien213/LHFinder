@@ -19,20 +19,59 @@ public enum SevenZipArchiver {
         catch { try? FileManager.default.removeItem(at: archive); throw error }
     }
 
+    struct Item: Equatable { let path: String; let size: UInt64; let isSymlink: Bool }
+
     /// Entry names inside the archive.
     public static func entries(of archive: URL, helper: URL) throws -> [String] {
-        let output = try run(helper, ["l", "-slt", "-ba", archive.path], cwd: nil)
-        return output.split(separator: "\n").compactMap { line in
-            line.hasPrefix("Path = ") ? String(line.dropFirst("Path = ".count)) : nil
-        }
+        try items(of: archive, helper: helper).map(\.path)
     }
 
-    public static func extract(_ archive: URL, to folder: URL, helper: URL) throws {
-        for name in try entries(of: archive, helper: helper) {
-            if name.hasPrefix("/") || name.split(separator: "/", omittingEmptySubsequences: false).contains("..") { throw ZipError.unsafeEntry(name) }
+    /// Parses `7zz l -slt -ba` by blocks (separated by blank lines). Anything ambiguous is refused, never guessed:
+    /// a line that is not `Key = Value` (a name with a newline), a block without a path, or a backslash in a name.
+    static func items(of archive: URL, helper: URL) throws -> [Item] {
+        let output = try run(helper, ["l", "-slt", "-ba", archive.path], cwd: nil)
+        var result: [Item] = []
+        for block in output.components(separatedBy: "\n\n") where !block.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            var fields: [String: String] = [:]
+            for line in block.split(separator: "\n", omittingEmptySubsequences: true) {
+                guard let range = line.range(of: " = ") ?? (line.hasSuffix(" =") ? line.range(of: " =") : nil) else {
+                    throw ZipError.unsafeEntry(String(line.prefix(80)))
+                }
+                let key = String(line[line.startIndex..<range.lowerBound])
+                if fields[key] != nil { throw ZipError.unsafeEntry(key) }   // duplicate key: ambiguous
+                fields[key] = String(line[range.upperBound...])
+            }
+            guard let path = fields["Path"], !path.isEmpty else { throw ZipError.unsafeEntry("(không có tên)") }
+            if path.contains("\\") { throw ZipError.unsafeEntry(path) }
+            let attributes = fields["Attributes"] ?? ""
+            let unixMode = attributes.split(separator: " ").last.map(String.init) ?? ""
+            let isSymlink = unixMode.hasPrefix("l") || attributes.contains("REPARSE")
+            result.append(Item(path: path, size: UInt64(fields["Size"] ?? "") ?? 0, isSymlink: isSymlink))
         }
+        return result
+    }
+
+    /// Refuses absolute or `..` paths, symbolic links, too many entries and too large a declared size.
+    /// A failed extraction removes the folder this call created.
+    public static func extract(_ archive: URL, to folder: URL, helper: URL) throws {
+        let items = try items(of: archive, helper: helper)
+        guard items.count <= ZipArchiver.maxExtractEntries else { throw ZipError.tooLarge }
+        var total: UInt64 = 0
+        for item in items {
+            let name = item.path
+            if name.hasPrefix("/") || name.split(separator: "/", omittingEmptySubsequences: false).contains("..") || item.isSymlink {
+                throw ZipError.unsafeEntry(name)
+            }
+            total += item.size
+            if total > ZipArchiver.maxExtractBytes { throw ZipError.tooLarge }
+        }
+        let existed = FileManager.default.fileExists(atPath: folder.path)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        _ = try run(helper, ["x", "-aos", "-bd", "-y", "-o" + folder.path, archive.path], cwd: nil)
+        do { _ = try run(helper, ["x", "-aos", "-bd", "-y", "-o" + folder.path, archive.path], cwd: nil) }
+        catch {
+            if !existed { try? FileManager.default.removeItem(at: folder) }
+            throw error
+        }
     }
 
     private static func run(_ tool: URL, _ arguments: [String], cwd: URL?) throws -> String {

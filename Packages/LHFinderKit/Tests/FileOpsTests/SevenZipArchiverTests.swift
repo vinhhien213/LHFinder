@@ -45,4 +45,27 @@ final class SevenZipArchiverTests: XCTestCase {
         XCTAssertThrowsError(try SevenZipArchiver.extract(bad, to: out, helper: helper))
         XCTAssertFalse(fm.fileExists(atPath: out.path))
     }
+
+    func testSymlinkEntriesAreRefusedOnExtract() throws {
+        let src = dir.appendingPathComponent("link-src")
+        try fm.createDirectory(at: src, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(atPath: src.appendingPathComponent("escape").path, withDestinationPath: "/etc")
+        let archive = dir.appendingPathComponent("link.7z")
+        let p = Process()
+        p.executableURL = helper
+        p.arguments = ["a", "-t7z", "-snl", "-bd", "-y", archive.path, "escape"]
+        p.currentDirectoryURL = src
+        p.standardOutput = FileHandle.nullDevice
+        try p.run(); p.waitUntilExit()
+        XCTAssertEqual(try SevenZipArchiver.items(of: archive, helper: helper).first?.isSymlink, true)
+        let out = dir.appendingPathComponent("out-link")
+        XCTAssertThrowsError(try SevenZipArchiver.extract(archive, to: out, helper: helper)) { XCTAssertEqual($0 as? ZipError, .unsafeEntry("escape")) }
+        XCTAssertFalse(fm.fileExists(atPath: out.path))
+    }
+
+    func testRegularFilesAreNotFlaggedAsLinks() throws {
+        let archive = dir.appendingPathComponent("a.7z")
+        try SevenZipArchiver.compress([dir.appendingPathComponent("one.txt"), dir.appendingPathComponent("folder")], to: archive, helper: helper)
+        XCTAssertTrue(try SevenZipArchiver.items(of: archive, helper: helper).allSatisfy { !$0.isSymlink })
+    }
 }
