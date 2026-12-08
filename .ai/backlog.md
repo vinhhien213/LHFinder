@@ -11,21 +11,21 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Copy To / Move To favorite and recent folders | files | must | code done |
 | Batch Rename with pattern + preview + undo | finder extras | must | done |
 | AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches) | search | should | todo |
-| Copy paths / filenames / cd commands / escaped paths | finder extras | should | todo |
-| Find duplicates (move extras to Trash) | finder extras | should | todo |
-| Clean junk files (scan then Trash) | finder extras | should | todo |
+| Copy paths / filenames / cd commands / escaped paths | finder extras | should | code done (no UI yet) |
+| Find duplicates (move extras to Trash) | finder extras | should | code done (no UI yet) |
+| Clean junk files (scan then Trash) | finder extras | should | code done (no UI yet) |
 | History and undo for renames and moves | finder extras | should | todo |
 | Cull Photo (P keep / X reject / stars / compare two / grid view) | photos | should | todo |
 | Batch compress / resize / convert images (HEIC JPEG WebP) | photos | should | in progress |
-| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | todo |
-| PDF compression (Reduce Size) with verification | pdf | should | todo |
-| OCR to make scanned PDFs searchable | pdf | should | todo |
-| Create PDF from images | pdf | should | todo |
+| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | in progress (reorder, delete, extract, split, blank-page detection done; annotate, highlight, edit text, crop todo; no UI yet) |
+| PDF compression (Reduce Size) with verification | pdf | should | code done (no UI yet) |
+| OCR to make scanned PDFs searchable | pdf | should | code done (no UI yet) |
+| Create PDF from images | pdf | should | code done (no UI yet) |
 | Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons) | menu bar | should | todo |
 | Keep Awake for a duration or indefinitely | menu bar | should | todo |
 | Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | todo |
-| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | todo |
-| Merge PDFs: drag files or folders, reorder, remove | pdf | should | in progress |
+| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (scan only; treemap/sunburst view todo) |
+| Merge PDFs: drag files or folders, reorder, remove | pdf | should | in progress (merge done; reorder via PDFPageEditor; drag/reorder UI todo) |
 
 ## Wave 2: app, Finder and Quick Look wiring (tests for the logic, owner click-through for the rest)
 
