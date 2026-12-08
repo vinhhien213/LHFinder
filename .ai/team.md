@@ -29,7 +29,7 @@ Parallel work is fine when write-ownership does not overlap (for example `extens
 
 ## Handoffs (work-session handover)
 
-A handoff is a short file that lets the next agent, or the next session, continue with no memory of the last one. Write one at the end of every session, and whenever work moves from one role to another.
+A handoff is a short file that lets the next agent, or the next session, continue with no memory of the last one. Context windows are finite, so hand off in **chunks**: write one at the end of every work chunk (a function, a fix, a milestone step), every session, and whenever work moves from one role to another. Also update `.ai/status.md` (one-page snapshot) and, when the owner decides something, `.ai/decisions.md`. A new session reads status, decisions, then the newest handoff, and needs nothing else to continue.
 
 - Location: `.ai/handoffs/YYYY-MM-DD-<from-agent>-<topic>.md`. Start from `.ai/handoffs/TEMPLATE.md`.
 - Required: goal, what is done (with the commands and results that prove it), what is NOT done or NOT verified, decisions waiting for the owner, files touched, next steps in order, how to resume.

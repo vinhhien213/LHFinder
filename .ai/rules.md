@@ -45,7 +45,7 @@ Needs the owner's explicit approval in this conversation, every time:
 - Errors: `enum <Module>Error: LocalizedError`.
 - Tests: `<Type>Tests`, methods `test<Behavior>` (`testSwappingTwoNamesDoesNotOverwrite`).
 - Extension bundle ids are `com.lhfinder.app.<name>`. App Group id comes from `LHAppGroupID` in Info.plist; never hard-code a team id.
-- Branches `feat/<milestone>-<topic>`, `fix/<topic>`, `docs/<topic>`. Commits: `type(scope): summary` with types `feat fix refactor test docs build chore`, scope = module (`feat(fileops): add copy/move`). One logical change per commit.
+- Branches `feat/<milestone>-<topic>`, `fix/<topic>`, `docs/<topic>`. Commits: `type(scope): summary` with types `feat fix refactor test docs build chore`, scope = module (`feat(fileops): add copy/move`). One logical change (one function or fix) per commit; every commit builds and passes `make check`. Never bypass the pre-commit hook (`--no-verify`): fix the cause or rename the false positive.
 
 ## 4. Style and size
 
