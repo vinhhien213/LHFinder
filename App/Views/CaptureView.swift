@@ -52,9 +52,11 @@ private struct CaptureContent: View {
                     Button("Bỏ hết") { model.resetScroll() }.disabled(model.scrollFrames.isEmpty)
                 }.padding(8)
             }
-            GroupBox("Quay màn hình (chưa có micro, webcam)") {
+            GroupBox("Quay màn hình (micro và webcam lưu thành file riêng cạnh video)") {
                 HStack {
                     Toggle("Thu âm thanh hệ thống", isOn: $model.recordSystemAudio).disabled(model.isRecording)
+                    Toggle("Micro", isOn: $model.recordMicrophone).disabled(model.isRecording)
+                    Toggle("Webcam", isOn: $model.recordWebcam).disabled(model.isRecording)
                     Button("Bắt đầu quay…", systemImage: "record.circle") { model.startRecording() }.disabled(model.isRecording)
                     Button("Dừng quay", systemImage: "stop.circle") { model.stopRecording() }.disabled(!model.isRecording)
                 }.padding(8)

@@ -35,5 +35,9 @@
 	<string>$(LH_APP_GROUP)</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
+	<key>NSCameraUsageDescription</key>
+	<string>LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>LHFinder records your voice only when you press Record with the microphone option on. The file stays on this Mac.</string>
 </dict>
 </plist>

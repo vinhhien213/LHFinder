@@ -36,6 +36,8 @@ targets:
         CFBundleDisplayName: LHFinder
         LSMinimumSystemVersion: "14.0"
         LHAppGroupID: $(LH_APP_GROUP)
+        NSMicrophoneUsageDescription: LHFinder records your voice only when you press Record with the microphone option on. The file stays on this Mac.
+        NSCameraUsageDescription: LHFinder records your webcam only when you press Record with the webcam option on. The file stays on this Mac.
         CFBundleURLTypes:
           - CFBundleURLName: com.lhfinder.app
             CFBundleURLSchemes: [lhfinder]

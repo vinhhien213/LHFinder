@@ -2450,6 +2450,36 @@
           }
         }
       }
+    },
+    "Quay màn hình (micro và webcam lưu thành file riêng cạnh video)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen recording (microphone and webcam are saved as separate files next to the video)"
+          }
+        }
+      }
+    },
+    "Micro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
+    "Webcam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webcam"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

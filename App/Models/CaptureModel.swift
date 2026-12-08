@@ -14,6 +14,9 @@ final class CaptureModel: ObservableObject {
     @Published var recognizedText = ""
     @Published private(set) var isRecording = false
     @Published var recordSystemAudio = false
+    @Published var recordMicrophone = false
+    @Published var recordWebcam = false
+    private let companion = CompanionRecorder()
     private let recorder = ScreenRecorder()
     @Published private(set) var scrollFrames: [CGImage] = []
 
@@ -57,7 +60,12 @@ final class CaptureModel: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         run {
             if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.trashItem(at: url, resultingItemURL: nil) }
-            try await self.recorder.start(to: url, systemAudio: self.recordSystemAudio)
+            let base = url.deletingPathExtension()
+            let mic = self.recordMicrophone ? base.appendingPathExtension("mic.m4a") : nil
+            let cam = self.recordWebcam ? base.appendingPathExtension("webcam.mov") : nil
+            try await self.companion.start(microphone: mic, webcam: cam)
+            do { try await self.recorder.start(to: url, systemAudio: self.recordSystemAudio) }
+            catch { await self.companion.stop(); throw error }
             self.isRecording = true
             self.message = "Đang quay màn hình. Bấm Dừng quay để lưu \(url.lastPathComponent)."
         }
@@ -65,10 +73,11 @@ final class CaptureModel: ObservableObject {
 
     func stopRecording() {
         run {
+            let companionFiles = await self.companion.stop()
             let url = try await self.recorder.stop()
             self.isRecording = false
             self.lastShot = url
-            self.message = "Đã lưu video \(url.lastPathComponent)."
+            self.message = "Đã lưu video \(url.lastPathComponent)" + (companionFiles.isEmpty ? "." : " cùng \(companionFiles.count) file micro/webcam riêng.")
         }
     }
 

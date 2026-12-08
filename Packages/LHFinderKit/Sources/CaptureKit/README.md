@@ -13,6 +13,7 @@ Capture and read the screen and images, on device.
 - `ScreenRecorder` (`start(to:)`, `stop()`): main display to MP4 (H.264; optional system audio via `systemAudio: true`; no microphone or webcam yet), needs Screen Recording; refuses an existing file; a recording with no frames is removed. Only the refusal paths are tested.
 - `Annotator.render(_:_:)` draws `Annotation` marks (rectangle, highlight, blur as pixelation, arrow, text; top-left pixel coordinates) onto a copy of a `CGImage`. The app has a small editor (`AnnotateView`).
 - `ScrollStitcher.stitch(_:)` joins frames taken while scrolling by finding the duplicated rows (at least 8) between consecutive frames; no overlap means the frame is appended. Same-width frames only. The app does manual capture: add frames, then stitch.
+- `CompanionRecorder.start(microphone:webcam:)` / `stop()`: microphone (.m4a) and webcam (.mov) into separate files next to the screen video; asks for access only when started; never overwrites. Only the refusal paths are tested. The app is not sandboxed, so only the Info.plist usage strings (project.yml) are needed.
 
 ## Known debt (separate commits)
 - Synchronous; the app calls it on the main thread.
