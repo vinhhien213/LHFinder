@@ -100,6 +100,7 @@ final class AppState: ObservableObject {
     let indexSearch = IndexSearchModel()
     let preview = PreviewModel()
     let capture = CaptureModel()
+    let snapAreas = SnapAreas()
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
@@ -122,6 +123,7 @@ final class AppState: ObservableObject {
         refreshFolders()
         QuickFind.shared.install(model: indexSearch)
         previewService = PreviewService(state: self)
+        snapAreas.onError = { [weak self] in self?.status = $0 }
         NSApp.servicesProvider = previewService
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }

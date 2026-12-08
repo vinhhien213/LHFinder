@@ -28,6 +28,7 @@ struct MenuBarContent: View {
                 }
             }
         }
+        Toggle("Kéo cửa sổ vào cạnh để xếp (Snap Areas)", isOn: Binding(get: { state.snapAreas.isOn }, set: { state.snapAreas.setOn($0) }))
         if !state.productivity.snippets.isEmpty {
             Menu("Snippets", systemImage: "text.quote") {
                 ForEach(state.productivity.snippets.prefix(15)) { snippet in

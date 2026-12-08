@@ -79,7 +79,7 @@ public enum WindowMover {
     /// Usable area (no menu bar or Dock) of the screen holding most of `windowFrame`, converted to
     /// top-left coordinates relative to the primary screen.
     @MainActor
-    static func visibleArea(containing windowFrame: CGRect) -> CGRect {
+    public static func visibleArea(containing windowFrame: CGRect) -> CGRect {
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
         func topLeft(_ rect: CGRect) -> CGRect {
             CGRect(x: rect.minX, y: primaryHeight - rect.maxY, width: rect.width, height: rect.height)

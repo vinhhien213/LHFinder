@@ -17,3 +17,4 @@ The compact snippet menu at the text cursor (needs Accessibility, wave 3 in `.ai
 `Packages/LHFinderKit/Tests/ProductivityKitTests`.
 
 - `WindowLayout` (halves, quarters, thirds, maximize, center) with pure `frame(in:current:)`; `WindowMover.place(_:)` moves the frontmost window of another app through Accessibility (throws `.notTrusted` without the permission). Reached from the menu bar; global shortcuts are not wired yet.
+- `SnapZone.layout(at:in:)` : which layout a drop near an edge or corner means (nil in the middle). The app turns it on from the menu bar (`SnapAreas`: global mouse monitor, translucent overlay, then `WindowMover.place`); off by default.
