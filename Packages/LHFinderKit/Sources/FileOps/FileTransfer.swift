@@ -33,18 +33,28 @@ public enum FileTransfer {
                 throw FileOpsError.sameFolder(source)
             }
             let name = source.lastPathComponent
-            let onDisk = exists(folder.appendingPathComponent(name))
+            let target = folder.appendingPathComponent(name)
+            let onDisk = exists(target)
+            // Copying a file onto itself must never reach `.replace`: that would Trash the source.
+            let isSource = onDisk && sameFile(target, source)
             if onDisk, policy == .skip {
                 skipped.append(source)
                 continue
             }
             // A name already used inside this batch always gets a new name, even with .replace.
             let inBatch = taken.contains(name)
-            let finalName = (onDisk && policy == .keepBoth) || inBatch ? uniqueName(for: name, in: folder, avoiding: taken) : name
+            let finalName = (onDisk && policy == .keepBoth) || isSource || inBatch ? uniqueName(for: name, in: folder, avoiding: taken) : name
             taken.insert(finalName)
             items.append(TransferItem(source: source, destination: folder.appendingPathComponent(finalName)))
         }
         return TransferPlan(kind: kind, policy: policy, items: items, skipped: skipped)
+    }
+
+    private static func sameFile(_ a: URL, _ b: URL) -> Bool {
+        guard let x = try? a.resourceValues(forKeys: [.fileResourceIdentifierKey]).fileResourceIdentifier,
+              let y = try? b.resourceValues(forKeys: [.fileResourceIdentifierKey]).fileResourceIdentifier
+        else { return false }
+        return x.isEqual(y)
     }
 
     static func exists(_ url: URL) -> Bool {

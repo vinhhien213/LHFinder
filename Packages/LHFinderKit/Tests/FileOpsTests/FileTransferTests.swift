@@ -44,8 +44,8 @@ final class FileTransferTests: XCTestCase {
     private func text(_ url: URL) throws -> String { try String(contentsOf: url, encoding: .utf8) }
     private func names(_ dir: URL) throws -> [String] { try fm.contentsOfDirectory(atPath: dir.path).sorted() }
 
-    private func run(_ kind: TransferKind, _ sources: [URL], policy: ConflictPolicy = .keepBoth) throws -> [TransferItem] {
-        let plan = try FileTransfer.plan(sources: sources, into: dst, kind: kind, onConflict: policy)
+    private func run(_ kind: TransferKind, _ sources: [URL], into folder: URL? = nil, policy: ConflictPolicy = .keepBoth) throws -> [TransferItem] {
+        let plan = try FileTransfer.plan(sources: sources, into: folder ?? dst, kind: kind, onConflict: policy)
         return try FileTransfer.perform(plan, trash: trash)
     }
 
@@ -180,6 +180,33 @@ final class FileTransferTests: XCTestCase {
         XCTAssertThrowsError(try FileTransfer.plan(sources: [a], into: src, kind: .move)) {
             XCTAssertEqual($0 as? FileOpsError, .sameFolder(a))
         }
+    }
+
+    func testCaseVariantOfItsOwnFolderIsStillInsideItself() throws {
+        let folder = src.appendingPathComponent("Docs")
+        try fm.createDirectory(at: folder.appendingPathComponent("sub"), withIntermediateDirectories: true)
+        let variant = src.appendingPathComponent("docs/sub")
+        try XCTSkipUnless(fm.fileExists(atPath: variant.path), "this volume is case-sensitive")
+        XCTAssertThrowsError(try FileTransfer.plan(sources: [folder], into: variant, kind: .copy)) {
+            XCTAssertEqual($0 as? FileOpsError, .insideItself(folder))
+        }
+    }
+
+    func testCaseVariantOfTheSameFolderIsStillTheSameFolder() throws {
+        let a = try file("a.txt")
+        let variant = root.appendingPathComponent("SRC")
+        try XCTSkipUnless(fm.fileExists(atPath: variant.path), "this volume is case-sensitive")
+        XCTAssertThrowsError(try FileTransfer.plan(sources: [a], into: variant, kind: .move)) {
+            XCTAssertEqual($0 as? FileOpsError, .sameFolder(a))
+        }
+    }
+
+    func testCopyWithReplaceIntoItsOwnFolderNeverTrashesTheSource() throws {
+        let a = try file("a.txt", "keep me")
+        let done = try run(.copy, [a], into: src, policy: .replace)
+        XCTAssertEqual(done.map(\.destination.lastPathComponent), ["a 2.txt"])
+        XCTAssertEqual(try text(a), "keep me")
+        XCTAssertTrue(trash.trashed.isEmpty)
     }
 
     // MARK: all or nothing
