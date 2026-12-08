@@ -15,6 +15,13 @@ struct TransferSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title).font(.title2.bold())
+            if let draft = state.transferDraft {
+                Text(sourceSummary(draft)).font(.callout).foregroundStyle(.secondary)
+                if draft.fromFinder {
+                    Label("Yêu cầu đến từ Finder. Kiểm tra nguồn và đích rồi bấm Áp dụng bằng chuột.", systemImage: "exclamationmark.shield")
+                        .font(.callout).foregroundStyle(.orange)
+                }
+            }
             HStack {
                 Text(state.transferDraft?.destination?.path ?? "Chưa chọn thư mục đích")
                     .foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
@@ -33,12 +40,19 @@ struct TransferSheet: View {
                     .keyboardShortcut(.cancelAction)
                 Button("Áp dụng", systemImage: "checkmark.circle") { state.runTransfer() }
                     .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.defaultAction)
+                    // A request written by another process must never be applied by a stray Return key.
+                    .keyboardShortcut(state.transferDraft?.fromFinder == true ? nil : .defaultAction)
                     .disabled(!canApply)
             }
         }
         .padding(20)
         .frame(width: 560, height: 460)
+    }
+
+    private func sourceSummary(_ draft: TransferDraft) -> String {
+        let folders = Set(draft.sources.map { $0.deletingLastPathComponent().path }).sorted()
+        let from = folders.count == 1 ? folders[0] : "\(folders.count) thư mục khác nhau"
+        return "\(draft.sources.count) mục từ \(from)"
     }
 
     private var canApply: Bool {

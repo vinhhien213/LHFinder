@@ -9,6 +9,8 @@ struct TransferDraft: Identifiable {
     var sources: [URL]
     var destination: URL?
     var policy: ConflictPolicy = .keepBoth
+    /// True when the request came through the mailbox (any same-user process can write there).
+    var fromFinder = false
 }
 
 struct FinishedTransfer {
@@ -20,8 +22,14 @@ struct FinishedTransfer {
 /// Copy To / Move To flow. The work is in `FileOps.FileTransfer`; this only asks, runs it off the
 /// main thread, records history and reports. Nothing runs until the user presses Apply in the sheet.
 extension AppState {
-    func openTransfer(kind: TransferKind, sources: [URL], destination: URL?) {
-        transferDraft = TransferDraft(kind: kind, sources: sources, destination: destination)
+    func openTransfer(kind: TransferKind, sources: [URL], destination: URL?, fromFinder: Bool = false) {
+        // Never replace a sheet the user is looking at, or one that is running: they could press
+        // Apply on content that changed under them.
+        guard transferDraft == nil, !isTransferring else {
+            status = "Bỏ qua một yêu cầu Copy / Move To mới vì đang có thao tác chưa xong."
+            return
+        }
+        transferDraft = TransferDraft(kind: kind, sources: sources, destination: destination, fromFinder: fromFinder)
         NSApp.activate(ignoringOtherApps: true)   // the user just chose this in Finder on purpose
     }
 

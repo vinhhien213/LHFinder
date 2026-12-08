@@ -23,9 +23,9 @@ extension AppState {
                 case .rename:
                     openRename(with: valid.urls)
                 case .copyTo:
-                    openTransfer(kind: .copy, sources: valid.urls, destination: valid.destination)
+                    openTransfer(kind: .copy, sources: valid.urls, destination: valid.destination, fromFinder: true)
                 case .moveTo:
-                    openTransfer(kind: .move, sources: valid.urls, destination: valid.destination)
+                    openTransfer(kind: .move, sources: valid.urls, destination: valid.destination, fromFinder: true)
                 case .spikePing:
                     status = "Nhận từ Finder: ping, \(valid.urls.count) mục."
                 }
