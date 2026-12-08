@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
+import Core
 
 struct TrayView: View {
     @EnvironmentObject private var state: AppState
@@ -11,6 +12,15 @@ struct TrayView: View {
              subtitle: "Kéo file từ Finder vào đây để giữ tạm khi chuyển qua lại giữa các thư mục và ứng dụng. Kéo một mục ra ngoài để thả vào nơi cần.") {
             HStack {
                 Button("Thêm file…", systemImage: "plus") { state.chooseTrayFiles() }
+                Menu("Chép tất cả", systemImage: "doc.on.doc") {
+                    ForEach(CopyFormat.allCases, id: \.self) { format in
+                        Button(LocalizedStringKey(format.title)) {
+                            Tools.copy(format.text(state.tray))
+                            state.status = "Đã chép \(state.tray.count) mục (\(format.title))."
+                        }
+                    }
+                }
+                .disabled(state.tray.isEmpty)
                 Button("Xóa khỏi khay", systemImage: "trash") {
                     state.tray = []
                     state.status = "Đã làm trống khay tạm. File thật không bị xóa."
@@ -41,15 +51,13 @@ struct TrayView: View {
                                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                             }
                             Spacer()
-                            Button("Chép path") {
-                                Tools.copy(url.path)
-                                state.status = "Đã chép đường dẫn của \(url.lastPathComponent)."
-                            }
-                            Button("Chép lệnh cd") {
-                                let escaped = url.deletingLastPathComponent().path
-                                    .replacingOccurrences(of: "'", with: "'\\''")
-                                Tools.copy("cd '\(escaped)'")
-                                state.status = "Đã chép lệnh cd tới thư mục chứa file."
+                            Menu("Chép") {
+                                ForEach(CopyFormat.allCases, id: \.self) { format in
+                                    Button(LocalizedStringKey(format.title)) {
+                                        Tools.copy(format.text([url]))
+                                        state.status = "Đã chép \(url.lastPathComponent) (\(format.title))."
+                                    }
+                                }
                             }
                             Button("Hiện trong Finder") { Tools.reveal(url) }
                             Button {

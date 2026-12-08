@@ -1,5 +1,5 @@
 import XCTest
-@testable import FileOps
+@testable import Core
 
 final class PathFormatsTests: XCTestCase {
     private var dir: URL!

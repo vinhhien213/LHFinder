@@ -41,6 +41,7 @@ final class FinderSync: FIFinderSync {
             let list = try? FolderList(readOnlyPath: AppGroup.directory("data").appendingPathComponent("lhfinder.sqlite").path)
             menu.addItem(transferMenuItem("Copy To", action: .copyTo, list: list))
             menu.addItem(transferMenuItem("Move To", action: .moveTo, list: list))
+            menu.addItem(copyAsMenuItem())
         }
         return menu
     }
@@ -86,6 +87,35 @@ final class FinderSync: FIFinderSync {
     @objc private func transferSelection(_ sender: NSMenuItem) {
         guard let choice = sender.representedObject as? TransferChoice else { return }
         send(choice.action, destination: choice.destination)
+    }
+
+    /// "Copy As" submenu: the selection's paths in several text forms, put straight on the pasteboard (no app round trip).
+    private func copyAsMenuItem() -> NSMenuItem {
+        let item = NSMenuItem(title: "Copy As", action: nil, keyEquivalent: "")
+        let submenu = NSMenu(title: "Copy As")
+        let formats: [(String, Int)] = [("Đường dẫn", 0), ("Tên file", 1), ("Đường dẫn (thoát ký tự)", 2), ("Lệnh cd", 3)]
+        for (title, tag) in formats {
+            let entry = NSMenuItem(title: title, action: #selector(copySelectionAs(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.tag = tag
+            submenu.addItem(entry)
+        }
+        item.submenu = submenu
+        return item
+    }
+
+    @objc private func copySelectionAs(_ sender: NSMenuItem) {
+        let urls = FIFinderSyncController.default().selectedItemURLs() ?? []
+        guard !urls.isEmpty else { return }
+        let text: String
+        switch sender.tag {
+        case 1: text = PathFormats.lines(urls, PathFormats.name)
+        case 2: text = PathFormats.lines(urls, PathFormats.escapedPath)
+        case 3: text = PathFormats.lines(urls, PathFormats.cdCommand)
+        default: text = PathFormats.lines(urls, PathFormats.path)
+        }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     @objc private func renameSelection(_ sender: Any?) {

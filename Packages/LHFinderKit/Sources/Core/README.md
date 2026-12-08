@@ -14,6 +14,7 @@ Shared foundation used by the app and by the extensions: where the App Group liv
 - `TrayStore` : remembers the Drop Tray paths between launches (`save`, `load` keeps only files that still exist, duplicates dropped).
 - `DeepLink.parse(url)` : `lhfinder://open/<screen>` and `lhfinder://search?q=` only; unknown hosts, screens and empty queries return nil; the query is stripped of control characters and capped at 200. A link never runs an operation.
 - `Array.moved(at:by:)` and `Array.removing(at:)` : reorder or drop one list row (clamped, safe on a bad index); used by the Merge PDFs list.
+- `PathFormats` : `path`, `name`, `escapedPath`, `cdCommand`, `lines`; pure string forms of a path for copying (moved here from FileOps so the Finder extension can use it).
 
 ## Rules
 - Depends on nothing else in the project. Safe to import from extensions (keep it small).

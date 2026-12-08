@@ -9,7 +9,7 @@ File operations that change the file system, always safe and undoable.
 - `RenamePair`, `BatchRename.preview(files:pattern:start:)` : pattern tokens `{n}` and `{name}`; `/` and `:` become `-`.
 - `BatchRename.rename(_:)` : two-phase rename with rollback. Rejects duplicate destinations and existing files before moving anything. Returns the pairs that changed; undo = rename the reversed pairs.
 
-- `PathFormats`: `path`, `name`, `escapedPath` (backslash-escaped for pasting unquoted), `cdCommand` (a folder enters itself, a file its parent; single quotes escaped), `lines`. Pure string work.
+- (`PathFormats` now lives in Core so the Finder extension can use it.) `PathFormats`: `path`, `name`, `escapedPath` (backslash-escaped for pasting unquoted), `cdCommand` (a folder enters itself, a file its parent; single quotes escaped), `lines`. Pure string work.
 
 - `DuplicateFinder.scan(_:)` groups regular files with identical content (size first, then SHA-256; hidden files, symlinks, packages and empty files skipped; at most 50,000 files; honors task cancellation). `DuplicateFinder.trashExtras(of:keeping:trash:)` moves all but the chosen file to the Trash and returns where they went; a keeper outside the group trashes nothing.
 
