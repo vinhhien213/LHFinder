@@ -13,6 +13,7 @@ final class CaptureModel: ObservableObject {
     @Published var lastShot: URL?
     @Published var recognizedText = ""
     @Published private(set) var isRecording = false
+    @Published var recordSystemAudio = false
     private let recorder = ScreenRecorder()
 
     private static var folder: URL {
@@ -55,7 +56,7 @@ final class CaptureModel: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         run {
             if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.trashItem(at: url, resultingItemURL: nil) }
-            try await self.recorder.start(to: url)
+            try await self.recorder.start(to: url, systemAudio: self.recordSystemAudio)
             self.isRecording = true
             self.message = "Đang quay màn hình. Bấm Dừng quay để lưu \(url.lastPathComponent)."
         }

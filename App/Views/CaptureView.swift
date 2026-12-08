@@ -44,8 +44,9 @@ private struct CaptureContent: View {
                 }
                 .padding(8)
             }
-            GroupBox("Quay màn hình (chưa có tiếng, webcam)") {
+            GroupBox("Quay màn hình (chưa có micro, webcam)") {
                 HStack {
+                    Toggle("Thu âm thanh hệ thống", isOn: $model.recordSystemAudio).disabled(model.isRecording)
                     Button("Bắt đầu quay…", systemImage: "record.circle") { model.startRecording() }.disabled(model.isRecording)
                     Button("Dừng quay", systemImage: "stop.circle") { model.stopRecording() }.disabled(!model.isRecording)
                 }.padding(8)
