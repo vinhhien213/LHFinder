@@ -12,6 +12,7 @@ struct ProductivityView: View {
     var body: some View {
         Page(title: "Tiện ích", subtitle: "Giữ máy thức, các công tắc nhanh của hệ thống và đoạn văn bản lưu sẵn.") {
             ProductivityContent(model: model, newTitle: $newTitle, newText: $newText, newFolder: $newFolder)
+            ShortcutsBox()
         }
         .onAppear { model.refreshControls() }
     }

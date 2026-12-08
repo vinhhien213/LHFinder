@@ -19,6 +19,9 @@ settings:
 packages:
   LHFinderKit:
     path: Packages/LHFinderKit
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
 targets:
   LHFinder:
     type: application
@@ -60,6 +63,7 @@ targets:
         product: CaptureKit
       - package: LHFinderKit
         product: ProductivityKit
+      - package: KeyboardShortcuts
       - target: FinderSyncExt
         embed: true
       - target: QLMarkdown

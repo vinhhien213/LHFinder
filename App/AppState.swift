@@ -125,6 +125,7 @@ final class AppState: ObservableObject {
         QuickFind.shared.install(model: indexSearch)
         previewService = PreviewService(state: self)
         snapAreas.onError = { [weak self] in self?.status = $0 }
+        installShortcuts()
         NSApp.servicesProvider = previewService
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }

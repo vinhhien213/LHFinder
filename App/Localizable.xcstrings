@@ -2480,6 +2480,76 @@
           }
         }
       }
+    },
+    "Phím tắt toàn cục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global shortcuts"
+          }
+        }
+      }
+    },
+    "Cửa sổ: nửa trái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: left half"
+          }
+        }
+      }
+    },
+    "Cửa sổ: nửa phải": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: right half"
+          }
+        }
+      }
+    },
+    "Cửa sổ: nửa trên": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: top half"
+          }
+        }
+      }
+    },
+    "Cửa sổ: nửa dưới": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: bottom half"
+          }
+        }
+      }
+    },
+    "Cửa sổ: phóng to": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: maximize"
+          }
+        }
+      }
+    },
+    "Cửa sổ: căn giữa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: center"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
