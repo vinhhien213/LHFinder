@@ -7,6 +7,7 @@ import Core
 import FileOps
 import ImageTools
 import PDFTools
+import SearchKit
 
 enum AppSection: String, CaseIterable, Identifiable {
     case dashboard = "Tổng quan"
@@ -178,7 +179,7 @@ final class AppState: ObservableObject {
             status = "Anh nhập từ khóa cần tìm nhé."
             return
         }
-        searchResults = Tools.search(folder: searchFolder, query: query)
+        searchResults = FileSearch.search(folder: searchFolder, query: query)
         status = "Tìm thấy \(searchResults.count) kết quả (tối đa quét 5.000 mục, tìm cả nội dung file text nhỏ)."
     }
 
@@ -246,34 +247,6 @@ enum Tools {
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-i", "-c"]
         try? process.run()
-    }
-
-    static func search(folder: URL, query: String) -> [URL] {
-        let textExtensions: Set<String> = ["txt", "md", "swift", "json", "csv", "log", "html", "css", "js", "php"]
-        var results: [URL] = []
-        var scanned = 0
-        let enumerator = FileManager.default.enumerator(
-            at: folder,
-            includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey],
-            options: [.skipsHiddenFiles, .skipsPackageDescendants]
-        )
-        while let item = enumerator?.nextObject() as? URL {
-            scanned += 1
-            if scanned > 5000 || results.count >= 200 { break }
-            if item.lastPathComponent.localizedCaseInsensitiveContains(query) {
-                results.append(item)
-                continue
-            }
-            let ext = item.pathExtension.lowercased()
-            guard textExtensions.contains(ext),
-                  let values = try? item.resourceValues(forKeys: [.fileSizeKey]),
-                  (values.fileSize ?? 0) < 1_000_000,
-                  let text = try? String(contentsOf: item, encoding: .utf8),
-                  text.localizedCaseInsensitiveContains(query)
-            else { continue }
-            results.append(item)
-        }
-        return results
     }
 
     static func ocr(_ url: URL) throws -> String {

@@ -8,16 +8,19 @@ let package = Package(
         .library(name: "Core", targets: ["Core"]),
         .library(name: "FileOps", targets: ["FileOps"]),
         .library(name: "ImageTools", targets: ["ImageTools"]),
-        .library(name: "PDFTools", targets: ["PDFTools"])
+        .library(name: "PDFTools", targets: ["PDFTools"]),
+        .library(name: "SearchKit", targets: ["SearchKit"])
     ],
     targets: [
         .target(name: "Core", exclude: ["README.md"]),
         .target(name: "FileOps", exclude: ["README.md"]),
         .target(name: "ImageTools", exclude: ["README.md"]),
         .target(name: "PDFTools", exclude: ["README.md"]),
+        .target(name: "SearchKit", exclude: ["README.md"]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "FileOpsTests", dependencies: ["FileOps"]),
         .testTarget(name: "ImageToolsTests", dependencies: ["ImageTools"]),
-        .testTarget(name: "PDFToolsTests", dependencies: ["PDFTools"])
+        .testTarget(name: "PDFToolsTests", dependencies: ["PDFTools"]),
+        .testTarget(name: "SearchKitTests", dependencies: ["SearchKit"])
     ]
 )

@@ -51,6 +51,8 @@ targets:
         product: ImageTools
       - package: LHFinderKit
         product: PDFTools
+      - package: LHFinderKit
+        product: SearchKit
       - target: FinderSyncExt
         embed: true
       - target: QLMarkdown
