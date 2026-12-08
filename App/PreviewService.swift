@@ -17,7 +17,7 @@ final class PreviewService: NSObject {
             error.pointee = "Không có file nào để xem trước."
             return
         }
-        state.openPreview(urls)
+        state.openPreview(Array(urls.prefix(500)))
     }
 
     @objc func openActions(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {

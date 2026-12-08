@@ -15,7 +15,7 @@ final class PreviewModel: ObservableObject {
     /// Adds files that exist (folders are skipped) and selects the first new one.
     func add(_ urls: [URL]) {
         var isDirectory: ObjCBool = false
-        let usable = urls.filter {
+        let usable = urls.prefix(500).filter {
             FileManager.default.fileExists(atPath: $0.path, isDirectory: &isDirectory) && !isDirectory.boolValue
         }
         let fresh = usable.filter { !files.contains($0) }
