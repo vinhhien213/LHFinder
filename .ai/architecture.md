@@ -60,8 +60,8 @@ Packages/LHFinderKit/
 | --- | --- | --- |
 | `Core` | done (m0) | App Group paths, shared settings, mailbox IPC, `OperationHistory` (SQLite) |
 | `FileOps` | started (m0) | `BatchRename` done; copy/move, archives, folder sync, duplicates, storage scan to come |
-| `ImageTools`, `PDFTools`, `SearchKit` | planned | logic now lives in `App/AppState.swift` (debt); extract when a milestone touches it |
-| `CaptureKit` | planned (m3) | screenshot, OCR, recording (ScreenCaptureKit, Vision) |
+| `ImageTools`, `PDFTools`, `SearchKit` | started | one function each, extracted from the MVP: image export, PDF merge, file search |
+| `CaptureKit` | started (OCR); m3 | OCR done; screenshot and recording planned (ScreenCaptureKit, Vision) |
 | `WindowKit` | planned (m4) | Dock preview, window switcher, snap (Accessibility) |
 | `MenuBarKit`, `MediaTools`, `ShareKit` | planned | menu bar tools; media conversion; Quick Share client and remote connections |
 

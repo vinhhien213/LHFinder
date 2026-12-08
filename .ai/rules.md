@@ -50,7 +50,7 @@ Needs the owner's explicit approval in this conversation, every time:
 ## 4. Style and size
 
 - **Files under 300 lines.** Functions under about 40 lines. When a file nears the limit, split by responsibility, not by line count.
-- **Known debt:** `App/ContentView.swift` (446) and `App/AppState.swift` (362) exceed the limit and hold logic that belongs in modules (image, PDF, search, OCR). Do not make them longer: when a task touches that logic, extract it into its module first (own commit), then change it.
+- **Known debt:** none over the limit now (`AppState.swift` 251, `ContentView.swift` 45). Do not let them grow back: new logic goes into a module first (own commit).
 - Prefer value types, `let`, and small protocols. No force unwraps (`!`) or `try!` outside tests. No global mutable state; pass dependencies in.
 - Services contain no UI and import no SwiftUI or AppKit unless the module's job requires it (`MenuBarKit`, `WindowKit`, `CaptureKit`).
 - Comments explain *why*, in English. No commented-out code. Public module API has a doc comment.
