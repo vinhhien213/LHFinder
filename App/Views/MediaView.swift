@@ -40,6 +40,8 @@ struct MediaView: View {
                 .padding(8)
             }
 
+            AudioVideoBox()
+
             GroupBox("PDF: gộp nhiều file thành một") {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
