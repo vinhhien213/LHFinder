@@ -1,0 +1,86 @@
+# Backlog: all must and should features
+
+Source: `replica/features.csv` (priority must or should, not `skip`). The wave is a proposal by macos-engineer. Update the status column at the end of every chunk; a feature is "done" only when it has tests, a module README and, where it has UI, an owner click-through.
+
+Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified by the owner), `done`, `blocked`.
+
+## Wave 1: logic with automated tests (do first)
+
+| feature | area | priority | status |
+| --- | --- | --- | --- |
+| Copy To / Move To favorite and recent folders | files | must | code done |
+| Batch Rename with pattern + preview + undo | finder extras | must | done |
+| AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches) | search | should | todo |
+| Copy paths / filenames / cd commands / escaped paths | finder extras | should | todo |
+| Find duplicates (move extras to Trash) | finder extras | should | todo |
+| Clean junk files (scan then Trash) | finder extras | should | todo |
+| History and undo for renames and moves | finder extras | should | todo |
+| Cull Photo (P keep / X reject / stars / compare two / grid view) | photos | should | todo |
+| Batch compress / resize / convert images (HEIC JPEG WebP) | photos | should | in progress |
+| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | todo |
+| PDF compression (Reduce Size) with verification | pdf | should | todo |
+| OCR to make scanned PDFs searchable | pdf | should | todo |
+| Create PDF from images | pdf | should | todo |
+| Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons) | menu bar | should | todo |
+| Keep Awake for a duration or indefinitely | menu bar | should | todo |
+| Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | todo |
+| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | todo |
+| Merge PDFs: drag files or folders, reorder, remove | pdf | should | in progress |
+
+## Wave 2: app, Finder and Quick Look wiring (tests for the logic, owner click-through for the rest)
+
+| feature | area | priority | status |
+| --- | --- | --- | --- |
+| Finder toolbar button and context menu with tools matching the selected file type | finder integration | must | todo |
+| Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | todo |
+| Menu bar icon with tool launcher | menu bar | must | todo |
+| Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | todo |
+| Interface in Vietnamese and English | settings | must | todo |
+| Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | todo |
+| Find files from anywhere (Option+Space) | search | must | todo |
+| Quick Look for ZIP | preview | should | todo |
+| Quick Look Markdown and syntax-highlighted code | preview | should | todo |
+| MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
+| Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | todo |
+| Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | todo |
+| Welcome tour with 6 personas and 25 feature cards | onboarding | should | todo |
+| Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | todo |
+| URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft) | integrations | should | todo |
+
+## Wave 3: needs system permissions (Screen Recording, Accessibility, camera, mic); code and unit tests only, behavior unverified until the owner grants and tests
+
+| feature | area | priority | status |
+| --- | --- | --- | --- |
+| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | todo |
+| Window capture with shadow (Space during capture) | capture | should | todo |
+| Scrolling capture (manual or auto stitch) | capture | should | todo |
+| Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | todo |
+| Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
+| Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | todo |
+| Copy Text from images selected in Finder | capture | should | todo |
+| Media Tools: convert / compress / resize / watermark video / extract audio | media | should | todo |
+| Dock Preview: hover Dock icon to see and open windows | windows | must | todo |
+| Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
+| Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | todo |
+| Window placement shortcuts (halves corners full custom) | windows | should | todo |
+| Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | todo |
+
+## Wave 4: blocked on an owner decision, a credential or a helper binary
+
+| feature | area | priority | status |
+| --- | --- | --- | --- |
+| Quick Share: upload and copy a link (built-in service or own storage) | files | should | blocked |
+| Upload To Google Drive | files | should | blocked |
+| Upload To OneDrive | files | should | blocked |
+| Upload To SFTP / FTP / SMB | files | should | blocked |
+| Compress ZIP and 7z; extract in place or to a folder | files | should | blocked |
+| Cut and paste files with Cmd+X / Cmd+V | finder extras | should | blocked |
+| Remote Connections manager (saved SFTP/FTP/SMB servers) | files | should | blocked |
+| Finder Automation fallback for cloud (File Provider) selections | finder integration | should | blocked |
+
+## Blockers the owner must resolve
+
+- Quick Share model (decision 6), Google Drive and OneDrive need OAuth client ids that only the owner can create (never invented), SFTP/FTP/SMB need a library or helper choice.
+- 7z needs the 7-Zip helper binary (decision 7): download and notice not done yet. ZIP can use the system tools.
+- Screen Recording, Accessibility, camera and microphone permissions are granted by the owner; features in wave 3 stay unverified until then.
+- Cut and paste with Cmd+X / Cmd+V in Finder needs a keyboard hook (Accessibility); contract not agreed yet.
