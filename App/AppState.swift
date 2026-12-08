@@ -102,6 +102,8 @@ final class AppState: ObservableObject {
     let capture = CaptureModel()
     let snapAreas = SnapAreas()
     let menuBarHider = MenuBarHider()
+    let switcher = WindowSwitcher()
+    lazy var dockPreview = DockPreview(switcher: switcher)
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false

@@ -2550,6 +2550,36 @@
           }
         }
       }
+    },
+    "Cửa sổ đang mở": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open windows"
+          }
+        }
+      }
+    },
+    "Xem trước cửa sổ đang mở": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview open windows"
+          }
+        }
+      }
+    },
+    "Xem trước cửa sổ khi rê chuột vào icon Dock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview windows when hovering a Dock icon"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

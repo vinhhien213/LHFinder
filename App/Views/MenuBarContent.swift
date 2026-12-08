@@ -21,6 +21,8 @@ struct MenuBarContent: View {
             Button("Mãi mãi") { state.productivity.keepAwake(minutes: nil) }
             Button("Tắt") { state.productivity.stopKeepAwake() }.disabled(!state.productivity.isAwake)
         }
+        Button("Xem trước cửa sổ đang mở", systemImage: "macwindow.on.rectangle") { state.switcher.toggleAll() }
+        Toggle("Xem trước cửa sổ khi rê chuột vào icon Dock", isOn: Binding(get: { state.dockPreview.isOn }, set: { state.dockPreview.setOn($0) }))
         Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {
             ForEach(WindowLayout.allCases, id: \.self) { layout in
                 Button(LocalizedStringKey(layout.title)) {

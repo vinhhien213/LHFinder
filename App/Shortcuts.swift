@@ -6,6 +6,7 @@ import ProductivityKit
 extension KeyboardShortcuts.Name {
     static let screenshot = Self("screenshot", default: .init(.one, modifiers: [.command, .shift]))
     static let screenOCR = Self("screenOCR", default: .init(.two, modifiers: [.command, .shift]))
+    static let windowPreview = Self("windowPreview", default: .init(.tab, modifiers: [.option]))
     static let placeLeft = Self("placeLeft", default: .init(.leftArrow, modifiers: [.control, .option]))
     static let placeRight = Self("placeRight", default: .init(.rightArrow, modifiers: [.control, .option]))
     static let placeTop = Self("placeTop", default: .init(.upArrow, modifiers: [.control, .option]))
@@ -19,6 +20,8 @@ extension AppState {
     func installShortcuts() {
         KeyboardShortcuts.onKeyUp(for: .screenshot) { [weak self] in Task { @MainActor in self?.capture.captureScreen() } }
         KeyboardShortcuts.onKeyUp(for: .screenOCR) { [weak self] in Task { @MainActor in self?.capture.copyTextFromScreen() } }
+        KeyboardShortcuts.onKeyUp(for: .windowPreview) { [weak self] in Task { @MainActor in self?.switcher.toggleAll() } }
+        _ = dockPreview   // starts its monitor when it was left on
         let placements: [(KeyboardShortcuts.Name, WindowLayout)] = [
             (.placeLeft, .leftHalf), (.placeRight, .rightHalf), (.placeTop, .topHalf),
             (.placeBottom, .bottomHalf), (.placeMaximize, .maximize), (.placeCenter, .center)
@@ -35,7 +38,7 @@ extension AppState {
 
 struct ShortcutsBox: View {
     private static let rows: [(LocalizedStringKey, KeyboardShortcuts.Name)] = [
-        ("Chụp toàn màn hình", .screenshot), ("Chép chữ trên màn hình (OCR)", .screenOCR),
+        ("Xem trước cửa sổ đang mở", .windowPreview), ("Chụp toàn màn hình", .screenshot), ("Chép chữ trên màn hình (OCR)", .screenOCR),
         ("Cửa sổ: nửa trái", .placeLeft), ("Cửa sổ: nửa phải", .placeRight),
         ("Cửa sổ: nửa trên", .placeTop), ("Cửa sổ: nửa dưới", .placeBottom),
         ("Cửa sổ: phóng to", .placeMaximize), ("Cửa sổ: căn giữa", .placeCenter)

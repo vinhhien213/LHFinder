@@ -59,8 +59,8 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; shortcut Cmd+Shift+2; no region) |
 | Copy Text from images selected in Finder | capture | should | todo |
 | Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
-| Dock Preview: hover Dock icon to see and open windows | windows | must | todo |
-| Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
+| Dock Preview: hover Dock icon to see and open windows | windows | must | code done (opt-in toggle in the menu bar; hover a Dock icon shows that app's windows with thumbnails; needs Accessibility and Screen Recording; unverified) |
+| Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | code done as a window preview panel on Option+Tab (all windows, thumbnails, click to focus); it does not replace the system Cmd+Tab and it lists only windows on the current Space; unverified |
 | Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | code done (menu bar toggle, overlay, edge and corner zones; custom zones per display todo; unverified) |
 | Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts Ctrl+Option+arrows, Return and C) |
 | Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | partly done (system audio in the video; microphone and webcam as separate files; keystroke overlay todo) |
