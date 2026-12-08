@@ -1,0 +1,22 @@
+# Owner decision log
+
+Decisions made by the owner (a human). Agents must not reopen these without asking. Newest section last. If a decision is missing here and not in the code, it has not been made: ask.
+
+## 2026-12-08
+
+| # | decision | consequence for agents |
+| --- | --- | --- |
+| 1 | Name LHFinder, bundle id `com.lhfinder.app`, repo `vinhhien213/LHFinder` | extension ids are `com.lhfinder.app.<name>`; never rename without asking (renaming resets macOS permissions) |
+| 2 | macOS 14 minimum | no macOS 15 only APIs without an availability check |
+| 3 | Open source, MIT licence, no payments, no licence or trial | no payment code; features for licence/trial/auto-update are `skip` in `replica/features.csv` |
+| 4 | No paid Apple Developer account; internal builds only | signed with the free Apple Development identity; no Developer ID, notarization, DMG or Sparkle for now |
+| 5 | Cloudflare for the backend | one Worker + R2 + D1, used by `cf` CLI unless a `wrangler.toml` exists; only for Quick Share |
+| 6 | Quick Share is added later (milestone 6) | do not build or deploy any server code before the owner confirms the model (self-hosted per user was proposed) |
+| 7 | Use 7-Zip, LAME and libwebp as helper binaries, and the `KeyboardShortcuts` library | ship their notices; no other dependency without asking |
+| 8 | Keep the current folder structure (`App/`, `Extensions/`, `Packages/LHFinderKit/`); do not move to `src/modules/` | module = a SwiftPM target with its README and tests |
+| 9 | Commit per function: one logical change per commit, each builds and passes `make check` | never bypass the hook (`--no-verify`); fix the cause |
+| 10 | Commit and push only when the owner asks; show the diff first | stage nothing, commit nothing, push nothing on your own |
+| 11 | CI is paused (manual `workflow_dispatch` only) | do not re-enable or "fix" CI unasked; the first run failed on an unsupported macOS runner, cause unconfirmed |
+| 12 | Third-party skills in `.claude/skills/` are not published | they are git-ignored; do not add them |
+| 13 | The repository stays private until the app is finished; make it public only when the owner says the app is complete | never change visibility; before going public re-check commit author email and `replica/recon.md` (it analyzes the original product) |
+| 14 | Hand off work in written chunks so another session or AI can continue | see `.ai/team.md`; update `.ai/status.md` and write a handoff at the end of every chunk |
