@@ -17,14 +17,20 @@ enum FinderBridge {
         tell application "Finder"
             set output to {}
             repeat with item_ in (get selection)
-                set end of output to POSIX path of (item_ as alias)
+                set end of output to POSIX path of (item_ as text)
             end repeat
             return output
         end tell
         """
         let result = try run(script)
         guard result.numberOfItems > 0 else { return [] }
-        return (1...result.numberOfItems).compactMap { result.atIndex($0)?.stringValue }
+        let paths = (1...result.numberOfItems).compactMap { result.atIndex($0)?.stringValue }
+        // The path must be the item itself: a symbolic link could point at a protected folder, so refuse it.
+        for path in paths {
+            var info = stat()
+            if lstat(path, &info) == 0, info.st_mode & S_IFMT == S_IFLNK { throw BridgeError.failed("mục \((path as NSString).lastPathComponent) là liên kết tượng trưng (symlink)") }
+        }
+        return paths
     }
 
     /// The folder shown in the front Finder window, or the Desktop when no window is open.
