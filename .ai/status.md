@@ -16,7 +16,7 @@ Last updated: 2026-12-08, after milestone 1. Read this first in a new session, t
 - A real right-click or toolbar click in Finder producing the request (owner must click once).
 - Quick Look preview of `.md` files.
 - Persisted history and undo screen (S27): undo only covers the last batch while the app runs.
-- GitHub Actions: paused, never ran successfully.
+- GitHub Actions: re-enabled (runner label `macos-15` is an untested guess); has never run successfully.
 - Everything from milestone 2 on.
 
 ## Repo state

@@ -16,7 +16,7 @@ Decisions made by the owner (a human). Agents must not reopen these without aski
 | 8 | Keep the current folder structure (`App/`, `Extensions/`, `Packages/LHFinderKit/`); do not move to `src/modules/` | module = a SwiftPM target with its README and tests |
 | 9 | Commit per function: one logical change per commit, each builds and passes `make check` | never bypass the hook (`--no-verify`); fix the cause |
 | 10 | Commit and push only when the owner asks; show the diff first | stage nothing, commit nothing, push nothing on your own |
-| 11 | CI is paused (manual `workflow_dispatch` only) | do not re-enable or "fix" CI unasked; the first run failed on an unsupported macOS runner, cause unconfirmed |
+| 11 | CI runs again (push to main and pull requests). Earlier the same day the owner paused it, then reversed that. | the first run failed on an unsupported macOS runner; the label was changed to `macos-15` as an untested guess. Check the first run and fix the label if it fails again |
 | 12 | Third-party skills in `.claude/skills/` are not published | they are git-ignored; do not add them |
 | 13 | The repository stays private until the app is finished; make it public only when the owner says the app is complete | never change visibility; before going public re-check commit author email and `replica/recon.md` (it analyzes the original product) |
 | 14 | Hand off work in written chunks so another session or AI can continue | see `.ai/team.md`; update `.ai/status.md` and write a handoff at the end of every chunk |
