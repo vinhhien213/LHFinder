@@ -9,6 +9,7 @@ public enum PDFToolsError: Error, LocalizedError, Equatable {
     case pageOutOfRange(Int)
     case outputExists(URL)
     case notSmaller(before: Int64, after: Int64)
+    case invalidPageSpec(String)
 
     public var errorDescription: String? {
         switch self {
@@ -18,6 +19,7 @@ public enum PDFToolsError: Error, LocalizedError, Equatable {
         case .cannotWrite(let url): return "Không ghi được \(url.lastPathComponent). Kiểm tra quyền ghi của thư mục."
         case .pageOutOfRange(let page): return "Trang \(page) không tồn tại trong file này."
         case .notSmaller: return "File này không nén thêm được, nên em giữ nguyên bản gốc và không tạo file mới."
+        case .invalidPageSpec(let text): return "Không hiểu cách ghi trang \"\(text)\". Ví dụ đúng: 1-3, 5, 8-10."
         case .outputExists(let url): return "\(url.lastPathComponent) đã có sẵn. Hãy chọn tên khác, file cũ không bị ghi đè."
         }
     }

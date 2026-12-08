@@ -16,6 +16,7 @@ All functions write a new file and never modify or overwrite an input. Output na
 - `BlankPageDetector.blankPages(in:)`: page numbers with no text and almost no ink (rendered small, near-white). Detects only; removing goes through `PDFPageEditor`.
 - `PDFReducer.reduce(_:to:)`: re-saves with image recompression; verifies the result opens, has the same page count and is smaller, otherwise throws `.notSmaller` and keeps nothing. Returns before and after sizes.
 - `PDFOCR.makeSearchable(_:to:)`: renders each page at 2x (vector content becomes raster; rotation not handled), recognizes text on device (Vision) and writes a PDF whose pages keep the picture and carry an invisible text layer. Returns the number of characters found.
+- `PageRanges.parse(_:pageCount:)` / `parseRanges`: reads typed page lists such as `1-3, 5, 8-10` (order kept, duplicates allowed, `5-3` descending); rejects unreadable text and pages outside the document. 7 tests.
 Not planned yet: annotate, highlight, edit text, crop (need a UI contract first).
 
 ## Known limits
