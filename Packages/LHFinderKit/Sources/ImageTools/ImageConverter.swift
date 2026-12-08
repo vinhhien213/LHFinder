@@ -33,11 +33,11 @@ public enum ImageConverter {
             guard let data else { continue }
             let ext = isJPEG ? "jpg" : "png"
             var output = folder.appendingPathComponent(
-                url.deletingPathExtension().lastPathComponent + "-finderlab.\(ext)")
+                url.deletingPathExtension().lastPathComponent + "-lhfinder.\(ext)")
             var suffix = 2
             while FileManager.default.fileExists(atPath: output.path) {
                 output = folder.appendingPathComponent(
-                    url.deletingPathExtension().lastPathComponent + "-finderlab-\(suffix).\(ext)")
+                    url.deletingPathExtension().lastPathComponent + "-lhfinder-\(suffix).\(ext)")
                 suffix += 1
             }
             try data.write(to: output)

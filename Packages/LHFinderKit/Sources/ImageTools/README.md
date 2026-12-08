@@ -10,9 +10,9 @@ Batch image export. Originals are never modified; outputs are new files in a fol
 
 ## Known limits (debt)
 - Takes `format` as a String and uses AppKit `NSImage`; the plan is a typed `ImageFormat` and ImageIO.
-- Output name still ends with `-finderlab` (old project name).
+- Output names end with `-lhfinder`, then `-lhfinder-2`, ... when taken (the old `-finderlab` suffix was dropped; files already exported keep their old names).
 - Runs on the caller's thread: the UI waits for large batches.
 - Pixel size on a Retina display was not verified (tests run without a display).
 
 ## Tests
-`Packages/LHFinderKit/Tests/ImageToolsTests` (6 tests).
+`Packages/LHFinderKit/Tests/ImageToolsTests` (7 tests).

@@ -75,6 +75,13 @@ final class ImageConverterTests: XCTestCase {
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: out.path).count, 3)
     }
 
+    func testOutputNamesUseTheLHFinderSuffixAndANumberWhenTaken() throws {
+        let src = try makePNG("photo.png", width: 20, height: 20)
+        for _ in 0..<2 { _ = try ImageConverter.convert([src], to: out, format: "png", maxDimension: 100, quality: 0.8) }
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: out.path).sorted(),
+                       ["photo-lhfinder-2.png", "photo-lhfinder.png"])
+    }
+
     func testUnreadableFilesAreSkippedAndNotCounted() throws {
         let bad = dir.appendingPathComponent("not-an-image.png")
         try "hello".write(to: bad, atomically: true, encoding: .utf8)
