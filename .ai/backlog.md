@@ -72,10 +72,10 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Quick Share: upload and copy a link (built-in service or own storage) | files | should | blocked |
 | Upload To Google Drive | files | should | blocked |
 | Upload To OneDrive | files | should | blocked |
-| Upload To SFTP / FTP / SMB | files | should | blocked |
+| Upload To SFTP / FTP / SMB | files | should | code done (Connections module + Kết nối screen: curl for SFTP/FTP/FTPS, SMB via macOS mount; password in Keychain; NOT tried against a real server) |
 | Compress ZIP and 7z; extract in place or to a folder | files | should | code done (ZIP with system tools, 7z with the bundled 7zz; in the Images & PDF screen) |
 | Cut and paste files with Cmd+X / Cmd+V | finder extras | should | code done (Cmd+X / Cmd+V in Finder: event tap, Apple Events bridge, immediate move; opt-in toggle in the menu bar; needs Accessibility and Automation; NOT tried against a real Finder) |
-| Remote Connections manager (saved SFTP/FTP/SMB servers) | files | should | blocked |
+| Remote Connections manager (saved SFTP/FTP/SMB servers) | files | should | code done (same screen; see docs/connections-contract.md) |
 | Finder Automation fallback for cloud (File Provider) selections | finder integration | should | code done (menu bar "Lấy file đang chọn trong Finder" reads the selection with Apple Events for rename, Copy To, Move To, Tray, Preview; needs the Automation permission; not tried against a real iCloud folder) |
 
 ## Blockers the owner must resolve
@@ -95,3 +95,4 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 - Owner decisions recorded: Quick Share and uploads are deferred ("để sau"); helper binaries were downloaded (7-Zip 26.00, libwebp 1.6.0 arm64; see Helpers/NOTICE.md); Cut/Paste will use real Cmd+X/Cmd+V once the contract is approved.
 
 - Security review (subagent) found 3 blockers and several should-fix items; all fixed with tests: ZIP extract now checks every entry (not the first 5000), refuses symlinks, caps entries (100000) and declared size (50 GB), cleans a half-made folder; 7z listing parsed by blocks with symlink and ambiguous-name refusal; Finder selection no longer resolves aliases and refuses symlinks; moves refuse system and top-level user folders (`FileOpsError.protectedItem`, closes N1); Cut/Paste work runs off the event tap and unknown focus passes the key to Finder; Preview inputs capped at 500. Still not tried against a real Finder.
+- Owner decision 2026-12-09: customers sign in with their own accounts. SFTP/FTP/SMB built that way. Google Drive and OneDrive still need an OAuth client id registered by the owner (Google Cloud, Microsoft Entra); Quick Share needs the owner to confirm the Worker API. Neither is invented. See docs/connections-contract.md.

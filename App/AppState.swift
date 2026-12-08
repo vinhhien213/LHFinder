@@ -26,6 +26,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case permissions = "Quyền truy cập"
     case preview = "Xem trước"
     case capture = "Chụp màn hình"
+    case connections = "Kết nối"
 
     var id: String { rawValue }
 
@@ -48,6 +49,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .permissions: return "permissions"
         case .preview: return "preview"
         case .capture: return "capture"
+        case .connections: return "connections"
         }
     }
 
@@ -69,6 +71,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .permissions: return "lock.shield"
         case .preview: return "eye"
         case .capture: return "camera.viewfinder"
+        case .connections: return "externaldrive.connected.to.line.below"
         }
     }
 }

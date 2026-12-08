@@ -12,7 +12,8 @@ let package = Package(
         .library(name: "SearchKit", targets: ["SearchKit"]),
         .library(name: "CaptureKit", targets: ["CaptureKit"]),
         .library(name: "ProductivityKit", targets: ["ProductivityKit"]),
-        .library(name: "MediaTools", targets: ["MediaTools"])
+        .library(name: "MediaTools", targets: ["MediaTools"]),
+        .library(name: "Connections", targets: ["Connections"])
     ],
     targets: [
         .target(name: "Core", exclude: ["README.md"]),
@@ -23,6 +24,7 @@ let package = Package(
         .target(name: "CaptureKit", exclude: ["README.md"]),
         .target(name: "ProductivityKit", exclude: ["README.md"]),
         .target(name: "MediaTools", exclude: ["README.md"]),
+        .target(name: "Connections", exclude: ["README.md"]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "FileOpsTests", dependencies: ["FileOps"]),
         .testTarget(name: "ImageToolsTests", dependencies: ["ImageTools"]),
@@ -30,6 +32,7 @@ let package = Package(
         .testTarget(name: "SearchKitTests", dependencies: ["SearchKit"]),
         .testTarget(name: "CaptureKitTests", dependencies: ["CaptureKit"]),
         .testTarget(name: "ProductivityKitTests", dependencies: ["ProductivityKit"]),
-        .testTarget(name: "MediaToolsTests", dependencies: ["MediaTools"])
+        .testTarget(name: "MediaToolsTests", dependencies: ["MediaTools"]),
+        .testTarget(name: "ConnectionsTests", dependencies: ["Connections"])
     ]
 )

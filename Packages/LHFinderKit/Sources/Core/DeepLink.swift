@@ -11,7 +11,7 @@ public enum DeepLink: Equatable, Sendable {
     /// Screens a link may open. Anything else is ignored.
     public static let screens: Set<String> = [
         "dashboard", "tray", "rename", "transfer", "history", "cleanup", "pdf",
-        "productivity", "cull", "quickfind", "media", "search", "system", "permissions", "preview", "capture"
+        "productivity", "cull", "quickfind", "media", "search", "system", "permissions", "preview", "capture", "connections"
     ]
 
     /// `lhfinder://open/<screen>` or `lhfinder://search?q=<text>`; nil for anything else.

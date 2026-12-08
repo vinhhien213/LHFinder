@@ -81,6 +81,8 @@ targets:
         product: ProductivityKit
       - package: LHFinderKit
         product: MediaTools
+      - package: LHFinderKit
+        product: Connections
       - package: KeyboardShortcuts
       - target: FinderSyncExt
         embed: true
