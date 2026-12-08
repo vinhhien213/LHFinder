@@ -1,4 +1,5 @@
 import SwiftUI
+import Core
 
 struct MediaView: View {
     @EnvironmentObject private var state: AppState
@@ -48,8 +49,16 @@ struct MediaView: View {
                     }
                     if !state.pdfFiles.isEmpty {
                         ForEach(Array(state.pdfFiles.enumerated()), id: \.offset) { index, url in
-                            Text("\(index + 1). \(url.lastPathComponent)")
-                                .lineLimit(1)
+                            HStack {
+                                Text("\(index + 1). \(url.lastPathComponent)").lineLimit(1)
+                                Spacer()
+                                Button("Lên", systemImage: "arrow.up") { state.pdfFiles = state.pdfFiles.moved(at: index, by: -1) }
+                                    .disabled(index == 0)
+                                Button("Xuống", systemImage: "arrow.down") { state.pdfFiles = state.pdfFiles.moved(at: index, by: 1) }
+                                    .disabled(index == state.pdfFiles.count - 1)
+                                Button("Bỏ", systemImage: "minus.circle") { state.pdfFiles = state.pdfFiles.removing(at: index) }
+                            }
+                            .labelStyle(.iconOnly)
                         }
                     }
                     Button("Gộp và lưu PDF…", systemImage: "arrow.triangle.merge") {
