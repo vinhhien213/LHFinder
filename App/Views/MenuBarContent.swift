@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import ProductivityKit
 
 /// The menu bar launcher: open any tool in the main window, quick Keep Awake, recent snippets.
 struct MenuBarContent: View {
@@ -20,6 +21,13 @@ struct MenuBarContent: View {
             Button("Mãi mãi") { state.productivity.keepAwake(minutes: nil) }
             Button("Tắt") { state.productivity.stopKeepAwake() }.disabled(!state.productivity.isAwake)
         }
+        Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {
+            ForEach(WindowLayout.allCases, id: \.self) { layout in
+                Button(layout.title) {
+                    do { try WindowMover.place(layout) } catch { state.status = error.localizedDescription }
+                }
+            }
+        }
         if !state.productivity.snippets.isEmpty {
             Menu("Snippets", systemImage: "text.quote") {
                 ForEach(state.productivity.snippets.prefix(15)) { snippet in
@@ -38,5 +46,25 @@ struct MenuBarContent: View {
         state.section = section
         openWindow(id: "main")
         NSApp.activate(ignoringOtherApps: true)
+    }
+}
+
+extension WindowLayout {
+    var title: String {
+        switch self {
+        case .leftHalf: return "Nửa trái"
+        case .rightHalf: return "Nửa phải"
+        case .topHalf: return "Nửa trên"
+        case .bottomHalf: return "Nửa dưới"
+        case .topLeft: return "Góc trên trái"
+        case .topRight: return "Góc trên phải"
+        case .bottomLeft: return "Góc dưới trái"
+        case .bottomRight: return "Góc dưới phải"
+        case .leftThird: return "Một phần ba trái"
+        case .centerThird: return "Một phần ba giữa"
+        case .rightThird: return "Một phần ba phải"
+        case .maximize: return "Phóng to"
+        case .center: return "Căn giữa"
+        }
     }
 }

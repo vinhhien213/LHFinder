@@ -15,3 +15,5 @@ The compact snippet menu at the text cursor (needs Accessibility, wave 3 in `.ai
 
 ## Tests
 `Packages/LHFinderKit/Tests/ProductivityKitTests`.
+
+- `WindowLayout` (halves, quarters, thirds, maximize, center) with pure `frame(in:current:)`; `WindowMover.place(_:)` moves the frontmost window of another app through Accessibility (throws `.notTrusted` without the permission). Reached from the menu bar; global shortcuts are not wired yet.
