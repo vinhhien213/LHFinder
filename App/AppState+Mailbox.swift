@@ -67,3 +67,12 @@ extension AppState {
         NSApp.activate(ignoringOtherApps: true)
     }
 }
+
+extension AppState {
+    /// Opens files in the Preview screen (from the Services menu or a drop).
+    func openPreview(_ urls: [URL]) {
+        preview.add(urls)
+        section = .preview
+        NSApp.activate(ignoringOtherApps: true)
+    }
+}

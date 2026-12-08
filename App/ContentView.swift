@@ -49,6 +49,7 @@ struct ContentView: View {
         case .search: SearchView()
         case .system: SystemView()
         case .permissions: PermissionsView()
+        case .preview: PreviewView()
         }
     }
 }

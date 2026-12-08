@@ -24,6 +24,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case search = "Tìm file & OCR"
     case system = "Hệ thống"
     case permissions = "Quyền truy cập"
+    case preview = "Xem trước"
 
     var id: String { rawValue }
 
@@ -44,6 +45,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .search: return "search"
         case .system: return "system"
         case .permissions: return "permissions"
+        case .preview: return "preview"
         }
     }
 
@@ -63,6 +65,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .search: return "magnifyingglass"
         case .system: return "gauge.with.dots.needle.33percent"
         case .permissions: return "lock.shield"
+        case .preview: return "eye"
         }
     }
 }
@@ -92,6 +95,8 @@ final class AppState: ObservableObject {
 
     let productivity = ProductivityModel()
     let indexSearch = IndexSearchModel()
+    let preview = PreviewModel()
+    private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
     @Published var lastTransfer: FinishedTransfer?
@@ -112,6 +117,8 @@ final class AppState: ObservableObject {
         tray = TrayStore().load()
         refreshFolders()
         QuickFind.shared.install(model: indexSearch)
+        previewService = PreviewService(state: self)
+        NSApp.servicesProvider = previewService
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }
         }
