@@ -24,8 +24,10 @@ final class FinderSync: FIFinderSync {
             let rename = NSMenuItem(title: "Đổi tên hàng loạt…", action: #selector(renameSelection(_:)), keyEquivalent: "")
             rename.target = self
             menu.addItem(rename)
-            menu.addItem(transferMenuItem("Copy To", action: .copyTo))
-            menu.addItem(transferMenuItem("Move To", action: .moveTo))
+            // Read-only and opened once for both submenus; the extension never writes this database.
+            let list = try? FolderList(readOnlyPath: AppGroup.directory("data").appendingPathComponent("lhfinder.sqlite").path)
+            menu.addItem(transferMenuItem("Copy To", action: .copyTo, list: list))
+            menu.addItem(transferMenuItem("Move To", action: .moveTo, list: list))
         }
         return menu
     }
@@ -42,12 +44,13 @@ final class FinderSync: FIFinderSync {
 
     /// Submenu of favorite folders, then up to 5 recent ones, then "choose another folder".
     /// A missing database or folder just means a shorter menu; the menu must never fail.
-    private func transferMenuItem(_ title: String, action: MailboxAction) -> NSMenuItem {
+    private func transferMenuItem(_ title: String, action: MailboxAction, list: FolderList?) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
         let submenu = NSMenu(title: title)
-        let list = try? FolderList(path: AppGroup.directory("data").appendingPathComponent("lhfinder.sqlite").path)
-        let favorites = ((try? list?.favorites()) ?? []).filter(\.exists).map(\.path)
-        let recents = ((try? list?.recents(limit: 5)) ?? []).filter(\.exists).map(\.path).filter { !favorites.contains($0) }
+        // No file system check here: a disconnected network volume must not stall Finder's menu.
+        // The app validates the destination when the request arrives.
+        let favorites = ((try? list?.favorites(checkingExistence: false)) ?? []).map(\.path)
+        let recents = ((try? list?.recents(limit: 5, checkingExistence: false)) ?? []).map(\.path).filter { !favorites.contains($0) }
         for group in [favorites, recents] where !group.isEmpty {
             if submenu.items.isEmpty == false { submenu.addItem(.separator()) }
             for path in group {

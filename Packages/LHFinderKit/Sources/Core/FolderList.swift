@@ -27,13 +27,26 @@ public final class FolderList {
     public static let maxRecents = 10
     private var db: OpaquePointer?
 
-    public init(path: String) throws {
-        guard sqlite3_open(path, &db) == SQLITE_OK else {
+    /// Read-write, creates the tables. For the app only.
+    public convenience init(path: String) throws {
+        try self.init(path: path, readOnly: false)
+    }
+
+    /// Read-only: never creates a file, a table or a pragma change, and waits at most 0.2 s on a lock.
+    /// For the Finder extension, which must never block or write. Fails if the database does not exist yet.
+    public convenience init(readOnlyPath path: String) throws {
+        try self.init(path: path, readOnly: true)
+    }
+
+    private init(path: String, readOnly: Bool) throws {
+        let flags = readOnly ? SQLITE_OPEN_READONLY : (SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE)
+        guard sqlite3_open_v2(path, &db, flags, nil) == SQLITE_OK else {
             let message = db.map { String(cString: sqlite3_errmsg($0)) } ?? "cannot open database"
             sqlite3_close(db)
             throw FolderListError.database(message)
         }
-        sqlite3_busy_timeout(db, 2000)
+        sqlite3_busy_timeout(db, readOnly ? 200 : 2000)
+        if readOnly { return }
         try exec("pragma journal_mode = wal;")
         try exec("""
         create table if not exists favorite_folders (
@@ -56,8 +69,11 @@ public final class FolderList {
 
     // MARK: favorites
 
-    public func favorites() throws -> [FolderEntry] {
-        try paths("select path from favorite_folders order by sort_order, id").map(entry)
+    /// - Parameter checkingExistence: when false no file system call is made and every entry reports
+    ///   `exists == true` (unchecked). The Finder extension uses this so a disconnected network volume
+    ///   cannot stall the menu; the app validates the destination later.
+    public func favorites(checkingExistence: Bool = true) throws -> [FolderEntry] {
+        try paths("select path from favorite_folders order by sort_order, id").map { entry($0, check: checkingExistence) }
     }
 
     /// Adds at the end. Adding a folder that is already a favorite changes nothing.
@@ -89,8 +105,9 @@ public final class FolderList {
     // MARK: recents
 
     /// Newest first.
-    public func recents(limit: Int = FolderList.maxRecents) throws -> [FolderEntry] {
-        try paths("select path from recent_folders order by last_used_at desc, id desc limit \(max(0, limit))").map(entry)
+    public func recents(limit: Int = FolderList.maxRecents, checkingExistence: Bool = true) throws -> [FolderEntry] {
+        try paths("select path from recent_folders order by last_used_at desc, id desc limit \(max(0, limit))")
+            .map { entry($0, check: checkingExistence) }
     }
 
     /// Marks a folder as just used and keeps only the newest `maxRecents`.
@@ -110,7 +127,8 @@ public final class FolderList {
 
     // MARK: helpers
 
-    private func entry(_ path: String) -> FolderEntry {
+    private func entry(_ path: String, check: Bool = true) -> FolderEntry {
+        guard check else { return FolderEntry(path: path, exists: true) }
         var isDirectory: ObjCBool = false
         let exists = FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
         return FolderEntry(path: path, exists: exists)

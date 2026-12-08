@@ -104,4 +104,42 @@ final class FolderListTests: XCTestCase {
         let reader = try FolderList(path: root.appendingPathComponent("db.sqlite").path)
         XCTAssertEqual(names(try reader.favorites()), ["a"])
     }
+
+    // MARK: read-only use by the Finder extension
+
+    private var dbPath: String { root.appendingPathComponent("db.sqlite").path }
+
+    func testReadOnlyOpenNeverCreatesTheDatabase() {
+        let missing = root.appendingPathComponent("nope.sqlite").path
+        XCTAssertThrowsError(try FolderList(readOnlyPath: missing))
+        XCTAssertFalse(fm.fileExists(atPath: missing))
+    }
+
+    func testReadOnlyListSeesDataAndCannotWrite() throws {
+        let a = try folder("a")
+        try list.addFavorite(a); try list.touchRecent(a)
+        let reader = try FolderList(readOnlyPath: dbPath)
+        XCTAssertEqual(names(try reader.favorites()), ["a"])
+        XCTAssertEqual(names(try reader.recents()), ["a"])
+        XCTAssertThrowsError(try reader.addFavorite(try folder("b")))
+        XCTAssertThrowsError(try reader.touchRecent(try folder("c")))
+        XCTAssertEqual(names(try list.favorites()), ["a"])
+    }
+
+    func testExistenceCheckCanBeSkippedSoNoDiskAccessHappensPerFolder() throws {
+        let a = try folder("a")
+        try list.addFavorite(a)
+        try fm.removeItem(at: a)
+        XCTAssertEqual(try list.favorites().map(\.exists), [false])
+        XCTAssertEqual(try list.favorites(checkingExistence: false).map(\.exists), [true], "unchecked entries are reported as existing")
+        XCTAssertEqual(try list.recents(checkingExistence: false).count, 0)
+    }
+
+    func testReadOnlyListStillWorksAfterTheAppClosedItsConnection() throws {
+        try list.addFavorite(folder("a"))
+        list = nil   // the app quit: the WAL is checkpointed and its side files may be gone
+        let reader = try FolderList(readOnlyPath: dbPath)
+        XCTAssertEqual(names(try reader.favorites()), ["a"])
+    }
 }
+
