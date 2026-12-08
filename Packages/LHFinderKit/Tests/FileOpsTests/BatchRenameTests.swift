@@ -62,4 +62,19 @@ final class BatchRenameTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: a.path))
         XCTAssertFalse(FileManager.default.fileExists(atPath: b.path))
     }
+
+    func testMissingSourceInTheMiddleRollsTheWholeBatchBack() throws {
+        let a = try make("a.txt", "A"), b = try make("b.txt", "B")
+        let ghost = dir.appendingPathComponent("ghost.txt")
+        XCTAssertThrowsError(try BatchRename.rename([
+            RenamePair(from: a, to: dir.appendingPathComponent("a2.txt")),
+            RenamePair(from: ghost, to: dir.appendingPathComponent("g2.txt")),
+            RenamePair(from: b, to: dir.appendingPathComponent("b2.txt"))
+        ]))
+        XCTAssertEqual(try String(contentsOf: a, encoding: .utf8), "A")
+        XCTAssertEqual(try String(contentsOf: b, encoding: .utf8), "B")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: dir.appendingPathComponent("a2.txt").path))
+        let leftovers = try FileManager.default.contentsOfDirectory(atPath: dir.path).filter { $0.hasPrefix(".lhfinder-") }
+        XCTAssertTrue(leftovers.isEmpty, "no temporary files may be left behind")
+    }
 }
