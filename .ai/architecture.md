@@ -58,12 +58,16 @@ Packages/LHFinderKit/
 
 | module | status | responsibility |
 | --- | --- | --- |
-| `Core` | done (m0) | App Group paths, shared settings, mailbox IPC, `OperationHistory` (SQLite) |
-| `FileOps` | started (m0) | `BatchRename` done; copy/move, archives, folder sync, duplicates, storage scan to come |
-| `ImageTools`, `PDFTools`, `SearchKit` | started | one function each, extracted from the MVP: image export, PDF merge, file search |
-| `CaptureKit` | started (OCR); m3 | OCR done; screenshot and recording planned (ScreenCaptureKit, Vision) |
-| `WindowKit` | planned (m4) | Dock preview, window switcher, snap (Accessibility) |
-| `MenuBarKit`, `MediaTools`, `ShareKit` | planned | menu bar tools; media conversion; Quick Share client and remote connections |
+| `Core` | done | App Group paths, mailbox IPC and validator, `OperationHistory` and `FolderList` (SQLite), `TrayStore`, `DeepLink`, `MarkdownHTML`, `ZipListing`, list helpers |
+| `FileOps` | done (code) | `BatchRename`, copy/move with plan and undo, duplicates, junk, storage scan and `Treemap`, `PathFormats`, history undo |
+| `ImageTools` | done (code) | image export (JPEG, PNG, HEIC), `CullSession`, `ImageEditor` (rotate, flip, crop) |
+| `PDFTools` | done (code) | merge, page edit, split, blank pages, reduce, OCR, images to PDF, crop and highlight |
+| `SearchKit` | done (code) | `FileSearch`, `FileIndex` (SQLite FTS5) |
+| `CaptureKit` | done (code, permission-bound parts unverified) | OCR, screenshot and window capture, `Annotator`, `ScrollStitcher`, `ScreenRecorder`, `CompanionRecorder`, `PermissionChecker` |
+| `ProductivityKit` | done (code) | snippets, Keep Awake, Quick Controls, window layouts and Snap zones |
+| `MediaTools` | done (code) | audio extraction and video compression |
+| `WindowKit` | planned | Dock preview, window switcher (scope to be confirmed by the owner) |
+| `ShareKit` | planned (blocked) | Quick Share client and remote connections |
 
 **Dependency rules**
 1. Modules depend on `Core` only. No module imports another feature module. If two need the same thing, move it down into `Core` or pass it in through a protocol.

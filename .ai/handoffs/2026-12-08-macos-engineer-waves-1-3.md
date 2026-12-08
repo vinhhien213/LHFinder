@@ -2,7 +2,7 @@
 
 Goal given by the owner: finish all must and should features so the app runs; note blocked items for one decision.
 
-## Done (one commit per function, `make check` 275 tests green, `make build` succeeds)
+## Done (one commit per function, `make check` 289 tests green, `make build` succeeds)
 - Wave 1 logic and screens: PDF tools, duplicates, junk, storage bars, history undo, snippets, Keep Awake, Quick Controls, HEIC, Cull, local index search with an Option+Space panel, menu bar launcher.
 - Wave 2: Drop Tray persists (`TrayStore`), Permissions screen (`PermissionChecker`), Preview screen plus Services entry "Open with LHFinder Preview", `lhfinder://` links (`DeepLink`), FinderSync watches mounted volumes, Merge PDFs reorder/remove.
 - Later in the same session: welcome tour, treemap, Markdown HTML renderer (extension wiring blocked), Snap Areas, PDF crop and highlight, screen recording to MP4 with optional system audio, screenshot annotation, manual scrolling capture.
@@ -20,3 +20,6 @@ History, Cleanup, PDF, Utilities, Cull, Quick Find (Option+Space), Preview, Perm
 - CI has never run (runner `macos-15` is a guess). About 60 commits are local only; `git push` needs the owner's approval.
 
 ## Blocked: see `.ai/backlog.md` "Blockers the owner must resolve" (one list for a single decision).
+
+## After the owner approved protected-file edits (project.yml)
+Quick Look Markdown and ZIP, English String Catalog, global shortcuts (KeyboardShortcuts, fetched from GitHub by SwiftPM), microphone and webcam recording as separate files, MediaTools module. All unverified in the real UI. `git push` was declined for now.

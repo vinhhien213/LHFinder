@@ -35,11 +35,11 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | code done (FinderSync now watches mounted volumes; unverified on real drives) |
 | Menu bar icon with tool launcher | menu bar | must | code done (menu bar opens every screen; click-through pending) |
 | Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | code done (Permissions screen with Open Settings; the per-feature on/off in Settings is still todo) |
-| Interface in Vietnamese and English | settings | must | todo |
+| Interface in Vietnamese and English | settings | must | code done (English String Catalog for about 250 interface strings; status messages and interpolated text are still Vietnamese only; follows the system language) |
 | Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | code done (persists between launches; shake or hold-key open still todo) |
 | Find files from anywhere (Option+Space) | search | must | code done (Option+Space panel, index; unverified) |
-| Quick Look for ZIP | preview | should | todo |
-| Quick Look Markdown and syntax-highlighted code | preview | should | code partly done (safe renderer Core.MarkdownHTML tested; the extension still shows plain text until QLMarkdown gets the Core dependency in project.yml) |
+| Quick Look for ZIP | preview | should | code done (ZIP entry list in the QLMarkdown extension; unverified in Finder) |
+| Quick Look Markdown and syntax-highlighted code | preview | should | code done (rendered HTML in the QLMarkdown extension; no syntax highlighting for code; unverified in Finder) |
 | MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
 | Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | code done (rotate, flip, save copy or overwrite with the old file in the Trash; crop exists in the module but has no UI; drawing is in the Capture annotator; background removal and signature todo) |
 | Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | code done (divider + arrow status items, auto re-hide after 20 s; toggle in the menu bar; unverified, no unit test because it is pure AppKit) |
@@ -51,19 +51,19 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
-| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen, annotation: box, arrow, highlight, blur, text; region capture and the Cmd+Shift+1 shortcut todo) |
+| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen, shortcut Cmd+Shift+1, annotation; region capture todo) |
 | Window capture with shadow (Space during capture) | capture | should | code done (pick a window, no shadow option) |
 | Scrolling capture (manual or auto stitch) | capture | should | code done (manual: add frames, stitch; auto-scroll todo) |
 | Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | code done (main display to MP4 only; region, window, countdown, webcam, click effects todo) |
 | Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
-| Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; no region, no Cmd+Shift+2 shortcut yet) |
+| Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; shortcut Cmd+Shift+2; no region) |
 | Copy Text from images selected in Finder | capture | should | todo |
 | Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
 | Dock Preview: hover Dock icon to see and open windows | windows | must | todo |
 | Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
 | Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | code done (menu bar toggle, overlay, edge and corner zones; custom zones per display todo; unverified) |
-| Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts need the KeyboardShortcuts library in Package.swift/project.yml) |
-| Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | partly done (system audio; mic, keystroke overlay, separate webcam track todo) |
+| Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts Ctrl+Option+arrows, Return and C) |
+| Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | partly done (system audio in the video; microphone and webcam as separate files; keystroke overlay todo) |
 
 ## Wave 4: blocked on an owner decision, a credential or a helper binary
 
@@ -90,4 +90,5 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 - Dock Preview, Cmd+Tab preview, Snap Areas drag zones and screen recording (with webcam/mic/system audio) need Accessibility or Screen Recording plus private-ish window APIs; not started, owner should confirm the scope before they are built.
 - Quick Look Markdown rendering: one line in `project.yml` (QLMarkdown target needs `- package: LHFinderKit` with product Core) so `PreviewProvider` can return `MarkdownHTML.page(...)` as HTML. Quick Look for ZIP and code highlighting need the same kind of extension target.
 - Dock Preview, Cmd+Tab window preview, Menu Bar Icons hide, image editing in Preview, and recording with webcam, mic and system audio were not built: they rely on Accessibility/Screen Recording and fragile window APIs, so the owner should confirm scope before they are attempted.
+- Done after the owner approved editing protected files: QLMarkdown now depends on Core, `developmentLanguage: vi` plus the String Catalog, `KeyboardShortcuts` package, `MediaTools` module, camera and microphone usage strings. No entitlements were changed: the app is not sandboxed. The owner declined `git push` for now.
 
