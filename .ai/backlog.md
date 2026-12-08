@@ -17,14 +17,14 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | History and undo for renames and moves | finder extras | should | code done (History screen; click-through pending) |
 | Cull Photo (P keep / X reject / stars / compare two / grid view) | photos | should | code done (screen; click-through pending) |
 | Batch compress / resize / convert images (HEIC JPEG WebP) | photos | should | code done (JPEG, PNG, HEIC; WebP blocked on libwebp helper) |
-| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | in progress (page tools, split, blank pages done and have a screen; annotate, highlight, edit text, crop todo) |
+| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | code done (page tools, split, blank pages, crop, highlight; edit text and free annotation todo) |
 | PDF compression (Reduce Size) with verification | pdf | should | code done (screen) |
 | OCR to make scanned PDFs searchable | pdf | should | code done (screen) |
 | Create PDF from images | pdf | should | code done (screen) |
 | Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons) | menu bar | should | code done (screen; not tried against real settings) |
 | Keep Awake for a duration or indefinitely | menu bar | should | code done (screen and menu bar; click-through pending) |
 | Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | code done (store, screen, menu bar copy; cursor menu needs Accessibility) |
-| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (Cleanup screen shows bars; treemap/sunburst todo) |
+| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (treemap in the Cleanup screen; sunburst and scan history todo) |
 | Merge PDFs: drag files or folders, reorder, remove | pdf | should | code done (reorder up/down and remove in the list; drag to add still todo) |
 
 ## Wave 2: app, Finder and Quick Look wiring (tests for the logic, owner click-through for the rest)
@@ -39,11 +39,11 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | code done (persists between launches; shake or hold-key open still todo) |
 | Find files from anywhere (Option+Space) | search | must | code done (Option+Space panel, index; unverified) |
 | Quick Look for ZIP | preview | should | todo |
-| Quick Look Markdown and syntax-highlighted code | preview | should | todo |
+| Quick Look Markdown and syntax-highlighted code | preview | should | code partly done (safe renderer Core.MarkdownHTML tested; the extension still shows plain text until QLMarkdown gets the Core dependency in project.yml) |
 | MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
 | Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | todo |
 | Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | todo |
-| Welcome tour with 6 personas and 25 feature cards | onboarding | should | todo |
+| Welcome tour with 6 personas and 25 feature cards | onboarding | should | code done (13 feature cards shown once and from the toolbar; no personas) |
 | Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | code done (Open with LHFinder Preview; the LHFinder Actions entry is still todo; Services not verified in Finder) |
 | URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft) | integrations | should | code done (lhfinder://open/<screen>, lhfinder://search?q=; OAuth redirects blocked on client ids) |
 
@@ -54,14 +54,14 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen only; annotation, region and the shortcut still todo) |
 | Window capture with shadow (Space during capture) | capture | should | code done (pick a window, no shadow option) |
 | Scrolling capture (manual or auto stitch) | capture | should | todo |
-| Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | todo |
+| Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | code done (main display to MP4 only; region, window, countdown, webcam, click effects todo) |
 | Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
 | Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; no region, no Cmd+Shift+2 shortcut yet) |
 | Copy Text from images selected in Finder | capture | should | todo |
 | Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
 | Dock Preview: hover Dock icon to see and open windows | windows | must | todo |
 | Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
-| Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | todo |
+| Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | code done (menu bar toggle, overlay, edge and corner zones; custom zones per display todo; unverified) |
 | Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts need the KeyboardShortcuts library in Package.swift/project.yml) |
 | Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | todo |
 
@@ -88,4 +88,6 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 - A MediaTools module: Media Tools currently live in CaptureKit; a new module needs a project.yml dependency line (protected file).
 - Global shortcuts for window placement, Screen OCR and screenshots need the `KeyboardShortcuts` library (decision 7 approved the library; adding it edits Package.swift and project.yml).
 - Dock Preview, Cmd+Tab preview, Snap Areas drag zones and screen recording (with webcam/mic/system audio) need Accessibility or Screen Recording plus private-ish window APIs; not started, owner should confirm the scope before they are built.
+- Quick Look Markdown rendering: one line in `project.yml` (QLMarkdown target needs `- package: LHFinderKit` with product Core) so `PreviewProvider` can return `MarkdownHTML.page(...)` as HTML. Quick Look for ZIP and code highlighting need the same kind of extension target.
+- Dock Preview, Cmd+Tab window preview, Menu Bar Icons hide, image editing in Preview, and recording with webcam, mic and system audio were not built: they rely on Accessibility/Screen Recording and fragile window APIs, so the owner should confirm scope before they are attempted.
 
