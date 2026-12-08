@@ -11,7 +11,7 @@ Decisions made by the owner (a human). Agents must not reopen these without aski
 | 3 | Open source, MIT licence, no payments, no licence or trial | no payment code; features for licence/trial/auto-update are `skip` in `replica/features.csv` |
 | 4 | No paid Apple Developer account; internal builds only | signed with the free Apple Development identity; no Developer ID, notarization, DMG or Sparkle for now |
 | 5 | Cloudflare for the backend | one Worker + R2 + D1, used by `cf` CLI unless a `wrangler.toml` exists; only for Quick Share |
-| 6 | Quick Share is added later (milestone 6) | do not build or deploy any server code before the owner confirms the model (self-hosted per user was proposed) |
+| 6 | Quick Share: self-hosted per user, built | owner delegated the design on 2026-12-09: Worker + R2 + D1 in `worker/`, client in `Connections`; deploying is a separate step that needs a Cloudflare login |
 | 7 | Use 7-Zip, LAME and libwebp as helper binaries, and the `KeyboardShortcuts` library | ship their notices; no other dependency without asking |
 | 8 | Keep the current folder structure (`App/`, `Extensions/`, `Packages/LHFinderKit/`); do not move to `src/modules/` | module = a SwiftPM target with its README and tests |
 | 9 | Commit per function: one logical change per commit, each builds and passes `make check` | never bypass the hook (`--no-verify`); fix the cause |

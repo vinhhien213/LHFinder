@@ -36,6 +36,46 @@ final class ConnectionsModel: ObservableObject {
         message = "Đang mở \(connection.host)… Khi đã gắn, nó là một thư mục bình thường nên dùng được Copy To."
     }
 
+    // Quick Share: the user's own Worker. URL in preferences, secret in the Keychain.
+    private static let shareSecretID = UUID(uuidString: "5E1F0A52-6C3B-4D3E-9A41-0C5A7F2B9D10")!
+    private let secrets = KeychainSecretStore()
+    @Published var shareURL = UserDefaults.standard.string(forKey: "lhfinder.quickShareURL") ?? ""
+    @Published var lastLink: URL?
+
+    var hasShareSecret: Bool { ((try? secrets.password(for: Self.shareSecretID)) ?? nil) != nil }
+
+    func saveQuickShare(url: String, secret: String) {
+        do {
+            let stored = try secrets.password(for: Self.shareSecretID) ?? ""
+            _ = try QuickShareClient(baseURL: URL(string: url) ?? URL(fileURLWithPath: "/"), secret: secret.isEmpty ? stored : secret)
+            UserDefaults.standard.set(url, forKey: "lhfinder.quickShareURL")
+            if !secret.isEmpty { try secrets.setPassword(secret, for: Self.shareSecretID) }
+            shareURL = url
+            message = "Đã lưu cấu hình Quick Share."
+        } catch { message = error.localizedDescription }
+    }
+
+    func quickShare(_ files: [URL]) {
+        guard !files.isEmpty else { return }
+        guard let url = URL(string: shareURL), let secret = (try? secrets.password(for: Self.shareSecretID)) ?? nil,
+              let client = try? QuickShareClient(baseURL: url, secret: secret) else {
+            message = "Chưa cấu hình Quick Share. Nhập địa chỉ Worker và mã bí mật của anh ở trên."
+            return
+        }
+        busy = true
+        message = "Đang tải \(files.count) file lên Worker của anh…"
+        Task {
+            do {
+                let result = try await client.share(files)
+                lastLink = result.url
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(result.url.absoluteString, forType: .string)
+                message = "Đã chép liên kết vào clipboard (hết hạn sau 7 ngày): \(result.url.absoluteString)"
+            } catch { message = error.localizedDescription }
+            busy = false
+        }
+    }
+
     func upload(_ files: [URL], to connection: Connection) {
         guard !files.isEmpty, let password = try? store?.password(for: connection.id) else {
             message = "Chưa có mật khẩu cho “\(connection.name)”. Sửa kết nối và nhập mật khẩu."
@@ -64,6 +104,8 @@ struct ConnectionsView: View {
     @State private var path = ""
     @State private var password = ""
     @State private var port = ""
+    @State private var shareURL = ""
+    @State private var shareSecret = ""
     @State private var kind: ConnectionKind = .sftp
 
     var body: some View {
@@ -80,6 +122,19 @@ struct ConnectionsView: View {
                         password = ""
                     }
                 }.textFieldStyle(.roundedBorder).padding(8)
+            }
+            GroupBox("Quick Share (Worker Cloudflare của anh)") {
+                VStack(alignment: .leading, spacing: 8) {
+                    TextField("Địa chỉ Worker (https://…)", text: $shareURL)
+                    SecureField(model.hasShareSecret ? "Mã bí mật (đã lưu; để trống để giữ)" : "Mã bí mật (tối thiểu 16 ký tự)", text: $shareSecret)
+                    HStack {
+                        Button("Lưu cấu hình", systemImage: "key") { model.saveQuickShare(url: shareURL, secret: shareSecret); shareSecret = "" }
+                        Button("Chia sẻ file…", systemImage: "link.badge.plus") { model.quickShare(FilePicker.files(message: "Chọn file cần chia sẻ")) }
+                            .disabled(model.busy)
+                    }
+                    Text("Mỗi người tự triển khai Worker của mình (thư mục worker/ trong repo). File chỉ đi tới Worker đó.").font(.caption).foregroundStyle(.secondary)
+                }.textFieldStyle(.roundedBorder).padding(8)
+                .onAppear { shareURL = model.shareURL }
             }
             GroupBox("Kết nối đã lưu") {
                 VStack(alignment: .leading, spacing: 8) {

@@ -69,7 +69,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
-| Quick Share: upload and copy a link (built-in service or own storage) | files | should | blocked |
+| Quick Share: upload and copy a link (built-in service or own storage) | files | should | code done (worker/ Cloudflare Worker + client in Connections + section in Kết nối; self-hosted; NOT deployed, NOT tried against a real Worker) |
 | Upload To Google Drive | files | should | blocked |
 | Upload To OneDrive | files | should | blocked |
 | Upload To SFTP / FTP / SMB | files | should | code done (Connections module + Kết nối screen: curl for SFTP/FTP/FTPS, SMB via macOS mount; password in Keychain; NOT tried against a real server) |
@@ -96,3 +96,4 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 
 - Security review (subagent) found 3 blockers and several should-fix items; all fixed with tests: ZIP extract now checks every entry (not the first 5000), refuses symlinks, caps entries (100000) and declared size (50 GB), cleans a half-made folder; 7z listing parsed by blocks with symlink and ambiguous-name refusal; Finder selection no longer resolves aliases and refuses symlinks; moves refuse system and top-level user folders (`FileOpsError.protectedItem`, closes N1); Cut/Paste work runs off the event tap and unknown focus passes the key to Finder; Preview inputs capped at 500. Still not tried against a real Finder.
 - Owner decision 2026-12-09: customers sign in with their own accounts. SFTP/FTP/SMB built that way. Google Drive and OneDrive still need an OAuth client id registered by the owner (Google Cloud, Microsoft Entra); Quick Share needs the owner to confirm the Worker API. Neither is invented. See docs/connections-contract.md.
+- Owner decision 2026-12-09: Quick Share model is the architect's call. Chosen: self-hosted Worker + R2 + D1 per user, files uploaded through the Worker with sha256 verified by R2, bearer secret in Keychain, https only. Deploying it needs the owner's or customer's Cloudflare login (steps in worker/README.md); not done.
