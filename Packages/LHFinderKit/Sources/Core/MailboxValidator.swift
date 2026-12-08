@@ -4,6 +4,11 @@ import Foundation
 public enum MailboxAction: String, CaseIterable {
     case spikePing = "spike-ping"
     case rename
+    case copyTo = "copy-to"
+    case moveTo = "move-to"
+
+    var needsItems: Bool { self != .spikePing }
+    var isTransfer: Bool { self == .copyTo || self == .moveTo }
 }
 
 public enum MailboxValidationError: Error, Equatable, LocalizedError {
@@ -12,6 +17,7 @@ public enum MailboxValidationError: Error, Equatable, LocalizedError {
     case tooManyPaths(Int)
     case invalidPath(index: Int)
     case missingItem(index: Int)
+    case invalidDestination
     case stale
 
     // Messages never include the raw action or path text from the request.
@@ -22,6 +28,7 @@ public enum MailboxValidationError: Error, Equatable, LocalizedError {
         case .tooManyPaths(let max): return "Quá nhiều mục (tối đa \(max))."
         case .invalidPath(let index): return "Đường dẫn thứ \(index + 1) không hợp lệ."
         case .missingItem(let index): return "Mục thứ \(index + 1) không còn tồn tại."
+        case .invalidDestination: return "Thư mục đích thiếu, không hợp lệ hoặc không được phép với hành động này."
         case .stale: return "Yêu cầu có thời gian không hợp lệ hoặc đã quá cũ."
         }
     }
@@ -30,6 +37,8 @@ public enum MailboxValidationError: Error, Equatable, LocalizedError {
 public struct ValidatedRequest: Equatable {
     public let action: MailboxAction
     public let urls: [URL]
+    /// Present only for `copy-to` and `move-to`.
+    public let destination: URL?
 }
 
 /// Mailbox requests come from another process and are untrusted input.
@@ -53,9 +62,11 @@ public enum MailboxValidator {
         guard request.paths.count <= maxPaths else {
             throw MailboxValidationError.tooManyPaths(maxPaths)
         }
-        if action == .rename && request.paths.isEmpty {
+        if action.needsItems && request.paths.isEmpty {
             throw MailboxValidationError.noPaths
         }
+
+        let destination = try validateDestination(request.destination, for: action, fileManager: fileManager)
 
         var seen = Set<String>()
         var urls: [URL] = []
@@ -70,6 +81,25 @@ public enum MailboxValidator {
             }
             if seen.insert(url.path).inserted { urls.append(url) }
         }
-        return ValidatedRequest(action: action, urls: urls)
+        return ValidatedRequest(action: action, urls: urls, destination: destination)
+    }
+
+    /// Transfers need an existing folder; every other action must not carry one.
+    private static func validateDestination(_ raw: String?, for action: MailboxAction,
+                                            fileManager: FileManager) throws -> URL? {
+        guard action.isTransfer else {
+            if raw != nil { throw MailboxValidationError.invalidDestination }
+            return nil
+        }
+        guard let raw, !raw.isEmpty, raw.utf8.count <= maxPathBytes,
+              raw.hasPrefix("/"), !raw.contains("\0") else {
+            throw MailboxValidationError.invalidDestination
+        }
+        let url = URL(fileURLWithPath: raw).standardizedFileURL
+        var isDirectory: ObjCBool = false
+        guard fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            throw MailboxValidationError.invalidDestination
+        }
+        return url
     }
 }

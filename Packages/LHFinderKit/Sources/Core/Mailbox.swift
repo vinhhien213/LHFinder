@@ -6,13 +6,16 @@ public struct MailboxRequest: Codable, Equatable {
     public var id: String
     public var action: String
     public var paths: [String]
+    /// Target folder for `copy-to` and `move-to`; nil for every other action.
+    public var destination: String?
     public var createdAt: TimeInterval
 
     public init(id: String = UUID().uuidString, action: String, paths: [String],
-                createdAt: TimeInterval = Date().timeIntervalSince1970) {
+                destination: String? = nil, createdAt: TimeInterval = Date().timeIntervalSince1970) {
         self.id = id
         self.action = action
         self.paths = paths
+        self.destination = destination
         self.createdAt = createdAt
     }
 }
