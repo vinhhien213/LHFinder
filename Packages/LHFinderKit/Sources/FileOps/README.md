@@ -10,7 +10,49 @@ File operations that change the file system, always safe and undoable.
 - `BatchRename.rename(_:)` : two-phase rename with rollback. Rejects duplicate destinations and existing files before moving anything. Returns the pairs that changed; undo = rename the reversed pairs.
 
 ## Planned
-Copy To / Move To, archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
+Archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
+
+## Contract: Copy To / Move To (AGREED by the owner 2026-12-08, decision 15; not implemented yet; screen S08)
+
+Goal: from Finder, send the selected items to a favorite or recent folder, as a copy or a move, safely and undoably.
+
+### Types (FileOps, no dependencies)
+- `TransferKind`: `.copy`, `.move`.
+- `ConflictPolicy`: `.keepBoth` (default; new name `name 2.ext`, `name 3.ext`, ...), `.skip`, `.replace` (the existing file goes to the Trash first, never deleted).
+- `TransferItem { source: URL, destination: URL }`: one resolved operation.
+- `TransferPlan { kind, items: [TransferItem], skipped: [URL] }`: what will happen; shown to the user before anything runs.
+- `FileOpsError` (typed, message names the file and what to do): `.sourceMissing`, `.destinationNotAFolder`, `.destinationNotWritable`, `.insideItself`, `.sameFolder`, `.failed(item, underlying)`.
+
+### Functions
+- `FileTransfer.plan(sources:into:kind:onConflict:) throws -> TransferPlan`. Pure preview, touches nothing. Fails the whole batch, before any change, when: a source is missing; the destination is not a writable folder; a folder would go into itself or its own subfolder; a move targets the folder the item already lives in (`.sameFolder`). Duplicate sources are dropped.
+- `FileTransfer.perform(_:) throws -> [TransferItem]`. Runs the plan item by item and returns what was done. If item N fails, items 1...N-1 are rolled back (copies go to the Trash, moves are moved back) and the error is thrown, so a batch is all-or-nothing. Checks `Task.isCancelled` between items and rolls back the same way.
+- `FileTransfer.undo(_:kind:) throws`. Copy: the created copies go to the Trash. Move: items are moved back to their original folders. Refuses (typed error) if a created file was changed or is gone, rather than guessing.
+
+### Behavior rules
+- Never overwrites and never deletes. `.replace` moves the old file to the Trash, and its Trash location is recorded so undo can restore it.
+- Folders are copied recursively; symlinks are copied as symlinks, not followed; permissions and modification dates are kept (`FileManager` behavior, to be confirmed by tests).
+- A move across volumes is copy then Trash of the source, never a bare delete.
+- Synchronous API. The app calls it from a background `Task`; progress and cancel are the Controller's job.
+
+### History (Core.OperationHistory, existing kinds)
+One batch id per transfer. `copy` or `move` row per item (`src`, `dst`). A replaced file adds a `delete_to_trash` row (`src` = original path, `dst` = its Trash path). `markBatch(_, as: .undone)` after a successful undo. History writes are best effort and must not fail the operation.
+
+### Favorite and recent folders (Core, new `FolderList`, SQLite tables already in `replica/schema-local.sql`)
+- `favorite_folders` (path unique, `sort_order`, optional bookmark) and `recent_folders` (path unique, `last_used_at`).
+- API: `favorites()`, `addFavorite(_:)`, `removeFavorite(_:)`, `moveFavorite(from:to:)`, `recents(limit:)`, `touchRecent(_:)`. Recents keep the 10 newest. Missing folders are returned flagged so the UI can grey them out; they are not deleted silently.
+- The app writes, the Finder extension only reads.
+
+### Finder flow (extension-engineer, Core + Extensions)
+1. Context menu shows "Copy To" and "Move To" submenus built from `favorites()` and `recents(limit: 5)`, plus "Other...".
+2. The extension writes a mailbox request: new actions `copy-to` and `move-to`, with a new optional field `destination` (one absolute path). `MailboxValidator` must require `destination` to exist and be a folder; paths limits stay the same. `docs/api-spec.md` is updated in the same change.
+3. The app opens a confirmation sheet listing the plan (sources, destination, conflicts) and runs it only after the user presses Apply, same trust rule as Batch Rename.
+4. "Other..." opens a folder picker in the app, then adds the folder to recents.
+
+### Tests required before it is done
+Copy and move happy paths; folder recursion; each conflict policy; keepBoth naming sequence; source missing fails before touching anything; folder into itself rejected; same-folder move rejected; failure on item 3 of 5 rolls back items 1 and 2 (copy and move); undo of copy and of move; undo refused when the created file changed; cancel rolls back; symlink stays a symlink; `FolderList` order, recents cap and missing-folder flag; mailbox validator rejects missing or non-folder `destination`.
+
+### Not in this contract
+Copy progress UI, merging two folders with the same name (v1 treats it as a conflict on the folder name), cloud or remote destinations (Quick Share, milestone 6).
 
 ## Rules
 - Depends on nothing (and not on `Core` yet). Callers record operations in `Core.OperationHistory`.
