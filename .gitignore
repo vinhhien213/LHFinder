@@ -19,6 +19,8 @@ secrets/
 Local.xcconfig
 *.local.xcconfig
 .claude/settings.local.json
+# Third-party Claude skills installed locally (replica pack). Owner decision: not published.
+.claude/skills/
 
 # --- Build output and generated files ---
 LHFinder.xcodeproj/

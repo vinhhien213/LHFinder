@@ -1,8 +1,10 @@
 name: CI
+# CI is PAUSED by the owner's decision (2026-12-08): manual runs only (Actions tab > Run workflow).
+# The first automatic run failed before any step with "The configuration
+# 'macos-14-arm64-us-xl' is not supported" (cause not confirmed). To resume, restore the
+# push and pull_request triggers and fix the runner label first. See .ai/decisions.md.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
