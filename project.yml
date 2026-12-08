@@ -53,6 +53,8 @@ targets:
         product: PDFTools
       - package: LHFinderKit
         product: SearchKit
+      - package: LHFinderKit
+        product: CaptureKit
       - target: FinderSyncExt
         embed: true
       - target: QLMarkdown

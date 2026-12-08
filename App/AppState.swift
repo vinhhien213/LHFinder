@@ -2,12 +2,12 @@ import Foundation
 import Combine
 import AppKit
 import UniformTypeIdentifiers
-import Vision
 import Core
 import FileOps
 import ImageTools
 import PDFTools
 import SearchKit
+import CaptureKit
 
 enum AppSection: String, CaseIterable, Identifiable {
     case dashboard = "Tổng quan"
@@ -186,7 +186,7 @@ final class AppState: ObservableObject {
     func runOCR() {
         guard let url = FilePicker.files(types: [.image], message: "Chọn ảnh cần đọc chữ").first else { return }
         do {
-            ocrText = try Tools.ocr(url)
+            ocrText = try TextRecognizer.recognize(url)
             status = ocrText.isEmpty ? "Không đọc được chữ trong ảnh này." : "Đã đọc chữ xong, xử lý hoàn toàn trên máy."
         } catch {
             status = "OCR lỗi: \(error.localizedDescription)"
@@ -247,26 +247,5 @@ enum Tools {
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-i", "-c"]
         try? process.run()
-    }
-
-    static func ocr(_ url: URL) throws -> String {
-        guard let image = NSImage(contentsOf: url),
-              let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
-        else {
-            throw NSError(domain: "LHFinder", code: 4,
-                          userInfo: [NSLocalizedDescriptionKey: "Không mở được ảnh."])
-        }
-        let request = VNRecognizeTextRequest()
-        request.recognitionLevel = .accurate
-        // Vision's Vietnamese identifier differs across macOS versions
-        // (vi-VT vs vi-VN); keep only identifiers this machine supports,
-        // so an unsupported code cannot fail the whole OCR request.
-        let supported = (try? request.supportedRecognitionLanguages()) ?? []
-        let preferred = ["vi-VT", "vi-VN", "en-US"].filter { supported.contains($0) }
-        request.recognitionLanguages = preferred.isEmpty ? ["en-US"] : preferred
-        request.usesLanguageCorrection = true
-        try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
-        let lines = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
-        return lines.joined(separator: "\n")
     }
 }
