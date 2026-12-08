@@ -39,6 +39,7 @@ struct ContentView: View {
         case .tray: TrayView()
         case .rename: RenameView()
         case .transfer: TransferView()
+        case .history: HistoryView()
         case .media: MediaView()
         case .search: SearchView()
         case .system: SystemView()
