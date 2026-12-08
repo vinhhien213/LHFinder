@@ -11,6 +11,8 @@ final class PDFModel: ObservableObject {
     @Published var pageSpec = ""
     @Published var busy = false
     @Published var message: String?
+    @Published var highlightText = ""
+    @Published var cropMargin = 20.0
 
     func choose() {
         guard let url = FilePicker.files(types: [.pdf], message: "Chọn một file PDF").first else { return }
@@ -25,6 +27,22 @@ final class PDFModel: ObservableObject {
         try PDFPageEditor.write(pages: try PageRanges.parse(self.pageSpec, pageCount: count), from: input, to: output)
         return "Đã tạo \(output.lastPathComponent) từ các trang đã chọn."
     } }
+
+    func crop() {
+        let margin = CGFloat(cropMargin)
+        runSave("cat-le.pdf") { input, output, _ in
+            try PDFMarkup.crop(input, to: output, left: margin, right: margin, top: margin, bottom: margin)
+            return "Đã cắt \(Int(margin)) điểm mỗi cạnh, lưu \(output.lastPathComponent)."
+        }
+    }
+
+    func highlight() {
+        let text = highlightText
+        runSave("danh-dau.pdf") { input, output, _ in
+            let count = try PDFMarkup.highlight(text, in: input, to: output)
+            return count == 0 ? "Không thấy \"\(text)\" trong PDF; không tạo file." : "Đã đánh dấu \(count) chỗ, lưu \(output.lastPathComponent)."
+        }
+    }
 
     func split() {
         guard let input = file, let folder = FilePicker.folder(message: "Chọn thư mục lưu các file tách") else { return }

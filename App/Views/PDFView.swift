@@ -30,6 +30,19 @@ struct PDFToolsView: View {
                     Button("OCR thành PDF tìm kiếm được…", systemImage: "text.viewfinder") { model.ocr() }
                 }.padding(6)
             }.disabled(model.file == nil || model.busy)
+            GroupBox("Cắt lề và đánh dấu") {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Stepper("Cắt mỗi cạnh: \(Int(model.cropMargin)) điểm", value: $model.cropMargin, in: 0...200, step: 5)
+                        Button("Cắt lề…", systemImage: "crop") { model.crop() }
+                    }
+                    HStack {
+                        TextField("Từ cần đánh dấu", text: $model.highlightText).textFieldStyle(.roundedBorder)
+                        Button("Đánh dấu…", systemImage: "highlighter") { model.highlight() }
+                            .disabled(model.highlightText.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+                }.padding(6)
+            }.disabled(model.file == nil || model.busy)
             GroupBox("Tạo PDF từ ảnh") {
                 Button("Chọn ảnh và tạo PDF…", systemImage: "photo.on.rectangle") { model.imagesToPDF() }.padding(6)
                     .disabled(model.busy)

@@ -25,3 +25,5 @@ Not planned yet: annotate, highlight, edit text, crop (need a UI contract first)
 
 ## Tests
 `Packages/LHFinderKit/Tests/PDFToolsTests` (34 tests: merger 4, page editor 8, splitter 5, image builder 4, blank pages 4, reducer 5, OCR 4). Not verified: Vietnamese text in OCR, scans with noise or skew, rotated pages.
+
+- `PDFMarkup.crop(_:to:pages:left:right:top:bottom:)` (margins in points, refuses margins that erase a page) and `PDFMarkup.highlight(_:in:to:)` (yellow highlight on every case- and diacritic-insensitive match; returns the count, writes nothing for 0). Both refuse an existing output.
