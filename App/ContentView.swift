@@ -4,6 +4,8 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @EnvironmentObject private var state: AppState
+    @AppStorage("lhfinder.welcomeSeen") private var welcomeSeen = false
+    @State private var showWelcome = false
 
     var body: some View {
         NavigationSplitView {
@@ -30,6 +32,9 @@ struct ContentView: View {
             }
         }
         .sheet(item: $state.transferDraft) { _ in TransferSheet() }
+        .sheet(isPresented: $showWelcome) { WelcomeView().environmentObject(state) }
+        .onAppear { if !welcomeSeen { welcomeSeen = true; showWelcome = true } }
+        .toolbar { ToolbarItem { Button("Giới thiệu", systemImage: "questionmark.circle") { showWelcome = true } } }
     }
 
     @ViewBuilder
