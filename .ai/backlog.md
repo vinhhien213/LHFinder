@@ -31,7 +31,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
-| Finder toolbar button and context menu with tools matching the selected file type | finder integration | must | todo |
+| Finder toolbar button and context menu with tools matching the selected file type | finder integration | must | code done (menu and toolbar menu: rename, Copy To, Move To, Copy As for any selection; a type-aware preview entry for images, PDF, video/audio, text via the new `preview` mailbox action; unverified in Finder) |
 | Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | code done (FinderSync now watches mounted volumes; unverified on real drives) |
 | Menu bar icon with tool launcher | menu bar | must | code done (menu bar opens every screen; click-through pending) |
 | Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | code done (Permissions screen with Open Settings; the per-feature on/off in Settings is still todo) |

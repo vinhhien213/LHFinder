@@ -1,6 +1,7 @@
 import Cocoa
 import FinderSync
 import Core
+import UniformTypeIdentifiers
 
 /// Finder toolbar button and context menu. The extension only reads the
 /// selection and leaves a request in the App Group mailbox; the app does the work.
@@ -42,6 +43,11 @@ final class FinderSync: FIFinderSync {
             menu.addItem(transferMenuItem("Copy To", action: .copyTo, list: list))
             menu.addItem(transferMenuItem("Move To", action: .moveTo, list: list))
             menu.addItem(copyAsMenuItem())
+            if let title = previewTitle(for: FIFinderSyncController.default().selectedItemURLs() ?? []) {
+                let preview = NSMenuItem(title: title, action: #selector(previewSelection(_:)), keyEquivalent: "")
+                preview.target = self
+                menu.addItem(preview)
+            }
         }
         return menu
     }
@@ -87,6 +93,24 @@ final class FinderSync: FIFinderSync {
     @objc private func transferSelection(_ sender: NSMenuItem) {
         guard let choice = sender.representedObject as? TransferChoice else { return }
         send(choice.action, destination: choice.destination)
+    }
+
+    /// A "preview" entry that names what the selection is, or nil when the selection has no kind LHFinder can show
+    /// (mixed kinds get the generic title). Uses the file extension only, never opens the files.
+    private func previewTitle(for urls: [URL]) -> String? {
+        let types = urls.compactMap { UTType(filenameExtension: $0.pathExtension.lowercased()) }
+        guard !urls.isEmpty, types.count == urls.count else { return nil }
+        func all(_ parent: UTType) -> Bool { types.allSatisfy { $0.conforms(to: parent) } }
+        if all(.image) { return "Xem và sửa ảnh trong LHFinder" }
+        if all(.pdf) { return "Xem PDF trong LHFinder" }
+        if all(.movie) || all(.audio) { return "Xem video/âm thanh trong LHFinder" }
+        if all(.text) || all(.sourceCode) { return "Xem văn bản trong LHFinder" }
+        let previewable = types.allSatisfy { $0.conforms(to: .image) || $0.conforms(to: .pdf) || $0.conforms(to: .movie) || $0.conforms(to: .audio) || $0.conforms(to: .text) }
+        return previewable ? "Xem trước trong LHFinder" : nil
+    }
+
+    @objc private func previewSelection(_ sender: Any?) {
+        send(.preview)
     }
 
     /// "Copy As" submenu: the selection's paths in several text forms, put straight on the pasteboard (no app round trip).

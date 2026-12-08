@@ -6,6 +6,7 @@ public enum MailboxAction: String, CaseIterable {
     case rename
     case copyTo = "copy-to"
     case moveTo = "move-to"
+    case preview
 
     var needsItems: Bool { self != .spikePing }
     var isTransfer: Bool { self == .copyTo || self == .moveTo }

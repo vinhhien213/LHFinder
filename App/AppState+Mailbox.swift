@@ -26,6 +26,8 @@ extension AppState {
                     openTransfer(kind: .copy, sources: valid.urls, destination: valid.destination, fromFinder: true)
                 case .moveTo:
                     openTransfer(kind: .move, sources: valid.urls, destination: valid.destination, fromFinder: true)
+                case .preview:
+                    openPreview(valid.urls)
                 case .spikePing:
                     status = "Nhận từ Finder: ping, \(valid.urls.count) mục."
                 }

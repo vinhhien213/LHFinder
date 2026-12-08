@@ -27,6 +27,13 @@ final class MailboxValidatorTests: XCTestCase {
         XCTAssertEqual(valid.urls.map(\.lastPathComponent), ["a.txt"])
     }
 
+    func testPreviewIsAKnownActionThatNeedsItemsAndRejectsADestination() throws {
+        let valid = try MailboxValidator.validate(request("preview"))
+        XCTAssertEqual(valid.action, .preview)
+        XCTAssertThrowsError(try MailboxValidator.validate(request("preview", [])))
+        XCTAssertThrowsError(try MailboxValidator.validate(MailboxRequest(action: "preview", paths: [file.path], destination: dir.path)))
+    }
+
     func testUnknownActionIsRejected() {
         XCTAssertThrowsError(try MailboxValidator.validate(request("rm -rf"))) {
             XCTAssertEqual($0 as? MailboxValidationError, .unknownAction)

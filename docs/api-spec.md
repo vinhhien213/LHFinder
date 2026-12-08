@@ -28,6 +28,7 @@ Known actions (anything else is rejected and never executed):
 | `rename` | FinderSync menu "Đổi tên hàng loạt…" (m1) | open Batch Rename with these items; the app never renames without the user pressing Apply | 1 to 1000 |
 | `copy-to` | FinderSync menu "Copy To" (m2) | open a confirmation sheet to copy the items into `destination`; nothing runs until the user presses Apply | 1 to 1000 |
 | `move-to` | FinderSync menu "Move To" (m2) | same, as a move | 1 to 1000 |
+| `preview` | FinderSync menu, shown only for images, PDFs, video, audio and text | open the files in the app's Preview screen (read-only; no destination allowed) | 1 to 1000 |
 
 Validation (Core `MailboxValidator`, done by the app before anything else):
 - `action` must be a known action.

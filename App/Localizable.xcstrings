@@ -2860,6 +2860,56 @@
           }
         }
       }
+    },
+    "Xem và sửa ảnh trong LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View and edit images in LHFinder"
+          }
+        }
+      }
+    },
+    "Xem PDF trong LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View PDF in LHFinder"
+          }
+        }
+      }
+    },
+    "Xem video/âm thanh trong LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View video/audio in LHFinder"
+          }
+        }
+      }
+    },
+    "Xem văn bản trong LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View text in LHFinder"
+          }
+        }
+      }
+    },
+    "Xem trước trong LHFinder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview in LHFinder"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
