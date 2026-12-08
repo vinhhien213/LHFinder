@@ -42,7 +42,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Quick Look Markdown and syntax-highlighted code | preview | should | code partly done (safe renderer Core.MarkdownHTML tested; the extension still shows plain text until QLMarkdown gets the Core dependency in project.yml) |
 | MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
 | Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | todo |
-| Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | todo |
+| Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | code done (divider + arrow status items, auto re-hide after 20 s; toggle in the menu bar; unverified, no unit test because it is pure AppKit) |
 | Welcome tour with 6 personas and 25 feature cards | onboarding | should | code done (13 feature cards shown once and from the toolbar; no personas) |
 | Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | code done (Open with LHFinder Preview; the LHFinder Actions entry is still todo; Services not verified in Finder) |
 | URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft) | integrations | should | code done (lhfinder://open/<screen>, lhfinder://search?q=; OAuth redirects blocked on client ids) |

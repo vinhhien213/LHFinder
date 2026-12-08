@@ -101,6 +101,7 @@ final class AppState: ObservableObject {
     let preview = PreviewModel()
     let capture = CaptureModel()
     let snapAreas = SnapAreas()
+    let menuBarHider = MenuBarHider()
     private var previewService: PreviewService?
     @Published var transferDraft: TransferDraft?
     @Published var isTransferring = false
