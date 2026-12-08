@@ -1,0 +1,9 @@
+{
+  // Fill in database_id after `cf` creates the D1 database (see README). SHARE_SECRET is set as a secret, never here.
+  "name": "lhfinder-quick-share",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "lhfinder-quick-share", "database_id": "REPLACE_AFTER_CREATING_THE_DATABASE" }],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "lhfinder-quick-share" }],
+  "triggers": { "crons": ["17 3 * * *"] }
+}

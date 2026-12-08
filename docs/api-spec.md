@@ -45,22 +45,20 @@ Transport limits (Core `Mailbox`): `post` accepts only ids made of letters, digi
 
 Other internal entry: URL scheme `lhfinder://` is registered; no routes are defined yet. Treat all parameters as untrusted.
 
-## 2. Planned: Quick Share Worker (HTTP)
+## 2. Quick Share Worker (HTTP), built in `worker/`
 
-Self-hosted by each user on Cloudflare (Worker + R2 + D1). Single tenant. Auth on every route except the public download: `Authorization: Bearer <secret>`. Data model: `replica/schema-server.sql`. Times are epoch seconds (UTC).
+Self-hosted by each user on Cloudflare (Worker + R2 + D1). Single tenant. Auth on every `/v1` route: `Authorization: Bearer <secret>` (constant-time compare; a secret shorter than 16 characters makes the Worker refuse everything). `/s/...` is public. Data model: `replica/schema-server.sql`. Times are epoch seconds (UTC). Errors: `{"error":{"code","message"}}` with 400 bad input, 401 auth, 404 not found, 405, 409 wrong state or incomplete, 413 too large, 422 checksum mismatch, 500.
 
-| method path | does | auth | input | output |
-| --- | --- | --- | --- | --- |
-| POST /v1/shares | create a share, get upload URLs | bearer | files (name, size, sha256), expires_in | share_id, presigned upload URLs |
-| POST /v1/shares/{id}/complete | finalize, return the link; safe to repeat | bearer | none | url |
-| GET /v1/shares | list shares | bearer | none | shares |
-| PATCH /v1/shares/{id} | change expiry or revoke | bearer | expires_at or revoke | share |
-| GET /s/{token} | public download page | none (token in URL) | token | page or ZIP |
+| method path | does | input | output |
+| --- | --- | --- | --- |
+| POST /v1/shares | create a pending share | `{files:[{name,size,sha256}], expires_in?}` (seconds, 60 to max) | 201 `{share_id, expires_at, uploads:[{index,path}]}` |
+| PUT /v1/shares/{id}/files/{n} | upload file n through the Worker | raw body; `Content-Length` must equal `size`; R2 verifies sha256 | `{ok:true}`; 422 and nothing kept on mismatch |
+| POST /v1/shares/{id}/complete | verify every file is stored, make ready; repeatable | none | `{url}` |
+| GET /v1/shares | latest 200 shares | none | `{shares}` |
+| PATCH /v1/shares/{id} | `{revoke:true}` deletes the files; or `{expires_at}` | | share |
+| GET /s/{token} | public page listing files (escaped, CSP, no-store) | | HTML |
+| GET /s/{token}/{n} | download one file as attachment, nosniff | | bytes |
 
-Job: `expire_shares` daily.
-
-**TODO (backend-engineer, before implementation):**
-- Error format and status codes.
-- Limits (file size, number of files, rate limit) from the user's Cloudflare plan; do not assume numbers.
-- Multipart upload details and how `sha256` is verified.
-- Versioning policy for `/v1`.
+Job: daily cron `expire_shares` marks overdue shares expired and deletes their files; expired or revoked links already return 404 at read time.
+Limits are Worker vars (defaults: 100 MB per file, 50 files, 30 days max); see `worker/README.md`. No ZIP-of-everything download yet and no rate limiting in the Worker.
+Versioning: breaking changes get `/v2`; `/v1` only gains fields.
