@@ -24,19 +24,63 @@ final class FinderSync: FIFinderSync {
             let rename = NSMenuItem(title: "Đổi tên hàng loạt…", action: #selector(renameSelection(_:)), keyEquivalent: "")
             rename.target = self
             menu.addItem(rename)
+            menu.addItem(transferMenuItem("Copy To", action: .copyTo))
+            menu.addItem(transferMenuItem("Move To", action: .moveTo))
         }
         return menu
+    }
+
+    /// What a Copy To / Move To menu entry sends. `destination == nil` means "ask me in the app".
+    private final class TransferChoice: NSObject {
+        let action: MailboxAction
+        let destination: String?
+        init(action: MailboxAction, destination: String?) {
+            self.action = action
+            self.destination = destination
+        }
+    }
+
+    /// Submenu of favorite folders, then up to 5 recent ones, then "choose another folder".
+    /// A missing database or folder just means a shorter menu; the menu must never fail.
+    private func transferMenuItem(_ title: String, action: MailboxAction) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        let submenu = NSMenu(title: title)
+        let list = try? FolderList(path: AppGroup.directory("data").appendingPathComponent("lhfinder.sqlite").path)
+        let favorites = ((try? list?.favorites()) ?? []).filter(\.exists).map(\.path)
+        let recents = ((try? list?.recents(limit: 5)) ?? []).filter(\.exists).map(\.path).filter { !favorites.contains($0) }
+        for group in [favorites, recents] where !group.isEmpty {
+            if submenu.items.isEmpty == false { submenu.addItem(.separator()) }
+            for path in group {
+                submenu.addItem(choiceItem(URL(fileURLWithPath: path).lastPathComponent, action: action, destination: path))
+            }
+        }
+        if submenu.items.isEmpty == false { submenu.addItem(.separator()) }
+        submenu.addItem(choiceItem("Chọn thư mục khác…", action: action, destination: nil))
+        item.submenu = submenu
+        return item
+    }
+
+    private func choiceItem(_ title: String, action: MailboxAction, destination: String?) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: #selector(transferSelection(_:)), keyEquivalent: "")
+        item.target = self
+        item.representedObject = TransferChoice(action: action, destination: destination)
+        return item
+    }
+
+    @objc private func transferSelection(_ sender: NSMenuItem) {
+        guard let choice = sender.representedObject as? TransferChoice else { return }
+        send(choice.action, destination: choice.destination)
     }
 
     @objc private func renameSelection(_ sender: Any?) {
         send(.rename)
     }
 
-    private func send(_ action: MailboxAction) {
+    private func send(_ action: MailboxAction, destination: String? = nil) {
         let paths = (FIFinderSyncController.default().selectedItemURLs() ?? []).map(\.path)
         guard !paths.isEmpty else { return }   // nothing selected: nothing to do
         do {
-            try Mailbox.post(MailboxRequest(action: action.rawValue, paths: paths))
+            try Mailbox.post(MailboxRequest(action: action.rawValue, paths: paths, destination: destination))
         } catch {
             // Never crash or block Finder; log the reason only, not the paths.
             NSLog("LHFinder FinderSync: cannot write mailbox request: %@", error.localizedDescription)
