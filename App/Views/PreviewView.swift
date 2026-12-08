@@ -24,6 +24,21 @@ private struct PreviewContent: View {
                     Button("Xóa danh sách") { model.clear() }
                 }
             }
+            if model.canEdit {
+                HStack {
+                    Button("Xoay trái", systemImage: "rotate.left") { model.queue(.rotateLeft) }
+                    Button("Xoay phải", systemImage: "rotate.right") { model.queue(.rotateRight) }
+                    Button("Lật ngang", systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") { model.queue(.flipHorizontal) }
+                    Button("Lật dọc", systemImage: "arrow.up.and.down.righttriangle.up.righttriangle.down") { model.queue(.flipVertical) }
+                    if !model.pendingEdits.isEmpty {
+                        Text("\(model.pendingEdits.count) thao tác chờ").foregroundStyle(.secondary)
+                        Button("Lưu bản sao…", systemImage: "square.and.arrow.down") { model.saveCopy() }
+                        Button("Ghi đè gốc (bản cũ vào Thùng rác)") { model.overwriteOriginal() }
+                        Button("Bỏ") { model.discardEdits() }
+                    }
+                }
+            }
+            if let message = model.message { Text(message).foregroundStyle(.secondary) }
             if model.files.isEmpty {
                 ContentUnavailableView("Chưa có file nào", systemImage: "eye", description: Text("Kéo file vào đây hoặc bấm Chọn file."))
             } else {

@@ -41,7 +41,7 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Quick Look for ZIP | preview | should | todo |
 | Quick Look Markdown and syntax-highlighted code | preview | should | code partly done (safe renderer Core.MarkdownHTML tested; the extension still shows plain text until QLMarkdown gets the Core dependency in project.yml) |
 | MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
-| Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | todo |
+| Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | code done (rotate, flip, save copy or overwrite with the old file in the Trash; crop exists in the module but has no UI; drawing is in the Capture annotator; background removal and signature todo) |
 | Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | code done (divider + arrow status items, auto re-hide after 20 s; toggle in the menu bar; unverified, no unit test because it is pure AppKit) |
 | Welcome tour with 6 personas and 25 feature cards | onboarding | should | code done (13 feature cards shown once and from the toolbar; no personas) |
 | Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | code done (Open with LHFinder Preview; the LHFinder Actions entry is still todo; Services not verified in Finder) |

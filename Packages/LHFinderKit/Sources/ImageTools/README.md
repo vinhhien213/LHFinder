@@ -22,3 +22,5 @@ JPEG, PNG and HEIC (`ImageConverter.canWriteHEIC` tells whether this Mac has an 
 
 ## Cull Photo
 `CullSession(photos:)`: keep, reject, 0-5 stars, next/previous/jump, comparison partner, summary, `applyRejects(using:)` (the caller supplies the Trash; stops at the first failure and keeps untrashed photos in the session). Codable so a session can be saved. 10 tests.
+
+- `ImageEditor.apply(_:to:output:)` with `ImageEdit` (rotateLeft, rotateRight, flipHorizontal, flipVertical, crop(rect in top-left pixels)): writes a new PNG or JPEG, refuses an existing output, never changes the input. The Preview screen offers rotate and flip, save a copy, or overwrite the original (old file to the Trash); crop and drawing are not in that UI yet (drawing lives in CaptureKit `Annotator`).
