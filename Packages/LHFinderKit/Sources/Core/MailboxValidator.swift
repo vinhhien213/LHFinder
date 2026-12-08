@@ -84,14 +84,16 @@ public enum MailboxValidator {
         return ValidatedRequest(action: action, urls: urls, destination: destination)
     }
 
-    /// Transfers need an existing folder; every other action must not carry one.
+    /// For transfers the destination is optional (absent = the app asks the user), but when present it
+    /// must be an existing folder. Every other action must not carry one.
     private static func validateDestination(_ raw: String?, for action: MailboxAction,
                                             fileManager: FileManager) throws -> URL? {
         guard action.isTransfer else {
             if raw != nil { throw MailboxValidationError.invalidDestination }
             return nil
         }
-        guard let raw, !raw.isEmpty, raw.utf8.count <= maxPathBytes,
+        guard let raw else { return nil }
+        guard !raw.isEmpty, raw.utf8.count <= maxPathBytes,
               raw.hasPrefix("/"), !raw.contains("\0") else {
             throw MailboxValidationError.invalidDestination
         }

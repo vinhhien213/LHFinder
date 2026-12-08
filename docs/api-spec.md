@@ -17,7 +17,7 @@ Request (`MailboxRequest`):
 | `id` | string (UUID) | file name |
 | `action` | string | must be one of the known actions below; unknown actions are ignored |
 | `paths` | array of string | absolute paths; app validates existence and count |
-| `destination` | string, optional | absolute path of the target folder; required for `copy-to` and `move-to`, rejected for every other action |
+| `destination` | string, optional | absolute path of the target folder; optional for `copy-to` and `move-to` (absent = the app asks the user to pick a folder), rejected for every other action |
 | `createdAt` | number | epoch seconds, UTC; used for ordering |
 
 Known actions (anything else is rejected and never executed):
@@ -33,7 +33,7 @@ Validation (Core `MailboxValidator`, done by the app before anything else):
 - `action` must be a known action.
 - Every path: non-empty, absolute (starts with `/`), at most 1024 UTF-8 bytes (macOS PATH_MAX), no NUL character, and must exist at validation time. Paths are standardized (`..` resolved) but symlinks are not followed (renaming renames the link itself). Duplicates are dropped.
 - At most 1000 paths per request.
-- `destination`: for `copy-to` and `move-to` it must be present, absolute, at most 1024 UTF-8 bytes, no NUL, and an existing folder; for any other action it must be absent. An invalid destination rejects the whole request, and the error never echoes the path. Requests written before this field existed still decode (the field is optional).
+- `destination`: for `copy-to` and `move-to` it may be absent; when present it must be absolute, at most 1024 UTF-8 bytes, no NUL, and an existing folder; for any other action it must be absent. An invalid destination rejects the whole request, and the error never echoes the path. Requests written before this field existed still decode (the field is optional).
 - `createdAt` must be within 10 minutes in the past and at most 60 seconds in the future, so a selection left while the app was closed, or a forged far-future timestamp, is never applied.
 - One invalid path rejects the whole request. Errors never echo the path or action text into logs.
 - The request is only a proposal: the app loads the items into Batch Rename and renames nothing until the user presses Apply. A new request keeps the undo of the previous batch. If several requests arrive together, the last one wins the list.

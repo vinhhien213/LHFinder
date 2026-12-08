@@ -46,7 +46,7 @@ One batch id per transfer. `copy` or `move` row per item (`src`, `dst`). A repla
 
 ### Finder flow (extension-engineer, Core + Extensions)
 1. Context menu shows "Copy To" and "Move To" submenus built from `favorites()` and `recents(limit: 5)`, plus "Other...".
-2. The extension writes a mailbox request: new actions `copy-to` and `move-to`, with a new optional field `destination` (one absolute path). `MailboxValidator` must require `destination` to exist and be a folder; paths limits stay the same. `docs/api-spec.md` is updated in the same change.
+2. The extension writes a mailbox request: new actions `copy-to` and `move-to`, with a new optional field `destination` (one absolute path; absent for "Other...", the app then asks). `MailboxValidator` requires a present `destination` to exist and be a folder; paths limits stay the same. `docs/api-spec.md` is updated in the same change.
 3. The app opens a confirmation sheet listing the plan (sources, destination, conflicts) and runs it only after the user presses Apply, same trust rule as Batch Rename.
 4. "Other..." opens a folder picker in the app, then adds the folder to recents.
 

@@ -29,9 +29,9 @@ final class MailboxTransferValidationTests: XCTestCase {
         }
     }
 
-    func testDestinationIsRequiredForTransfers() {
-        XCTAssertThrowsError(try MailboxValidator.validate(request("copy-to", destination: nil))) {
-            XCTAssertEqual($0 as? MailboxValidationError, .invalidDestination)
+    func testTransfersMayOmitTheDestinationSoTheAppAsks() throws {
+        for name in ["copy-to", "move-to"] {
+            XCTAssertNil(try MailboxValidator.validate(request(name, destination: nil)).destination)
         }
     }
 
