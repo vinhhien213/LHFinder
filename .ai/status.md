@@ -12,7 +12,7 @@ Last updated: 2026-12-08, after waves 1 to 3 (see `.ai/handoffs/2026-12-08-macos
 
 ## What works (verified)
 - Signed Debug build with the free Apple Development identity; App Group works without an embedded profile.
-- `make check`: secret scan passes; 297 package tests pass. `make build` succeeds.
+- `make check`: secret scan passes; 302 package tests pass. `make build` succeeds.
 - Mailbox path from the app side, end to end with real files: valid `rename` request accepted; unknown action, relative path, missing file, stale and future-dated requests rejected; symlinks and oversized files dropped.
 
 ## Not verified / not built
