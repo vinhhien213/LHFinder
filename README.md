@@ -53,13 +53,41 @@ Screen Recording — để giai đoạn sau, làm từng cái một và kiểm c
 ```text
 LHFinder/
 ├── project.yml            # XcodeGen: app + 2 extension (FinderSync, Quick Look Markdown)
-├── Local.xcconfig         # Team ID, không commit
-├── App/                   # app SwiftUI (cửa sổ + menu bar)
-├── Extensions/            # FinderSyncExt, QLMarkdown
-├── Packages/LHFinderKit/  # Core (App Group, mailbox, lịch sử, cài đặt) + FileOps (đổi tên)
-├── replica/               # recon, kiến trúc, schema
-└── docs/ROADMAP.md
+├── Makefile               # setup, check, build, run, test, secrets
+├── App/                   # app SwiftUI: Controller (View + ViewModel)
+├── Extensions/            # FinderSyncExt, QLMarkdown: chỉ ghi yêu cầu vào mailbox
+├── Packages/LHFinderKit/  # module nghiệp vụ (mỗi module: Sources + Tests + README)
+│   ├── Sources/Core       # App Group, mailbox, lịch sử thao tác, cài đặt
+│   ├── Sources/FileOps    # đổi tên hàng loạt (còn: copy/move, nén, đồng bộ...)
+│   └── Tests/
+├── .ai/                   # quy tắc, kiến trúc, đội AI, biên bản bàn giao
+├── .claude/agents/        # 6 agent: tech-lead, macos, extension, qa, security, backend
+├── docs/                  # prd.md, api-spec.md, ROADMAP.md
+├── replica/               # recon, kiến trúc đã duyệt, schema SQL, ma trận tính năng
+├── scripts/               # check-secrets.sh (quét bí mật)
+└── .github/               # CI, mẫu pull request
 ```
+
+## Cài đặt môi trường
+
+1. Cài Xcode và XcodeGen (`brew install xcodegen`).
+2. `cp Local.xcconfig.example Local.xcconfig` rồi điền Team ID của anh.
+3. `make setup` (một lần): bật hook pre-commit chặn commit có khóa/bí mật.
+4. `make check` (quét bí mật + test) rồi `make build`.
+5. Biến môi trường tùy chọn cho phần Quick Share sau này: `cp .env.example .env`. App macOS không đọc file này.
+
+## Bảo mật khóa và bí mật
+
+- `.gitignore` chặn `.env`, `*.pem`, `*.key`, `*.p12`, `*.provisionprofile`, `Local.xcconfig`, `*.dmg`.
+- Hook pre-commit và CI chạy `scripts/check-secrets.sh`: chặn file nhạy cảm và nội dung giống khóa; không in giá trị tìm thấy.
+- Bí mật chạy thật nằm trong Keychain (chỉ app, không extension) hoặc kho secret của Cloudflare.
+- Chi tiết và cách xử lý khi lộ khóa: `SECURITY.md`.
+
+## Phát triển cùng AI
+
+Mọi agent đọc theo thứ tự: `CLAUDE.md` -> `.ai/rules.md` -> `.ai/architecture.md` -> `.ai/team.md` -> biên bản mới nhất trong `.ai/handoffs/`.
+Agent không tự `git push`, không tự commit, không sửa file được bảo vệ (danh sách trong `.ai/rules.md`) khi chưa hỏi chủ dự án.
+Hết mỗi phiên làm việc, agent viết một biên bản bàn giao theo `.ai/handoffs/TEMPLATE.md`.
 
 ## Trạng thái mốc 0 (08/12/2026)
 

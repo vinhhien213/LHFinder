@@ -9,8 +9,8 @@ let package = Package(
         .library(name: "FileOps", targets: ["FileOps"])
     ],
     targets: [
-        .target(name: "Core"),
-        .target(name: "FileOps"),
+        .target(name: "Core", exclude: ["README.md"]),
+        .target(name: "FileOps", exclude: ["README.md"]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "FileOpsTests", dependencies: ["FileOps"])
     ]

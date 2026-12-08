@@ -1,0 +1,44 @@
+# API specification
+
+Status: skeleton. Two interfaces. Section 1 exists in code; section 2 is planned (milestone 6) and is not built.
+
+## 1. Internal: extension to app (mailbox)
+
+Implemented in `Packages/LHFinderKit/Sources/Core/Mailbox.swift`.
+
+- Transport: JSON file `<id>.json` written atomically into `mailbox/` in the App Group container `<TEAMID>.com.lhfinder.app`, followed by a Darwin notification named `com.lhfinder.app.mailbox`.
+- The app drains the folder oldest first and deletes every file it reads, including unreadable ones.
+- Direction: extension -> app only. Extensions never read results back.
+
+Request (`MailboxRequest`):
+
+| field | type | notes |
+| --- | --- | --- |
+| `id` | string (UUID) | file name |
+| `action` | string | must be one of the known actions below; unknown actions are ignored |
+| `paths` | array of string | absolute paths; app validates existence and count |
+| `createdAt` | number | epoch seconds, UTC; used for ordering |
+
+Known actions: `spike-ping` (milestone 0, status message only). Planned: `rename` (milestone 1). **TODO (tech-lead):** add each action here before it is implemented.
+
+Other internal entry: URL scheme `lhfinder://` is registered; no routes are defined yet. Treat all parameters as untrusted.
+
+## 2. Planned: Quick Share Worker (HTTP)
+
+Self-hosted by each user on Cloudflare (Worker + R2 + D1). Single tenant. Auth on every route except the public download: `Authorization: Bearer <secret>`. Data model: `replica/schema-server.sql`. Times are epoch seconds (UTC).
+
+| method path | does | auth | input | output |
+| --- | --- | --- | --- | --- |
+| POST /v1/shares | create a share, get upload URLs | bearer | files (name, size, sha256), expires_in | share_id, presigned upload URLs |
+| POST /v1/shares/{id}/complete | finalize, return the link; safe to repeat | bearer | none | url |
+| GET /v1/shares | list shares | bearer | none | shares |
+| PATCH /v1/shares/{id} | change expiry or revoke | bearer | expires_at or revoke | share |
+| GET /s/{token} | public download page | none (token in URL) | token | page or ZIP |
+
+Job: `expire_shares` daily.
+
+**TODO (backend-engineer, before implementation):**
+- Error format and status codes.
+- Limits (file size, number of files, rate limit) from the user's Cloudflare plan; do not assume numbers.
+- Multipart upload details and how `sha256` is verified.
+- Versioning policy for `/v1`.
