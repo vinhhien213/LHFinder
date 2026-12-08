@@ -15,6 +15,8 @@ File operations that change the file system, always safe and undoable.
 
 - `JunkScanner.scan(folder:)` finds `.DS_Store`, `._*`, `Thumbs.db`, `desktop.ini` (does not follow symlinks or enter bundles); `scanUserLibrary(_:)` lists the app folders in `Library/Caches` and the files in `Library/Logs` with sizes; `trash(_:trash:)` re-checks every item (right name, right parent folder) and trashes none if one is refused. Scanning changes nothing. Note: Foundation hides `._*` files from `FileManager`, so the scan uses `readdir`.
 
+- `StorageScan.scan(_:depth:)` returns a `StorageNode` tree (size on disk, children largest first) for a treemap or sunburst; folders deeper than `depth` are summed, symlinks are not followed, task cancellation is honored. Read-only.
+
 ## Planned
 Archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
 
