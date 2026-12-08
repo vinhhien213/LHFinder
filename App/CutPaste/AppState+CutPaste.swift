@@ -61,3 +61,31 @@ extension AppState {
         }
     }
 }
+
+/// Fallback for selections the Finder extension cannot see (for example iCloud Drive or other File Provider folders):
+/// ask Finder itself for the selection through Apple Events and open the chosen action with it.
+enum FinderSelectionAction { case rename, copy, move, tray, preview }
+
+extension AppState {
+    func useFinderSelection(for action: FinderSelectionAction) {
+        do {
+            let urls = try FinderBridge.selection()
+                .filter { $0.hasPrefix("/") }
+                .map { URL(fileURLWithPath: $0) }
+                .filter { FileManager.default.fileExists(atPath: $0.path) }
+            guard !urls.isEmpty else { status = "Finder chưa chọn mục nào."; return }
+            switch action {
+            case .rename: openRename(with: urls)
+            case .copy: openTransfer(kind: .copy, sources: urls, destination: nil)
+            case .move: openTransfer(kind: .move, sources: urls, destination: nil)
+            case .tray:
+                tray.append(contentsOf: urls.filter { !tray.contains($0) })
+                section = .tray
+            case .preview: openPreview(urls)
+            }
+            NSApp.activate(ignoringOtherApps: true)
+        } catch {
+            status = error.localizedDescription
+        }
+    }
+}

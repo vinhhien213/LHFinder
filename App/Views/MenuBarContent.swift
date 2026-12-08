@@ -23,6 +23,13 @@ struct MenuBarContent: View {
         }
         Button("Xem trước cửa sổ đang mở", systemImage: "macwindow.on.rectangle") { state.switcher.toggleAll() }
         Toggle("Xem trước cửa sổ khi rê chuột vào icon Dock", isOn: Binding(get: { state.dockPreview.isOn }, set: { state.dockPreview.setOn($0) }))
+        Menu("Lấy file đang chọn trong Finder", systemImage: "cursorarrow.click.2") {
+            Button("Đổi tên hàng loạt…") { state.useFinderSelection(for: .rename); openMain() }
+            Button("Copy To…") { state.useFinderSelection(for: .copy); openMain() }
+            Button("Move To…") { state.useFinderSelection(for: .move); openMain() }
+            Button("Thêm vào Khay tạm") { state.useFinderSelection(for: .tray); openMain() }
+            Button("Xem trước") { state.useFinderSelection(for: .preview); openMain() }
+        }
         Toggle("Cut/Paste file trong Finder (⌘X, ⌘V)", isOn: Binding(get: { state.cutPasteEnabled }, set: { state.setCutPasteEnabled($0) }))
         if state.cutBuffer.count > 0 { Text("Đã cắt \(state.cutBuffer.count) mục") }
         Menu("Xếp cửa sổ đang mở", systemImage: "rectangle.split.2x2") {
@@ -46,6 +53,11 @@ struct MenuBarContent: View {
         Button("Tạo file ghi chú mới…") { state.createNote() }
         Divider()
         Button("Thoát LHFinder") { NSApplication.shared.terminate(nil) }
+    }
+
+    private func openMain() {
+        openWindow(id: "main")
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func open(_ section: AppSection) {

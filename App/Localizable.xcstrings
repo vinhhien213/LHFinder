@@ -2750,6 +2750,16 @@
           }
         }
       }
+    },
+    "Lấy file đang chọn trong Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the selection in Finder"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
