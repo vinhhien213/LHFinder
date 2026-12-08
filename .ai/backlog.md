@@ -10,21 +10,21 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | --- | --- | --- | --- |
 | Copy To / Move To favorite and recent folders | files | must | code done |
 | Batch Rename with pattern + preview + undo | finder extras | must | done |
-| AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches) | search | should | todo |
-| Copy paths / filenames / cd commands / escaped paths | finder extras | should | code done (no UI yet) |
-| Find duplicates (move extras to Trash) | finder extras | should | code done (no UI yet) |
-| Clean junk files (scan then Trash) | finder extras | should | code done (no UI yet) |
-| History and undo for renames and moves | finder extras | should | todo |
-| Cull Photo (P keep / X reject / stars / compare two / grid view) | photos | should | todo |
-| Batch compress / resize / convert images (HEIC JPEG WebP) | photos | should | in progress |
-| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | in progress (reorder, delete, extract, split, blank-page detection done; annotate, highlight, edit text, crop todo; no UI yet) |
-| PDF compression (Reduce Size) with verification | pdf | should | code done (no UI yet) |
-| OCR to make scanned PDFs searchable | pdf | should | code done (no UI yet) |
-| Create PDF from images | pdf | should | code done (no UI yet) |
-| Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons) | menu bar | should | todo |
-| Keep Awake for a duration or indefinitely | menu bar | should | todo |
-| Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | todo |
-| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (scan only; treemap/sunburst view todo) |
+| AI Search by name / content / meaning with local index (Top hit / Found inside / Name matches) | search | should | code done (local index and Option+Space panel; semantic "meaning" search not built) |
+| Copy paths / filenames / cd commands / escaped paths | finder extras | should | code done (functions; a menu in Finder and the Tray still to use them) |
+| Find duplicates (move extras to Trash) | finder extras | should | code done (Cleanup screen) |
+| Clean junk files (scan then Trash) | finder extras | should | code done (Cleanup screen) |
+| History and undo for renames and moves | finder extras | should | code done (History screen; click-through pending) |
+| Cull Photo (P keep / X reject / stars / compare two / grid view) | photos | should | code done (screen; click-through pending) |
+| Batch compress / resize / convert images (HEIC JPEG WebP) | photos | should | code done (JPEG, PNG, HEIC; WebP blocked on libwebp helper) |
+| PDF Tools: annotate highlight edit text reorder crop split remove blank pages | pdf | should | in progress (page tools, split, blank pages done and have a screen; annotate, highlight, edit text, crop todo) |
+| PDF compression (Reduce Size) with verification | pdf | should | code done (screen) |
+| OCR to make scanned PDFs searchable | pdf | should | code done (screen) |
+| Create PDF from images | pdf | should | code done (screen) |
+| Quick Controls (Dark Mode / mute / auto-hide Dock / hide desktop icons) | menu bar | should | code done (screen; not tried against real settings) |
+| Keep Awake for a duration or indefinitely | menu bar | should | code done (screen and menu bar; click-through pending) |
+| Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | code done (store, screen, menu bar copy; cursor menu needs Accessibility) |
+| Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (Cleanup screen shows bars; treemap/sunburst todo) |
 | Merge PDFs: drag files or folders, reorder, remove | pdf | should | in progress (merge done; reorder via PDFPageEditor; drag/reorder UI todo) |
 
 ## Wave 2: app, Finder and Quick Look wiring (tests for the logic, owner click-through for the rest)
@@ -33,11 +33,11 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | --- | --- | --- | --- |
 | Finder toolbar button and context menu with tools matching the selected file type | finder integration | must | todo |
 | Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | todo |
-| Menu bar icon with tool launcher | menu bar | must | todo |
+| Menu bar icon with tool launcher | menu bar | must | code done (menu bar opens every screen; click-through pending) |
 | Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | todo |
 | Interface in Vietnamese and English | settings | must | todo |
 | Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | todo |
-| Find files from anywhere (Option+Space) | search | must | todo |
+| Find files from anywhere (Option+Space) | search | must | code done (Option+Space panel, index; unverified) |
 | Quick Look for ZIP | preview | should | todo |
 | Quick Look Markdown and syntax-highlighted code | preview | should | todo |
 | MFinder Preview: RAW / PSD / SVG / PDF / AI / EPS / HEIC / WebP / GIF + slideshow | preview | must | todo |
