@@ -41,6 +41,7 @@ struct ContentView: View {
         case .transfer: TransferView()
         case .history: HistoryView()
         case .cleanup: CleanupView()
+        case .pdf: PDFToolsView()
         case .media: MediaView()
         case .search: SearchView()
         case .system: SystemView()
