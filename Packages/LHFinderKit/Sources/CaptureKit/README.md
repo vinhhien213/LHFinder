@@ -7,6 +7,7 @@ Capture and read the screen and images, on device.
 
 ## Public contract
 - `TextRecognizer.recognize(_:) throws -> String`: Vision OCR; prefers vi-VT/vi-VN and en-US when the machine supports them; throws `CaptureKitError.cannotOpenImage` for a missing or non-image file.
+- `Permission` (accessibility, screenRecording, camera, microphone) with `settingsURL`; `PermissionChecker(probe:)` with `status`, `snapshot`, `missing(for:)`. The default `SystemPermissionProbe` is read-only and never shows a system prompt.
 
 ## Known debt (separate commits)
 - Synchronous; the app calls it on the main thread.

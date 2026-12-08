@@ -23,6 +23,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case media = "Ảnh & PDF"
     case search = "Tìm file & OCR"
     case system = "Hệ thống"
+    case permissions = "Quyền truy cập"
 
     var id: String { rawValue }
 
@@ -41,6 +42,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .media: return "photo.on.rectangle.angled"
         case .search: return "magnifyingglass"
         case .system: return "gauge.with.dots.needle.33percent"
+        case .permissions: return "lock.shield"
         }
     }
 }
