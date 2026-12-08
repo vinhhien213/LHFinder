@@ -13,6 +13,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     case dashboard = "Tổng quan"
     case tray = "Khay tạm"
     case rename = "Đổi tên hàng loạt"
+    case transfer = "Copy / Move To"
     case media = "Ảnh & PDF"
     case search = "Tìm file & OCR"
     case system = "Hệ thống"
@@ -24,6 +25,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .dashboard: return "square.grid.2x2"
         case .tray: return "tray.full"
         case .rename: return "textformat.abc"
+        case .transfer: return "square.and.arrow.down.on.square"
         case .media: return "photo.on.rectangle.angled"
         case .search: return "magnifyingglass"
         case .system: return "gauge.with.dots.needle.33percent"
@@ -54,14 +56,24 @@ final class AppState: ObservableObject {
     @Published var searchResults: [URL] = []
     @Published var ocrText: String = ""
 
-    /// Operation history lives in the App Group; nil if the group is unavailable (e.g. unsigned run).
+    @Published var transferDraft: TransferDraft?
+    @Published var isTransferring = false
+    @Published var lastTransfer: FinishedTransfer?
+    @Published var favoriteFolders: [FolderEntry] = []
+    @Published var recentFolders: [FolderEntry] = []
+
+    /// Operation history and folder lists live in the App Group; nil if the group is unavailable (e.g. unsigned run).
     private(set) var history: OperationHistory?
+    private(set) var folders: FolderList?
     private var mailboxObservation: Mailbox.Observation?
 
     init() {
         if let dir = try? AppGroup.directory("data") {
-            history = try? OperationHistory(path: dir.appendingPathComponent("lhfinder.sqlite").path)
+            let database = dir.appendingPathComponent("lhfinder.sqlite").path
+            history = try? OperationHistory(path: database)
+            folders = try? FolderList(path: database)
         }
+        refreshFolders()
         mailboxObservation = Mailbox.observe { [weak self] in
             Task { @MainActor in self?.handleMailbox() }
         }

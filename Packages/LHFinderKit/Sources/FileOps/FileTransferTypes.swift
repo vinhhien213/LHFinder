@@ -1,12 +1,12 @@
 import Foundation
 
-public enum TransferKind: Equatable { case copy, move }
+public enum TransferKind: Equatable, Sendable { case copy, move }
 
-public enum ConflictPolicy: Equatable { case keepBoth, skip, replace }
+public enum ConflictPolicy: Equatable, Sendable { case keepBoth, skip, replace }
 
 /// One resolved operation. The optional fields are filled in by `FileTransfer.perform`
 /// and are what `undo` needs to put everything back.
-public struct TransferItem: Equatable {
+public struct TransferItem: Equatable, Sendable {
     public var source: URL
     public var destination: URL
     /// Where the file that `.replace` displaced now lives in the Trash.
@@ -23,7 +23,7 @@ public struct TransferItem: Equatable {
 }
 
 /// What will happen. Shown to the user before anything runs.
-public struct TransferPlan: Equatable {
+public struct TransferPlan: Equatable, Sendable {
     public var kind: TransferKind
     public var policy: ConflictPolicy
     public var items: [TransferItem]

@@ -29,6 +29,7 @@ struct ContentView: View {
                 .background(Color.secondary.opacity(0.12))
             }
         }
+        .sheet(item: $state.transferDraft) { _ in TransferSheet() }
     }
 
     @ViewBuilder
@@ -37,6 +38,7 @@ struct ContentView: View {
         case .dashboard: DashboardView()
         case .tray: TrayView()
         case .rename: RenameView()
+        case .transfer: TransferView()
         case .media: MediaView()
         case .search: SearchView()
         case .system: SystemView()
