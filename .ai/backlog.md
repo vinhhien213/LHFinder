@@ -25,18 +25,18 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Keep Awake for a duration or indefinitely | menu bar | should | code done (screen and menu bar; click-through pending) |
 | Snippets: saved text in folders, compact menu at the text cursor, import from file | productivity | should | code done (store, screen, menu bar copy; cursor menu needs Accessibility) |
 | Analyze Storage: Sunburst and Treemap, scan history, reviewed cleanup | finder extras | should | code done (Cleanup screen shows bars; treemap/sunburst todo) |
-| Merge PDFs: drag files or folders, reorder, remove | pdf | should | in progress (merge done; reorder via PDFPageEditor; drag/reorder UI todo) |
+| Merge PDFs: drag files or folders, reorder, remove | pdf | should | code done (reorder up/down and remove in the list; drag to add still todo) |
 
 ## Wave 2: app, Finder and Quick Look wiring (tests for the logic, owner click-through for the rest)
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
 | Finder toolbar button and context menu with tools matching the selected file type | finder integration | must | todo |
-| Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | todo |
+| Quick Actions on iCloud Drive / USB / network / external drives | finder integration | must | code done (FinderSync now watches mounted volumes; unverified on real drives) |
 | Menu bar icon with tool launcher | menu bar | must | code done (menu bar opens every screen; click-through pending) |
-| Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | todo |
+| Permission onboarding (Accessibility + Screen Recording) with per-feature on/off in Settings | onboarding | must | code done (Permissions screen with Open Settings; the per-feature on/off in Settings is still todo) |
 | Interface in Vietnamese and English | settings | must | todo |
-| Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | todo |
+| Drop Tray (collect files while dragging; shake or hold key to open; Space preview) | files | must | code done (persists between launches; shake or hold-key open still todo) |
 | Find files from anywhere (Option+Space) | search | must | code done (Option+Space panel, index; unverified) |
 | Quick Look for ZIP | preview | should | todo |
 | Quick Look Markdown and syntax-highlighted code | preview | should | todo |
@@ -44,25 +44,25 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 | Image editing in Preview (crop rotate draw text background removal signature; overwrite with Trash backup) | preview | should | todo |
 | Menu Bar Icons hide behind an arrow and auto re-hide | menu bar | should | todo |
 | Welcome tour with 6 personas and 25 feature cards | onboarding | should | todo |
-| Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | todo |
-| URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft) | integrations | should | todo |
+| Services menu: MFinder Actions... and Open with MFinder Preview | finder integration | should | code done (Open with LHFinder Preview; the LHFinder Actions entry is still todo; Services not verified in Finder) |
+| URL scheme mfinder:// and OAuth redirect schemes (Google, Microsoft) | integrations | should | code done (lhfinder://open/<screen>, lhfinder://search?q=; OAuth redirects blocked on client ids) |
 
 ## Wave 3: needs system permissions (Screen Recording, Accessibility, camera, mic); code and unit tests only, behavior unverified until the owner grants and tests
 
 | feature | area | priority | status |
 | --- | --- | --- | --- |
-| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | todo |
-| Window capture with shadow (Space during capture) | capture | should | todo |
+| Screenshot (Cmd+Shift+1) with annotate arrows shapes text numbers highlight blur | capture | must | code done (full screen only; annotation, region and the shortcut still todo) |
+| Window capture with shadow (Space during capture) | capture | should | code done (pick a window, no shadow option) |
 | Scrolling capture (manual or auto stitch) | capture | should | todo |
 | Screen recording: screen / region / window + countdown + webcam + click effects | capture | must | todo |
 | Recording editor: trim / auto-zoom / speed / export MP4 HEVC GIF | capture | should | todo |
-| Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | todo |
+| Screen OCR (Cmd+Shift+2) keeping lines and tables | capture | must | code done (full screen to clipboard; no region, no Cmd+Shift+2 shortcut yet) |
 | Copy Text from images selected in Finder | capture | should | todo |
-| Media Tools: convert / compress / resize / watermark video / extract audio | media | should | todo |
+| Media Tools: convert / compress / resize / watermark video / extract audio | media | should | code done (extract audio, compress video; resize and watermark todo) |
 | Dock Preview: hover Dock icon to see and open windows | windows | must | todo |
 | Window Preview on Cmd+Tab incl. other Spaces and displays | windows | must | todo |
 | Snap Areas: drag to edge or corner to tile; custom zones per display | windows | should | todo |
-| Window placement shortcuts (halves corners full custom) | windows | should | todo |
+| Window placement shortcuts (halves corners full custom) | windows | should | code done (13 layouts from the menu bar; global shortcuts need the KeyboardShortcuts library in Package.swift/project.yml) |
 | Recording: keystroke overlay, mic, system audio, separate webcam track | capture | should | todo |
 
 ## Wave 4: blocked on an owner decision, a credential or a helper binary
@@ -84,3 +84,8 @@ Status values: `todo`, `in progress`, `code done` (tests pass, UI not verified b
 - 7z needs the 7-Zip helper binary (decision 7): download and notice not done yet. ZIP can use the system tools.
 - Screen Recording, Accessibility, camera and microphone permissions are granted by the owner; features in wave 3 stay unverified until then.
 - Cut and paste with Cmd+X / Cmd+V in Finder needs a keyboard hook (Accessibility); contract not agreed yet.
+- Interface in Vietnamese and English: needs a project.yml edit (knownRegions/developmentLanguage, protected file) and a scope decision. All strings are Vietnamese literals today; a String Catalog with English for the sidebar and titles is a half step.
+- A MediaTools module: Media Tools currently live in CaptureKit; a new module needs a project.yml dependency line (protected file).
+- Global shortcuts for window placement, Screen OCR and screenshots need the `KeyboardShortcuts` library (decision 7 approved the library; adding it edits Package.swift and project.yml).
+- Dock Preview, Cmd+Tab preview, Snap Areas drag zones and screen recording (with webcam/mic/system audio) need Accessibility or Screen Recording plus private-ish window APIs; not started, owner should confirm the scope before they are built.
+
