@@ -37,6 +37,34 @@ final class ImageConverterTests: XCTestCase {
         return (props[kCGImagePropertyPixelWidth] as? Int ?? 0, props[kCGImagePropertyPixelHeight] as? Int ?? 0)
     }
 
+    private var cwebp: URL? {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { root.deleteLastPathComponent() }
+        let url = root.appendingPathComponent("Helpers/cwebp")
+        return FileManager.default.isExecutableFile(atPath: url.path) ? url : nil
+    }
+
+    func testWebPOutputIsARealWebPFileScaledAndTheOriginalIsKept() throws {
+        let tool = try XCTUnwrap(cwebp, "Helpers/cwebp is missing")
+        let source = try makePNG("big.png", width: 400, height: 200)
+        let before = try Data(contentsOf: source)
+        XCTAssertEqual(try ImageConverter.convert([source], to: out, format: "webp", maxDimension: 100, quality: 0.8, webpTool: tool), 1)
+        let file = try XCTUnwrap(try FileManager.default.contentsOfDirectory(at: out, includingPropertiesForKeys: nil).first)
+        XCTAssertEqual(file.pathExtension, "webp")
+        let head = try Data(contentsOf: file).prefix(12)
+        XCTAssertEqual(String(decoding: head.prefix(4), as: UTF8.self), "RIFF")
+        XCTAssertEqual(String(decoding: head.suffix(4), as: UTF8.self), "WEBP")
+        XCTAssertEqual(try Data(contentsOf: source), before)
+    }
+
+    func testWebPWithoutTheHelperThrowsAndWritesNothing() throws {
+        let source = try makePNG("a.png", width: 10, height: 10)
+        XCTAssertThrowsError(try ImageConverter.convert([source], to: out, format: "webp", maxDimension: 100, quality: 0.8)) {
+            XCTAssertEqual($0 as? ImageConvertError, .helperMissing)
+        }
+        XCTAssertTrue(try FileManager.default.contentsOfDirectory(at: out, includingPropertiesForKeys: nil).isEmpty)
+    }
+
     func testLargeImageIsScaledDownToTheLimitInRealPixels() throws {
         let src = try makePNG("big.png", width: 400, height: 200)
         XCTAssertEqual(try ImageConverter.convert([src], to: out, format: "png", maxDimension: 100, quality: 0.8), 1)

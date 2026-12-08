@@ -197,7 +197,8 @@ final class AppState: ObservableObject {
                 to: folder,
                 format: imageFormat,
                 maxDimension: Int(imageMaxDimension),
-                quality: imageQuality
+                quality: imageQuality,
+                webpTool: HelperLocator.url(for: "cwebp")
             )
             status = "Đã xuất \(count) ảnh vào \(folder.path). File gốc không bị sửa."
             NSWorkspace.shared.open(folder)

@@ -18,6 +18,7 @@ struct MediaView: View {
                             Text("JPEG").tag("jpeg")
                             Text("PNG").tag("png")
                             Text("HEIC").tag("heic")
+                            Text("WebP").tag("webp")
                         }
                         .frame(width: 180)
                     }

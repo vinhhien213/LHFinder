@@ -77,3 +77,4 @@ Copy progress UI, merging two folders with the same name (v1 treats it as a conf
 - `Treemap.layout(sizes:in:)` : squarified treemap cells (`TreemapCell`) with areas proportional to sizes; used by the Cleanup storage view.
 
 - `ZipArchiver.compress(_:to:)` and `extract(_:to:)` (system `zip` and `ditto`; never overwrites; extraction refuses absolute or `..` entries before writing anything; FileOps now depends on Core for `ZipListing`). 7z is still blocked on the 7-Zip helper.
+- `SevenZipArchiver.compress/extract/entries` (bundled `7zz` passed in as `helper`; same safety rules as ZipArchiver). The helper path comes from `Core.HelperLocator.url(for: "7zz")`. Helpers and their licenses are in the repo `Helpers/` folder (`Helpers/NOTICE.md`).

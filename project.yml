@@ -26,7 +26,11 @@ targets:
   LHFinder:
     type: application
     platform: macOS
-    sources: [App]
+    sources:
+      - App
+      - path: Helpers
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lhfinder.app

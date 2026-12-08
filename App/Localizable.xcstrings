@@ -2710,6 +2710,36 @@
           }
         }
       }
+    },
+    "ZIP và 7z: nén và giải nén": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP and 7z: compress and extract"
+          }
+        }
+      }
+    },
+    "Nén thành 7z…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress to 7z…"
+          }
+        }
+      }
+    },
+    "Giải nén ZIP hoặc 7z…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract ZIP or 7z…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
