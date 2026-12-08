@@ -9,6 +9,8 @@ struct CaptureView: View {
 
 private struct CaptureContent: View {
     @ObservedObject var model: CaptureModel
+    @EnvironmentObject private var state: AppState
+    @State private var annotating: URL?
 
     var body: some View {
         Page(title: "Chụp màn hình",
@@ -30,8 +32,14 @@ private struct CaptureContent: View {
                     }
                     if model.busy { ProgressView() }
                     Text(model.message).foregroundStyle(.secondary)
-                    if let url = model.lastShot {
-                        Button("Hiện trong Finder", systemImage: "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                    HStack {
+                        if let url = model.lastShot {
+                            Button("Hiện trong Finder", systemImage: "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                        }
+                        Button("Chú thích ảnh…", systemImage: "pencil.tip.crop.circle") {
+                            annotating = model.lastShot.flatMap { $0.pathExtension == "png" ? $0 : nil }
+                                ?? FilePicker.files(types: [.image], message: "Chọn ảnh cần chú thích").first
+                        }
                     }
                 }
                 .padding(8)
@@ -42,6 +50,10 @@ private struct CaptureContent: View {
                     Button("Dừng quay", systemImage: "stop.circle") { model.stopRecording() }.disabled(!model.isRecording)
                 }.padding(8)
             }
+            Color.clear.frame(height: 0)
+                .sheet(isPresented: Binding(get: { annotating != nil }, set: { if !$0 { annotating = nil } })) {
+                    if let url = annotating { AnnotateView(source: url).environmentObject(state) }
+                }
             if !model.recognizedText.isEmpty {
                 GroupBox("Chữ nhận dạng được") {
                     Text(model.recognizedText).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(8)
