@@ -11,6 +11,7 @@ Shared foundation used by the app and by the extensions: where the App Group liv
 - `Mailbox.post(_:)`, `Mailbox.drain()`, `Mailbox.observe(_:)` and `MailboxRequest` : see `docs/api-spec.md` section 1.
 - `OperationHistory` : SQLite table `operation_history` (`record`, `markBatch`, `recent`).
 - `FolderList` : favorite and recent folders for Copy To / Move To (`favorites`, `addFavorite`, `removeFavorite`, `moveFavorite`, `recents`, `touchRecent`). Only real folders can be added; recents keep the newest 10; a folder that disappeared is returned with `exists == false`, never removed silently. The app writes (`init(path:)`); the Finder extension opens `init(readOnlyPath:)` (never creates or writes, 0.2 s lock wait) and passes `checkingExistence: false` so no file system call happens while its menu is built. Debt: its SQLite helpers duplicate `OperationHistory`'s; extract a shared helper when a third table class appears.
+- `TrayStore` : remembers the Drop Tray paths between launches (`save`, `load` keeps only files that still exist, duplicates dropped).
 
 ## Rules
 - Depends on nothing else in the project. Safe to import from extensions (keep it small).

@@ -50,7 +50,7 @@ final class AppState: ObservableObject {
     @Published var section: AppSection = .dashboard
     @Published var status: String = "Sẵn sàng. File gốc chỉ thay đổi khi anh bấm Áp dụng đổi tên."
 
-    @Published var tray: [URL] = []
+    @Published var tray: [URL] = [] { didSet { TrayStore().save(tray) } }
     @Published var renameFiles: [URL] = []
     @Published var renamePattern: String = "File-{n}"
     @Published var renameStart: Int = 1
@@ -87,6 +87,7 @@ final class AppState: ObservableObject {
             history = try? OperationHistory(path: database)
             folders = try? FolderList(path: database)
         }
+        tray = TrayStore().load()
         refreshFolders()
         QuickFind.shared.install(model: indexSearch)
         mailboxObservation = Mailbox.observe { [weak self] in
