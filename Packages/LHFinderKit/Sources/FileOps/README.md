@@ -13,6 +13,8 @@ File operations that change the file system, always safe and undoable.
 
 - `DuplicateFinder.scan(_:)` groups regular files with identical content (size first, then SHA-256; hidden files, symlinks, packages and empty files skipped; at most 50,000 files; honors task cancellation). `DuplicateFinder.trashExtras(of:keeping:trash:)` moves all but the chosen file to the Trash and returns where they went; a keeper outside the group trashes nothing.
 
+- `JunkScanner.scan(folder:)` finds `.DS_Store`, `._*`, `Thumbs.db`, `desktop.ini` (does not follow symlinks or enter bundles); `scanUserLibrary(_:)` lists the app folders in `Library/Caches` and the files in `Library/Logs` with sizes; `trash(_:trash:)` re-checks every item (right name, right parent folder) and trashes none if one is refused. Scanning changes nothing. Note: Foundation hides `._*` files from `FileManager`, so the scan uses `readdir`.
+
 ## Planned
 Archives (7-Zip helper), folder sync, duplicates, storage scan. Each needs a contract here before code.
 
